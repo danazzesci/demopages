@@ -58,6 +58,81 @@ $function$;
 revoke all on function public.admin_program_entitlements() from public, anon;
 grant execute on function public.admin_program_entitlements() to authenticated;
 
+create or replace function public.admin_program_activity()
+returns table (
+  user_id uuid,
+  user_email text,
+  offering_id text,
+  activity_label text,
+  asset_title text,
+  occurred_at timestamptz,
+  details jsonb
+)
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  perform public.assert_admin_open();
+  if auth.uid() is null or (auth.jwt()->>'aal') is distinct from 'aal2' then
+    raise exception 'Two-factor verification required' using errcode = '42501';
+  end if;
+  if not exists (
+    select 1 from public.member_roles r
+    join public.member_access a using (user_id)
+    where r.user_id = auth.uid() and r.role = 'superadmin' and a.active
+  ) then
+    raise exception 'Approved superadmin access required' using errcode = '42501';
+  end if;
+  return query
+    select a.target_id, u.email::text, a.new_values->>'offering_id',
+      case a.new_values->>'operation'
+        when 'join_program' then 'Program joined'
+        when 'grant_program_access' then 'Program access granted'
+        when 'revoke_program_access' then 'Program access revoked'
+        else coalesce(a.new_values->>'operation', 'Administrative change')
+      end,
+      null::text, a.changed_at, a.new_values
+    from public.member_admin_audit a
+    left join auth.users u on u.id = a.target_id
+    where a.new_values ? 'offering_id'
+      and a.new_values->>'operation' in ('join_program', 'grant_program_access', 'revoke_program_access')
+    union all
+    select i.user_id, u.email::text, i.offering_id, 'Journey started', null::text,
+      i.started_at, pg_catalog.jsonb_build_object('instance_id', i.id)
+    from public.member_program_instances i
+    join auth.users u on u.id = i.user_id
+    where i.started_at is not null
+    union all
+    select i.user_id, u.email::text, i.offering_id, 'Journey completed', null::text,
+      i.completed_at, pg_catalog.jsonb_build_object('instance_id', i.id)
+    from public.member_program_instances i
+    join auth.users u on u.id = i.user_id
+    where i.completed_at is not null
+    union all
+    select i.user_id, u.email::text, i.offering_id, 'Asset started', r.title,
+      p.started_at, pg_catalog.jsonb_build_object('instance_id', i.id, 'resource_id', r.id)
+    from public.member_instance_asset_progress p
+    join public.member_program_instances i on i.id = p.instance_id
+    join public.member_resources r on r.id = p.resource_id
+    join auth.users u on u.id = i.user_id
+    where p.started_at is not null
+    union all
+    select i.user_id, u.email::text, i.offering_id, 'Asset completed', r.title,
+      p.completed_at, pg_catalog.jsonb_build_object('instance_id', i.id, 'resource_id', r.id)
+    from public.member_instance_asset_progress p
+    join public.member_program_instances i on i.id = p.instance_id
+    join public.member_resources r on r.id = p.resource_id
+    join auth.users u on u.id = i.user_id
+    where p.completed_at is not null
+    order by occurred_at desc
+    limit 200;
+end
+$function$;
+
+revoke all on function public.admin_program_activity() from public, anon;
+grant execute on function public.admin_program_activity() to authenticated;
+
 create or replace function public.admin_set_program_entitlement(
   target_id uuid,
   target_offering text,
