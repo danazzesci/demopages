@@ -184,16 +184,23 @@ revoke all on function public.member_set_asset_state(text, text) from public, an
 grant execute on function public.member_set_asset_state(text, text) to authenticated;
 
 insert into public.member_offerings (id, kind, name, description)
-values ('sample-program', 'program', 'Learning Program', 'A guided program made up of three starter assets.')
+values ('sample-program', 'program', 'Sample program', 'Placeholder for the program and its deliberate course.')
 on conflict (id) do update set kind = excluded.kind, name = excluded.name, description = excluded.description;
 
-update public.member_resources set published = false where id = 'sample-course-placeholder';
+insert into public.member_offerings (id, kind, name, description)
+values ('learning-program', 'program', 'Learning Program', 'A guided program made up of three starter assets.')
+on conflict (id) do update set kind = excluded.kind, name = excluded.name, description = excluded.description;
+
+insert into public.member_resources (id, offering_id, title, description, sort_order, published)
+values ('sample-course-placeholder', 'sample-program', 'Course content placeholder', 'The program’s deliberate course sequence and activities will appear here.', 1, true)
+on conflict (id) do update set offering_id = excluded.offering_id, title = excluded.title,
+  description = excluded.description, sort_order = excluded.sort_order, published = excluded.published;
 
 insert into public.member_resources (id, offering_id, title, description, sort_order, published)
 values
-  ('learning-asset-1', 'sample-program', 'Asset 1', 'A starter asset in this program.', 1, true),
-  ('learning-asset-2', 'sample-program', 'Asset 2', 'A starter asset in this program.', 2, true),
-  ('learning-asset-3', 'sample-program', 'Asset 3', 'A starter asset in this program.', 3, true)
+  ('learning-asset-1', 'learning-program', 'Asset 1', 'A starter asset in this program.', 1, true),
+  ('learning-asset-2', 'learning-program', 'Asset 2', 'A starter asset in this program.', 2, true),
+  ('learning-asset-3', 'learning-program', 'Asset 3', 'A starter asset in this program.', 3, true)
 on conflict (id) do update set offering_id = excluded.offering_id, title = excluded.title,
   description = excluded.description, sort_order = excluded.sort_order, published = excluded.published;
 
