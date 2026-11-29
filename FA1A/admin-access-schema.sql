@@ -10,6 +10,7 @@ create table if not exists public.fa1a_admin_logins (
 
 alter table public.fa1a_admin_logins enable row level security;
 revoke all on public.fa1a_admin_logins from public, anon, authenticated;
+grant select on public.fa1a_admin_logins to service_role;
 
 create or replace function public.admin_program_entitlements()
 returns table (
