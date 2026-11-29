@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171222">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mmxihcwpywptlazzpglg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>FA1A · Superadmin · Dan Schaupner</title>
+  <meta name="description" content="Reserved administrative area for managing program access on danschaupner.com.">
+  <link rel="canonical" href="https://danschaupner.com/FA1A/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FA1A · Superadmin · Dan Schaupner">
+  <meta property="og:description" content="Reserved administrative area for managing program access on danschaupner.com.">
+  <meta property="og:url" content="https://danschaupner.com/FA1A/">
+  <meta property="og:image" content="https://danschaupner.com/assets/images/previews/home-sharp-v4.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta property="og:image:alt" content="Dan Schaupner — A site about AI, work, &amp; digital transformation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FA1A · Superadmin · Dan Schaupner">
+  <meta name="twitter:description" content="Reserved administrative area for managing program access on danschaupner.com.">
+  <meta name="twitter:image" content="https://danschaupner.com/assets/images/previews/home-sharp-v4.png">
+  <meta name="twitter:image:alt" content="Dan Schaupner — A site about AI, work, &amp; digital transformation.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="admin.mjs"></script>
+</head>
+<body>
+  <header><a href="/members/">danschaupner.com <span>/ members</span></a><span class="badge">FA1A · ADMINISTRATION</span></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow"><a href="/members/">This page reserved for future use</a></p>
+      <h1>Program access</h1>
+      <p>Manage which accounts may open the published resources in a program.</p>
+      <a class="back-link" href="/members/">← Back to members</a>
+    </section>
+
+    <section class="panel" aria-label="Superadmin access">
+      <p id="status" role="status" aria-live="polite">Administrative sign-in is ready.</p>
+      <details id="login-disclosure">
+        <summary>THIS SPACE RESERVED</summary>
+        <form id="login-form">
+          <label>Admin username <input name="username" type="text" autocomplete="username" minlength="20" maxlength="64" autocapitalize="none" spellcheck="false" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <label id="code-label" hidden>Third factor · authenticator code <input name="code" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6"></label>
+          <button id="login-button" type="submit">Continue</button>
+        </form>
+        <p class="subtle">An approved superadmin account and a verified authenticator are required.</p>
+      </details>
+      <section id="dashboard" hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-heading"><div><p class="eyebrow">Superadmin</p><h2 id="dashboard-title">Program licenses</h2></div><button id="signout" class="secondary" type="button">Sign out</button></div>
+        <p>Grant or revoke a learner’s license for a program. A license makes that program’s published resources available in the members portal.</p>
+        <form id="license-form">
+          <label>Member <select name="user_id" required></select></label>
+          <label>Program <select name="offering_id" required></select></label>
+          <label>Access begins <input name="starts_at" type="datetime-local"></label>
+          <label>Access expires <span class="optional">(leave blank for no expiry)</span><input name="expires_at" type="datetime-local"></label>
+          <div class="actions"><button type="submit">Grant or update access</button><button id="revoke" class="secondary" type="button">Revoke access</button></div>
+        </form>
+        <p id="license-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap"><table><thead><tr><th>Member</th><th>Program</th><th>Status</th><th>Valid dates</th></tr></thead><tbody id="licenses"></tbody></table></div>
+      </section>
+      <button id="signout-idle" class="secondary" type="button" hidden>Sign out</button>
+    </section>
+  </main>
+  <footer><span>Dan Schaupner</span><a href="/members/">Back to members</a></footer>
+</body>
+</html>
