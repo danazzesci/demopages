@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://mmxihcwpywptlazzpglg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>Members Â· Dan Schaupner</title>
-  <link rel="stylesheet" href="style.css?v=inline-errors">
-  <script type="module" src="portal.mjs?v=inline-errors"></script>
+  <link rel="stylesheet" href="style.css?v=product-entitlements">
+  <script type="module" src="portal.mjs?v=product-entitlements"></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://danschaupner.com/assets/images/previews/home-sharp-v4.png">
 <meta property="og:image:type" content="image/png">
@@ -99,57 +99,84 @@
             </ol>
             <p>If your app only offers a QR scanner, use one of the manual setup options above, or start setup on a computer and scan the QR code with your phone.</p>
           </details>
-          <details name="authenticator-help"><summary>Apple Passwords (iPhone)</summary>
-            <ol>
-              <li>Open Camera and scan the QR code displayed on another screen, then select your danschaupner.com entry in Passwords.</li>
-              <li>If the QR code is on your iPhone, touch and hold it and choose <strong>Add Verification in Passwords</strong> if offered. You can also open the site entry in Passwords, tap <strong>Edit â†’ Set Up Code â†’ Use Setup Key</strong>, and paste the manual setup key.</li>
-              <li>Open <strong>Codes</strong> or the site entry in Passwords to find the six-digit code.</li>
-            </ol>
-          </details>
-          <details name="authenticator-help"><summary>Google Authenticator (Android)</summary>
-            <ol>
-              <li>Open Google Authenticator and tap <strong>+</strong>.</li>
-              <li>Choose <strong>Scan a QR code</strong> and scan the code above. For manual setup, choose <strong>Enter a setup key</strong>, name the entry <strong>danschaupner.com</strong>, paste the key, and select <strong>Time based</strong> if prompted.</li>
-              <li>Find the new entry by site name or signup email and use its current code.</li>
-            </ol>
-          </details>
-          <details name="authenticator-help"><summary>Microsoft Authenticator</summary>
-            <ol>
-              <li>Open Microsoft Authenticator and tap <strong>+</strong>.</li>
-              <li>Choose <strong>Other account</strong> and scan the QR code above.</li>
-              <li>Find the newly added entry by site name or signup email and use its current code.</li>
-            </ol>
-          </details>
-          <details name="authenticator-help"><summary>Duo Mobile</summary>
-            <ol>
-              <li>Open Duo Mobile, tap <strong>Add</strong>, and choose the QR scanner.</li>
-              <li>Scan the QR code above. Duo may show <strong>Third-Party</strong> with your signup email underneath. If you rename the entry, use <strong>DanSchaupner.com Members</strong> and keep the email if it helps distinguish accounts.</li>
-              <li>Open that entry and use its current six-digit passcode.</li>
-            </ol>
-          </details>
-          <details name="authenticator-help"><summary>I already use MFA for GitHub</summary>
-            <p>If you use an authenticator app for GitHub, add this QR code as a separate entry in that same app. For this site, use the code beside <strong>danschaupner.com</strong> or your signup email. If you use GitHub Mobile approval, choose one of the authenticator apps above for this site.</p>
-          </details>
-        </div><button id="cancel-enrollment" class="secondary">Cancel setup</button></div><form id="verify-form" hidden><label id="factor-label" hidden>Authenticator <select id="factor"></select></label><label>Six-digit code <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label><button type="submit">Verify and continue</button></form><p class="subtle">Lost access to your authenticator? Contact Dan at info@danschaupner.com for help recovering your member access.</p></section>
-      <section id="account" hidden><p class="eyebrow" id="account-label">Your space</p><h2>Your invitation.</h2><p id="identity"></p><details><summary>Your profile (optional)</summary><form id="profile-form"><label>Display name <input name="display_name" autocomplete="name" maxlength="100" required></label><label>Organization <span>(optional)</span><input name="organization" autocomplete="organization" maxlength="160"></label><label>Interests <span>(optional)</span><textarea name="interests" maxlength="1000" rows="3" placeholder="What would you like to explore?"></textarea></label><button type="submit" id="save">Save profile</button></form></details><div class="resources"><h3>Available to you</h3><p id="access-note"></p><div id="pages"></div></div></section>
-      <section id="admin" hidden aria-labelledby="admin-title" class="resources">
-        <h2 id="admin-title">User management</h2>
-        <p id="admin-description"></p>
-        <form id="invite-form" hidden>
-          <h3>Invite a user</h3>
-          <p>Send an account invitation. You can approve access and assign labels after the account appears below.</p>
-          <p class="subtle">Email invitations are not enabled for this initial release.</p>
-          <label>Email address <input id="invite-email" type="email" maxlength="254" autocomplete="off" required></label>
-          <button type="submit" id="invite-send">Send invitation</button>
-        </form>
-        <button id="admin-load" class="secondary">Load members</button>
-        <p id="admin-status" role="status" aria-live="polite"></p>
-        <div id="admin-tools"></div>
-        <div id="admin-members"></div>
-      </section>
-      <button id="signout" class="secondary" hidden>Sign out</button><button id="leave-preview" class="secondary" hidden>Back to sign-in</button>
-    </section>
-  </main>
-  <footer>Dan Schaupner <span>Access by approval Â· <a href="/privacy/">Privacy</a></span></footer>
-</body>
-</html>
+          <details name="authen~½ã»h‘éì¶»§q«^wuration is unavailable.');
+  // Loaded only after configuration; the offline preview makes no external requests.
+  const { createClient } = await import('./vendor/supabase.mjs');
+  client = createClient(config.supabaseUrl, config.supabasePublishableKey, { auth: {
+    flowType: 'pkce', detectSessionInUrl: false, persistSession: true,
+    storage: {
+      getItem(key) {
+        const value = sessionStorage.getItem(key);
+        if (value !== null || !key.endsWith('-code-verifier')) return value;
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (saved && saved.expiresAt > Date.now()) return saved.value;
+        localStorage.removeItem(key);
+        return null;
+      },
+      setItem(key, value) {
+        // Share email-link verifiers across tabs, keeping auth sessions tab-local.
+        if (key.endsWith('-code-verifier') && (startingEmailSignup || JSON.parse(value)?.endsWith('/PASSWORD_RECOVERY'))) {
+          localStorage.setItem(key, JSON.stringify({ value, expiresAt: Date.now() + 3600000 }));
+          sessionStorage.removeItem(key);
+        } else {
+          sessionStorage.setItem(key, value);
+        }
+      },
+      removeItem(key) {
+        if (key.endsWith('-code-verifier') && sessionStorage.getItem(key) === null) {
+          localStorage.removeItem(key);
+        }
+        sessionStorage.removeItem(key);
+      },
+    },
+    autoRefreshToken: true,
+  } });
+  service = createAuthService(client, new URL('./', location.href).href);
+  for (const button of document.querySelectorAll('[data-provider]')) button.disabled = !config.enabledProviders.includes(button.dataset.provider);
+  $('setup-note').textContent = 'Your profile requires authenticator verification. Member resources require approved access.';
+  $('email-access').hidden = false;
+  const inviteParams = new URLSearchParams(location.hash.slice(1));
+  const params = new URLSearchParams(location.search);
+  const oauthError = params.get('error_description') || params.get('error');
+  const code = params.get('code');
+  // Remove callback credentials/errors from history before reading private data.
+  if (code || oauthError || inviteParams.has('access_token') || inviteParams.has('error')) history.replaceState(null, '', location.pathname);
+  const callbackErrorCode = inviteParams.get('error_code') || params.get('error_code');
+  if (callbackErrorCode === 'otp_expired' && inviteParams.get('type') !== 'invite') {
+    throw new Error('This link has expired or was already used. If you already confirmed your email, sign in below. If you still need to confirm your email, choose Resend confirmation email. If you were resetting your password, choose Forgot password? for a new link.');
+  }
+  if (inviteParams.has('error')) {
+    if (inviteParams.get('type') === 'invite') throw new Error('This invitation could not be accepted. Request a fresh invitation.');
+    const reportedCode = callbackErrorCode || inviteParams.get('error') || '';
+    const reference = /^[a-z][a-z0-9_]{0,63}$/.test(reportedCode) ? ` (${reportedCode})` : '';
+    throw new Error(`The email link could not be verified${reference}. Request a fresh link under Forgot password?`);
+  }
+  if (inviteParams.get('type') === 'invite' && inviteParams.has('access_token') && inviteParams.has('refresh_token')) {
+    await service.acceptInvitation(inviteParams.get('access_token'), inviteParams.get('refresh_token'));
+  }
+  if (oauthError) throw new Error('Sign-in was cancelled or declined. Please try again.');
+  if (code) {
+    const { data, error } = await client.auth.exchangeCodeForSession(code);
+    if (error) {
+      if (/code verifier|code_verifier/i.test(error.message)) {
+        throw new Error('Open the confirmation link in the browser where you signed up. If your email is already confirmed, sign in. Otherwise, choose Resend confirmation email.');
+      }
+      throw error;
+    }
+    recoveringPassword = ['PASSWORD_RECOVERY', 'recovery'].includes(data.redirectType);
+  }
+  await refresh();
+  // Resent signup links may use a URL fragment. Confirm the email via the
+  // provider, then require an explicit sign-in instead of adopting URL tokens.
+  if (inviteParams.get('type') === 'signup' && inviteParams.has('access_token')) {
+    message('Email confirmed. Sign in to continue to authenticator verification.');
+  }
+  // Do not await Supabase calls inside an auth callback (SDK lock). Clear immediately.
+  client.auth.onAuthStateChange(event => {
+    if (event === 'SIGNED_OUT') { recoveringPassword = false; clearPrivate(); show('signin'); message('Your session has ended.'); }
+    if (event === 'TOKEN_REFRESHED' && !working && !preview) {
+      setTimeout(() => refresh().catch(error => message(error.message)), 0);
+    }
+  });
+}
+initialize().catch(error => { clearPrivate(); show('signin'); message(error.message || 'Sign-in setup could not be loaded.'); });

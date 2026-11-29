@@ -65,6 +65,13 @@ export function createAuthService(client, redirectTo) {
       const user = await requireMfa();
       return checked(await client.from('member_access').select('active').eq('user_id', user.id).maybeSingle());
     },
+    async entitlements() {
+      const user = await requireMfa();
+      return checked(await client.from('member_entitlements')
+        .select('id,state,grant_source,starts_at,expires_at,member_offerings!inner(id,name,description,kind,member_resources(id,title,description,action_url))')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false }));
+    },
     async role() {
       const user = await requireMfa();
       const result = await client.from('member_roles').select('role,labels').eq('user_id', user.id).maybeSingle();

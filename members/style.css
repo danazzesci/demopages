@@ -12,3 +12,4 @@ summary{cursor:pointer;font-size:13px;color:#d1bce5;padding:12px 0}.resource-act
 .authenticator-icon.duo{background:#ccebd8;color:#075d36;font-size:11px}
 
 .action-error{margin:10px 0;padding:10px 12px;border:1px solid #f5969f;border-left-width:4px;border-radius:6px;background:#3b202f;color:#ffe3e6;font-size:14px;line-height:1.45}
+.entitlement-card{border-top:1px solid #6c597b;padding:14px 0}.entitlement-card h4{font-weight:600;margin:4px 0}.entitlement-card p{margin:6px 0;font-size:13px}.program-resource{margin:12px 0 0 14px;padding:10px 14px;border-left:2px solid #8c70a5;background:#1b1526}.program-resource h5{margin:0;font-weight:600}.program-resource p{margin:5px 0 8px}
