@@ -45,9 +45,37 @@ create table if not exists public.member_resources (
 create index if not exists member_resources_offering_order_idx
   on public.member_resources (offering_id, sort_order, title);
 
+-- Learner progress for the first simple, three-asset program experience.
+create table if not exists public.member_program_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  offering_id text not null references public.member_offerings(id) on update cascade on delete cascade,
+  state text not null check (state in ('in_progress', 'completed')),
+  started_at timestamptz not null default now(),
+  completed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, offering_id),
+  check ((state = 'in_progress' and completed_at is null) or (state = 'completed' and completed_at is not null))
+);
+
+create table if not exists public.member_asset_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  resource_id text not null references public.member_resources(id) on update cascade on delete cascade,
+  state text not null check (state in ('in_progress', 'completed')),
+  started_at timestamptz not null default now(),
+  completed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, resource_id),
+  check ((state = 'in_progress' and completed_at is null) or (state = 'completed' and completed_at is not null))
+);
+
+create index if not exists member_asset_progress_resource_idx
+  on public.member_asset_progress (resource_id, state);
+
 alter table public.member_offerings enable row level security;
 alter table public.member_entitlements enable row level security;
 alter table public.member_resources enable row level security;
+alter table public.member_program_progress enable row level security;
+alter table public.member_asset_progress enable row level security;
 
 drop policy if exists "MFA members can read offerings" on public.member_offerings;
 create policy "MFA members can read offerings"
@@ -77,13 +105,95 @@ create policy "Members can read resources for active programs"
 
 revoke all on public.member_offerings, public.member_entitlements, public.member_resources from anon, authenticated;
 grant select on public.member_offerings, public.member_entitlements, public.member_resources to authenticated;
+revoke all on public.member_program_progress, public.member_asset_progress from anon, authenticated;
+grant select on public.member_program_progress, public.member_asset_progress to authenticated;
+
+drop policy if exists "MFA members can read their program progress" on public.member_program_progress;
+create policy "MFA members can read their program progress"
+  on public.member_program_progress for select to authenticated
+  using (user_id = (select auth.uid()) and ((select auth.jwt()) ->> 'aal') = 'aal2');
+
+drop policy if exists "MFA members can read their asset progress" on public.member_asset_progress;
+create policy "MFA members can read their asset progress"
+  on public.member_asset_progress for select to authenticated
+  using (user_id = (select auth.uid()) and ((select auth.jwt()) ->> 'aal') = 'aal2');
+
+create or replace function public.member_set_asset_state(target_resource_id text, target_state text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  current_user_id uuid := auth.uid();
+  target_offering_id text;
+  all_assets_complete boolean;
+begin
+  if current_user_id is null or (auth.jwt() ->> 'aal') <> 'aal2' then
+    raise exception 'Complete two-factor verification first';
+  end if;
+  if target_state not in ('in_progress', 'completed') then
+    raise exception 'Choose Start or Complete';
+  end if;
+
+  select r.offering_id into target_offering_id
+  from public.member_resources r
+  where r.id = target_resource_id and r.published;
+  if target_offering_id is null then raise exception 'This asset is not available'; end if;
+
+  if not exists (
+    select 1 from public.member_entitlements e
+    where e.user_id = current_user_id and e.offering_id = target_offering_id
+      and e.state = 'active' and e.starts_at <= now()
+      and (e.expires_at is null or e.expires_at > now())
+  ) then raise exception 'Active program access is required'; end if;
+
+  insert into public.member_asset_progress (user_id, resource_id, state, started_at, completed_at, updated_at)
+  values (current_user_id, target_resource_id, target_state, now(),
+    case when target_state = 'completed' then now() else null end, now())
+  on conflict (user_id, resource_id) do update set
+    state = case when member_asset_progress.state = 'completed' then 'completed' else excluded.state end,
+    completed_at = case
+      when member_asset_progress.state = 'completed' then member_asset_progress.completed_at
+      when excluded.state = 'completed' then now()
+      else null end,
+    updated_at = now();
+
+  insert into public.member_program_progress (user_id, offering_id, state, started_at, completed_at, updated_at)
+  values (current_user_id, target_offering_id, 'in_progress', now(), null, now())
+  on conflict (user_id, offering_id) do update set updated_at = now();
+
+  select not exists (
+    select 1 from public.member_resources r
+    where r.offering_id = target_offering_id and r.published
+      and not exists (
+        select 1 from public.member_asset_progress p
+        where p.user_id = current_user_id and p.resource_id = r.id and p.state = 'completed'
+      )
+  ) into all_assets_complete;
+
+  if all_assets_complete then
+    update public.member_program_progress
+      set state = 'completed', completed_at = coalesce(completed_at, now()), updated_at = now()
+      where user_id = current_user_id and offering_id = target_offering_id;
+  end if;
+end;
+$$;
+
+revoke all on function public.member_set_asset_state(text, text) from public, anon;
+grant execute on function public.member_set_asset_state(text, text) to authenticated;
 
 insert into public.member_offerings (id, kind, name, description)
-values ('sample-program', 'program', 'Sample program', 'Placeholder for the program and its deliberate course.')
+values ('sample-program', 'program', 'Learning Program', 'A guided program made up of three starter assets.')
 on conflict (id) do update set kind = excluded.kind, name = excluded.name, description = excluded.description;
 
+update public.member_resources set published = false where id = 'sample-course-placeholder';
+
 insert into public.member_resources (id, offering_id, title, description, sort_order, published)
-values ('sample-course-placeholder', 'sample-program', 'Course content placeholder', 'The program’s deliberate course sequence and activities will appear here.', 1, true)
+values
+  ('learning-asset-1', 'sample-program', 'Asset 1', 'A starter asset in this program.', 1, true),
+  ('learning-asset-2', 'sample-program', 'Asset 2', 'A starter asset in this program.', 2, true),
+  ('learning-asset-3', 'sample-program', 'Asset 3', 'A starter asset in this program.', 3, true)
 on conflict (id) do update set offering_id = excluded.offering_id, title = excluded.title,
   description = excluded.description, sort_order = excluded.sort_order, published = excluded.published;
 
@@ -92,4 +202,8 @@ comment on table public.member_offerings is
 comment on table public.member_entitlements is
   'One license per member and program; billing transactions are recorded separately.';
 comment on table public.member_resources is
-  'Course resources inside a program; visible only to members with active program access.';
+  'Assets inside a program; visible only to members with active program access.';
+comment on table public.member_asset_progress is
+  'Per-member state and timestamps for each program asset.';
+comment on table public.member_program_progress is
+  'Per-member state and timestamps for each program journey.';

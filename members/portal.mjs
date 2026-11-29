@@ -1,7 +1,7 @@
 import { createAdminPanel } from './admin-panel.mjs';
 import { safeActionUrl } from './page-utils.mjs';
 import { config } from './config.js';
-import { createAuthService } from './auth-service.mjs?v=product-entitlements';
+import { createAuthService } from './auth-service.mjs?v=program-assets-v1';
 
 const $ = id => document.getElementById(id);
 let service, client, pendingFactor, preview = false, generation = 0, working = false;
@@ -89,7 +89,7 @@ async function refresh() {
   $('account-label').textContent = 'Your space';
   $('save').textContent = 'Save profile';
   $('access-note').textContent = access?.active ? (pages.length ? 'Your approved member resources.' : 'Your access is approved. No resources have been published yet.') : 'Your account is verified. Member resources will appear here after Dan approves access. You can save your profile now.';
-  renderEntitlements(entitlements);
+  renderEntitlements(entitlements, service);
   for (const page of pages) {
     const article = document.createElement('article');
     const title = document.createElement('h3');
@@ -119,7 +119,9 @@ async function refresh() {
   message('Two-factor verification complete.');
 }
 
-function renderEntitlements(rows) {
+function renderEntitlements(rows, authService) {
+  $('entitlements').replaceChildren();
+  $('entitlements-note').textContent = '';
   if (!rows.length) {
     $('entitlements-note').textContent = 'No program licenses have been assigned to this account yet.';
     return;
@@ -143,24 +145,34 @@ function renderEntitlements(rows) {
     const accessLabel = row.state === 'revoked' ? 'Access revoked' : available ? 'Access available' : row.state === 'pending' || !started ? 'Access pending' : 'Access expired';
     status.textContent = `Program · ${accessLabel} · ${grantLabels[row.grant_source] || 'Access source unavailable'}`;
     card.append(title, description, status);
+    const programProgress = offering.member_program_progress?.[0];
+    const journey = document.createElement('p');
+    journey.className = 'journey-state';
+    journey.textContent = `Your program journey: ${programProgress?.state === 'completed' ? 'Complete' : programProgress?.state === 'in_progress' ? 'In progress' : 'Not started'}`;
+    card.append(journey);
     if (available) {
-      for (const resource of offering.member_resources || []) {
+      for (const resource of [...(offering.member_resources || [])].sort((a, b) => a.sort_order - b.sort_order)) {
         const item = document.createElement('div');
         item.className = 'program-resource';
         const resourceTitle = document.createElement('h5');
         resourceTitle.textContent = resource.title;
         const resourceDescription = document.createElement('p');
         resourceDescription.textContent = resource.description;
-        item.append(resourceTitle, resourceDescription);
-        const href = safeActionUrl(resource.action_url);
-        if (href) {
-          const link = document.createElement('a');
-          link.href = href;
-          link.textContent = 'Open resource';
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.className = 'resource-action';
-          item.append(link);
+        const assetProgress = resource.member_asset_progress?.[0];
+        const assetState = document.createElement('p');
+        assetState.className = 'asset-state';
+        assetState.textContent = assetProgress?.state === 'completed' ? 'Complete' : assetProgress?.state === 'in_progress' ? 'In progress' : 'Not started';
+        item.append(resourceTitle, resourceDescription, assetState);
+        if (assetProgress?.state !== 'completed') {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'asset-action';
+          button.textContent = assetProgress?.state === 'in_progress' ? 'Complete' : 'Start';
+          button.addEventListener('click', () => act(button, async () => {
+            await authService.setAssetState(resource.id, assetProgress?.state === 'in_progress' ? 'completed' : 'in_progress');
+            renderEntitlements(await authService.entitlements(), authService);
+          }));
+          item.append(button);
         }
         card.append(item);
       }
