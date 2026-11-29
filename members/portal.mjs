@@ -1,7 +1,7 @@
 import { createAdminPanel } from './admin-panel.mjs';
 import { safeActionUrl } from './page-utils.mjs';
 import { config } from './config.js';
-import { createAuthService } from './auth-service.mjs';
+import { createAuthService } from './auth-service.mjs?v=product-entitlements';
 
 const $ = id => document.getElementById(id);
 let service, client, pendingFactor, preview = false, generation = 0, working = false;
@@ -15,6 +15,8 @@ function clearPrivate() {
   $('profile-form').reset();
   $('reset-password-form').reset();
   $('pages').replaceChildren();
+  $('entitlements').replaceChildren();
+  $('entitlements-note').textContent = '';
   $('identity').textContent = '';
   $('access-note').textContent = '';
   $('secret').value = '';
@@ -78,13 +80,16 @@ async function refresh() {
     return;
   }
   // Fail closed: keep the private panel hidden until all required reads succeed.
-  const [profile, access, pages, role] = await Promise.all([service.profile(), service.membership(), service.pages(), service.role()]);
+  const [profile, access, pages, role, entitlements] = await Promise.all([
+    service.profile(), service.membership(), service.pages(), service.role(), service.entitlements(),
+  ]);
   if (version !== generation) return;
   for (const name of ['display_name', 'organization', 'interests']) $('profile-form').elements[name].value = profile?.[name] || '';
   $('identity').textContent = state.user.email || 'Signed-in member';
   $('account-label').textContent = 'Your space';
   $('save').textContent = 'Save profile';
   $('access-note').textContent = access?.active ? (pages.length ? 'Your approved member resources.' : 'Your access is approved. No resources have been published yet.') : 'Your account is verified. Member resources will appear here after Dan approves access. You can save your profile now.';
+  renderEntitlements(entitlements);
   for (const page of pages) {
     const article = document.createElement('article');
     const title = document.createElement('h3');
@@ -112,6 +117,63 @@ async function refresh() {
   show('account');
   adminPanel.configure(service, state.user.id, role.role, access?.active === true);
   message('Two-factor verification complete.');
+}
+
+function renderEntitlements(rows) {
+  if (!rows.length) {
+    $('entitlements-note').textContent = 'No program licenses have been assigned to this account yet.';
+    return;
+  }
+  const grantLabels = {
+    manual: 'Access assigned manually', purchase: 'Purchase access', subscription: 'Subscription access',
+  };
+  for (const row of rows) {
+    const offering = row.member_offerings;
+    const card = document.createElement('article');
+    card.className = 'entitlement-card';
+    const title = document.createElement('h4');
+    title.textContent = offering.name;
+    const description = document.createElement('p');
+    description.textContent = offering.description || 'Program access.';
+    const status = document.createElement('p');
+    const now = Date.now();
+    const started = !row.starts_at || Date.parse(row.starts_at) <= now;
+    const unexpired = !row.expires_at || Date.parse(row.expires_at) > now;
+    const available = row.state === 'active' && started && unexpired;
+    const accessLabel = row.state === 'revoked' ? 'Access revoked' : available ? 'Access available' : row.state === 'pending' || !started ? 'Access pending' : 'Access expired';
+    status.textContent = `Program · ${accessLabel} · ${grantLabels[row.grant_source] || 'Access source unavailable'}`;
+    card.append(title, description, status);
+    if (available) {
+      for (const resource of offering.member_resources || []) {
+        const item = document.createElement('div');
+        item.className = 'program-resource';
+        const resourceTitle = document.createElement('h5');
+        resourceTitle.textContent = resource.title;
+        const resourceDescription = document.createElement('p');
+        resourceDescription.textContent = resource.description;
+        item.append(resourceTitle, resourceDescription);
+        const href = safeActionUrl(resource.action_url);
+        if (href) {
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = 'Open resource';
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'resource-action';
+          item.append(link);
+        }
+        card.append(item);
+      }
+    }
+    if (row.expires_at) {
+      const expiry = document.createElement('p');
+      expiry.className = 'subtle';
+      expiry.textContent = `Access until ${new Date(row.expires_at).toLocaleDateString()}`;
+      card.append(expiry);
+    }
+    $('entitlements').append(card);
+  }
+  $('entitlements-note').textContent = 'Program access is available only while its license is active and within its assigned dates.';
 }
 
 let emailPanel = $('login-panel');
