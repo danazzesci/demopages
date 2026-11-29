@@ -48,7 +48,7 @@ async function loadLicenses() {
   body.replaceChildren();
   if (!rows.length) {
     const row = document.createElement('tr'), cell = document.createElement('td');
-    cell.colSpan = 4; cell.textContent = 'No program licenses have been assigned.'; row.append(cell); body.append(row); return;
+    cell.colSpan = 5; cell.textContent = 'No program licenses have been assigned.'; row.append(cell); body.append(row); return;
   }
   for (const license of rows) {
     const row = document.createElement('tr');
@@ -56,6 +56,7 @@ async function loadLicenses() {
       memberById.get(license.user_id) || license.user_id,
       offeringById.get(license.offering_id) || license.offering_id,
       license.state === 'active' ? 'Active' : 'Revoked',
+      license.instance_id ? (license.instance_state === 'completed' ? 'Complete' : license.instance_state === 'in_progress' ? 'In progress' : 'Not started') : 'Not joined',
       `${new Date(license.starts_at).toLocaleString()} – ${license.expires_at ? new Date(license.expires_at).toLocaleString() : 'No expiry'}`,
     ]) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
     body.append(row);
@@ -130,16 +131,15 @@ $('license-form').addEventListener('submit', async event => {
     const starts = form.elements.starts_at.value ? new Date(form.elements.starts_at.value).toISOString() : new Date().toISOString();
     const expires = form.elements.expires_at.value ? new Date(form.elements.expires_at.value).toISOString() : null;
     if (expires && Date.parse(expires) <= Date.parse(starts)) throw new Error('Expiry must be later than the access start.');
-    checked(await client.rpc('admin_set_program_entitlement', {
+    checked(await client.rpc('admin_join_program', {
       target_id: form.elements.user_id.value,
       target_offering: form.elements.offering_id.value,
-      grant_access: true,
       starts: starts,
       expires: expires,
     }));
-    licenseStatus('Program access granted.');
+    licenseStatus('Member joined to the program. Their journey is ready to begin.');
     await loadLicenses();
-  } catch (error) { licenseStatus(error.message || 'Could not update program access.'); }
+  } catch (error) { licenseStatus(error.message || 'Could not join the member to this program.'); }
   finally { busy = false; button.disabled = false; }
 });
 

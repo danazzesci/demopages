@@ -68,7 +68,7 @@ export function createAuthService(client, redirectTo) {
     async entitlements() {
       const user = await requireMfa();
       return checked(await client.from('member_entitlements')
-        .select('id,state,grant_source,starts_at,expires_at,member_offerings!inner(id,name,description,kind,member_resources(id,title,description,action_url,sort_order,member_asset_progress(state,started_at,completed_at)),member_program_progress(state,started_at,completed_at))')
+        .select('id,state,grant_source,starts_at,expires_at,member_offerings!inner(id,name,description,kind,member_resources(id,title,description,action_url,sort_order),member_program_instances(id,state,joined_at,started_at,completed_at,member_instance_asset_progress(resource_id,state,started_at,completed_at)))')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false }));
     },
@@ -76,6 +76,15 @@ export function createAuthService(client, redirectTo) {
       await requireMfa();
       if (!['in_progress', 'completed'].includes(state)) throw new Error('Choose Start or Complete.');
       checked(await client.rpc('member_set_asset_state', {
+        target_resource_id: resourceId,
+        target_state: state,
+      }));
+    },
+    async setInstanceAssetState(instanceId, resourceId, state) {
+      await requireMfa();
+      if (!['in_progress', 'completed'].includes(state)) throw new Error('Choose Start or Complete.');
+      checked(await client.rpc('member_set_instance_asset_state', {
+        target_instance_id: instanceId,
         target_resource_id: resourceId,
         target_state: state,
       }));

@@ -10,14 +10,24 @@ create table if not exists public.fa1a_admin_logins (
 
 alter table public.fa1a_admin_logins enable row level security;
 revoke all on public.fa1a_admin_logins from public, anon, authenticated;
+grant select on public.fa1a_admin_logins to service_role;
+grant select (user_id, role) on public.member_roles to service_role;
+grant select (user_id, active) on public.member_access to service_role;
+grant select (singleton, admin_locked) on public.member_security_control to service_role;
+grant select (user_id) on public.member_quarantine to service_role;
 
+drop function if exists public.admin_program_entitlements();
 create or replace function public.admin_program_entitlements()
 returns table (
   user_id uuid,
   offering_id text,
   state text,
   starts_at timestamptz,
-  expires_at timestamptz
+  expires_at timestamptz,
+  instance_id uuid,
+  instance_state text,
+  joined_at timestamptz,
+  completed_at timestamptz
 )
 language plpgsql
 security definer
@@ -36,8 +46,11 @@ begin
     raise exception 'Approved superadmin access required' using errcode = '42501';
   end if;
   return query
-    select e.user_id, e.offering_id, e.state, e.starts_at, e.expires_at
+    select e.user_id, e.offering_id, e.state, e.starts_at, e.expires_at,
+      i.id, i.state, i.joined_at, i.completed_at
     from public.member_entitlements e
+    left join public.member_program_instances i
+      on i.user_id = e.user_id and i.offering_id = e.offering_id
     order by e.created_at desc;
 end
 $function$;
@@ -108,3 +121,93 @@ $function$;
 
 revoke all on function public.admin_set_program_entitlement(uuid, text, boolean, timestamptz, timestamptz) from public, anon;
 grant execute on function public.admin_set_program_entitlement(uuid, text, boolean, timestamptz, timestamptz) to authenticated;
+
+create or replace function public.admin_join_program(
+  target_id uuid,
+  target_offering text,
+  starts timestamptz default null,
+  expires timestamptz default null
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  new_instance_id uuid;
+  asset_count integer;
+  current_entitlement public.member_entitlements%rowtype;
+begin
+  perform public.assert_admin_open();
+  if auth.uid() is null or (auth.jwt()->>'aal') is distinct from 'aal2' then
+    raise exception 'Two-factor verification required' using errcode = '42501';
+  end if;
+  if not exists (
+    select 1 from public.member_roles r
+    join public.member_access a using (user_id)
+    where r.user_id = auth.uid() and r.role = 'superadmin' and a.active
+  ) then
+    raise exception 'Approved superadmin access required' using errcode = '42501';
+  end if;
+  if target_id is null or target_offering is null then
+    raise exception 'Member and program are required';
+  end if;
+  if not exists (select 1 from auth.users u where u.id = target_id) then
+    raise exception 'Member account does not exist';
+  end if;
+  if exists (select 1 from public.member_quarantine q where q.user_id = target_id) then
+    raise exception 'Quarantined accounts require project-owner recovery';
+  end if;
+  if not exists (select 1 from public.member_offerings o where o.id = target_offering and o.kind = 'program') then
+    raise exception 'Program does not exist';
+  end if;
+  if expires is not null and expires <= coalesce(starts, now()) then
+    raise exception 'Expiry must be later than the access start';
+  end if;
+  if exists (select 1 from public.member_program_instances i where i.user_id = target_id and i.offering_id = target_offering) then
+    raise exception 'This member is already joined to the program';
+  end if;
+
+  select count(*) into asset_count
+  from public.member_resources r where r.offering_id = target_offering and r.published;
+  if asset_count = 0 then raise exception 'The program has no published assets'; end if;
+
+  select e.* into current_entitlement from public.member_entitlements e
+  where e.user_id = target_id and e.offering_id = target_offering for update;
+  if not found then
+    insert into public.member_entitlements (user_id, offering_id, state, grant_source, starts_at, expires_at)
+    values (target_id, target_offering, 'active', 'manual', coalesce(starts, now()), expires);
+  elsif current_entitlement.state <> 'active'
+    or current_entitlement.starts_at > coalesce(starts, now())
+    or (current_entitlement.expires_at is not null and current_entitlement.expires_at <= coalesce(starts, now())) then
+    update public.member_entitlements set state = 'active', grant_source = 'manual',
+      starts_at = coalesce(starts, now()), expires_at = expires
+    where id = current_entitlement.id;
+  end if;
+
+  insert into public.member_program_instances (user_id, offering_id, state, joined_by)
+  values (target_id, target_offering, 'not_started', auth.uid())
+  returning id into new_instance_id;
+
+  insert into public.member_instance_asset_progress (instance_id, resource_id, state)
+  select new_instance_id, r.id, 'not_started'
+  from public.member_resources r
+  where r.offering_id = target_offering and r.published
+  order by r.sort_order, r.id;
+
+  insert into public.member_admin_audit (actor_id, target_id, new_values)
+  values (auth.uid(), target_id, jsonb_build_object(
+    'operation', 'join_program',
+    'offering_id', target_offering,
+    'instance_id', new_instance_id,
+    'asset_count', asset_count,
+    'starts_at', coalesce(starts, now()),
+    'expires_at', expires
+  ));
+
+  return new_instance_id;
+end
+$function$;
+
+revoke all on function public.admin_join_program(uuid, text, timestamptz, timestamptz) from public, anon;
+grant execute on function public.admin_join_program(uuid, text, timestamptz, timestamptz) to authenticated;

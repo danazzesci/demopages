@@ -71,11 +71,42 @@ create table if not exists public.member_asset_progress (
 create index if not exists member_asset_progress_resource_idx
   on public.member_asset_progress (resource_id, state);
 
+-- An administrator creates one unique journey when a learner joins a program.
+create table if not exists public.member_program_instances (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  offering_id text not null references public.member_offerings(id) on update cascade on delete cascade,
+  state text not null default 'not_started' check (state in ('not_started', 'in_progress', 'completed')),
+  joined_by uuid not null references auth.users(id),
+  joined_at timestamptz not null default now(),
+  started_at timestamptz,
+  completed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  unique (user_id, offering_id),
+  check ((state = 'completed' and completed_at is not null) or (state <> 'completed' and completed_at is null))
+);
+
+create table if not exists public.member_instance_asset_progress (
+  instance_id uuid not null references public.member_program_instances(id) on delete cascade,
+  resource_id text not null references public.member_resources(id) on update cascade on delete cascade,
+  state text not null default 'not_started' check (state in ('not_started', 'in_progress', 'completed')),
+  started_at timestamptz,
+  completed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (instance_id, resource_id),
+  check ((state = 'completed' and completed_at is not null) or (state <> 'completed' and completed_at is null))
+);
+
+create index if not exists member_program_instances_user_idx
+  on public.member_program_instances (user_id, joined_at desc);
+
 alter table public.member_offerings enable row level security;
 alter table public.member_entitlements enable row level security;
 alter table public.member_resources enable row level security;
 alter table public.member_program_progress enable row level security;
 alter table public.member_asset_progress enable row level security;
+alter table public.member_program_instances enable row level security;
+alter table public.member_instance_asset_progress enable row level security;
 
 drop policy if exists "MFA members can read offerings" on public.member_offerings;
 create policy "MFA members can read offerings"
@@ -107,6 +138,8 @@ revoke all on public.member_offerings, public.member_entitlements, public.member
 grant select on public.member_offerings, public.member_entitlements, public.member_resources to authenticated;
 revoke all on public.member_program_progress, public.member_asset_progress from anon, authenticated;
 grant select on public.member_program_progress, public.member_asset_progress to authenticated;
+revoke all on public.member_program_instances, public.member_instance_asset_progress from anon, authenticated;
+grant select on public.member_program_instances, public.member_instance_asset_progress to authenticated;
 
 drop policy if exists "MFA members can read their program progress" on public.member_program_progress;
 create policy "MFA members can read their program progress"
@@ -117,6 +150,94 @@ drop policy if exists "MFA members can read their asset progress" on public.memb
 create policy "MFA members can read their asset progress"
   on public.member_asset_progress for select to authenticated
   using (user_id = (select auth.uid()) and ((select auth.jwt()) ->> 'aal') = 'aal2');
+
+drop policy if exists "MFA members can read their program instances" on public.member_program_instances;
+create policy "MFA members can read their program instances"
+  on public.member_program_instances for select to authenticated
+  using (user_id = (select auth.uid()) and ((select auth.jwt()) ->> 'aal') = 'aal2');
+
+drop policy if exists "MFA members can read asset progress for their instances" on public.member_instance_asset_progress;
+create policy "MFA members can read asset progress for their instances"
+  on public.member_instance_asset_progress for select to authenticated
+  using (
+    ((select auth.jwt()) ->> 'aal') = 'aal2'
+    and exists (
+      select 1 from public.member_program_instances i
+      where i.id = member_instance_asset_progress.instance_id
+        and i.user_id = (select auth.uid())
+    )
+  );
+
+create or replace function public.member_set_instance_asset_state(
+  target_instance_id uuid, target_resource_id text, target_state text
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  current_user_id uuid := auth.uid();
+  target_offering_id text;
+  current_asset_state text;
+  all_assets_complete boolean;
+begin
+  if current_user_id is null or (auth.jwt()->>'aal') is distinct from 'aal2' then
+    raise exception 'Complete two-factor verification first' using errcode = '42501';
+  end if;
+  if target_state not in ('in_progress', 'completed') then
+    raise exception 'Choose Start or Complete';
+  end if;
+
+  select i.offering_id into target_offering_id
+  from public.member_program_instances i
+  where i.id = target_instance_id and i.user_id = current_user_id;
+  if target_offering_id is null then raise exception 'Program journey not found'; end if;
+  if not exists (
+    select 1 from public.member_entitlements e
+    where e.user_id = current_user_id and e.offering_id = target_offering_id
+      and e.state = 'active' and e.starts_at <= now()
+      and (e.expires_at is null or e.expires_at > now())
+  ) then raise exception 'Active program access is required'; end if;
+
+  select p.state into current_asset_state
+  from public.member_instance_asset_progress p
+  join public.member_resources r on r.id = p.resource_id
+  where p.instance_id = target_instance_id and p.resource_id = target_resource_id
+    and r.offering_id = target_offering_id and r.published
+  for update of p;
+  if current_asset_state is null then raise exception 'This asset is not part of the journey'; end if;
+  if current_asset_state = 'completed' then return; end if;
+  if target_state = 'completed' and current_asset_state <> 'in_progress' then
+    raise exception 'Start this asset before completing it';
+  end if;
+
+  update public.member_instance_asset_progress
+  set state = target_state,
+      started_at = coalesce(started_at, now()),
+      completed_at = case when target_state = 'completed' then now() else null end,
+      updated_at = now()
+  where instance_id = target_instance_id and resource_id = target_resource_id;
+
+  update public.member_program_instances
+  set state = 'in_progress', started_at = coalesce(started_at, now()), updated_at = now()
+  where id = target_instance_id and state = 'not_started';
+
+  select not exists (
+    select 1 from public.member_instance_asset_progress p
+    join public.member_resources r on r.id = p.resource_id
+    where p.instance_id = target_instance_id and r.published and p.state <> 'completed'
+  ) into all_assets_complete;
+  if all_assets_complete then
+    update public.member_program_instances
+    set state = 'completed', completed_at = coalesce(completed_at, now()), updated_at = now()
+    where id = target_instance_id;
+  end if;
+end
+$function$;
+
+revoke all on function public.member_set_instance_asset_state(uuid, text, text) from public, anon;
+grant execute on function public.member_set_instance_asset_state(uuid, text, text) to authenticated;
 
 create or replace function public.member_set_asset_state(target_resource_id text, target_state text)
 returns void
@@ -213,4 +334,8 @@ comment on table public.member_resources is
 comment on table public.member_asset_progress is
   'Per-member state and timestamps for each program asset.';
 comment on table public.member_program_progress is
-  'Per-member state and timestamps for each program journey.';
+  'Legacy per-member program progress; new joins use member_program_instances.';
+comment on table public.member_program_instances is
+  'One administrator-created program journey per learner and program.';
+comment on table public.member_instance_asset_progress is
+  'Per-asset states belonging to one learner program instance.';

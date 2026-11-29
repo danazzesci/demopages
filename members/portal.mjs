@@ -145,10 +145,11 @@ function renderEntitlements(rows, authService) {
     const accessLabel = row.state === 'revoked' ? 'Access revoked' : available ? 'Access available' : row.state === 'pending' || !started ? 'Access pending' : 'Access expired';
     status.textContent = `Program · ${accessLabel} · ${grantLabels[row.grant_source] || 'Access source unavailable'}`;
     card.append(title, description, status);
-    const programProgress = offering.member_program_progress?.[0];
+    const programInstance = offering.member_program_instances?.[0];
     const journey = document.createElement('p');
     journey.className = 'journey-state';
-    journey.textContent = `Your program journey: ${programProgress?.state === 'completed' ? 'Complete' : programProgress?.state === 'in_progress' ? 'In progress' : 'Not started'}`;
+    journey.textContent = `Your program journey: ${programInstance?.state === 'completed' ? 'Complete' : programInstance?.state === 'in_progress' ? 'In progress' : programInstance ? 'Not started' : 'Not joined'}`;
+    if (!programInstance) journey.setAttribute('aria-label', 'Your program journey: Not joined. Ask the administrator to join you to this program.');
     card.append(journey);
     if (available) {
       for (const resource of [...(offering.member_resources || [])].sort((a, b) => a.sort_order - b.sort_order)) {
@@ -158,18 +159,18 @@ function renderEntitlements(rows, authService) {
         resourceTitle.textContent = resource.title;
         const resourceDescription = document.createElement('p');
         resourceDescription.textContent = resource.description;
-        const assetProgress = resource.member_asset_progress?.[0];
+        const assetProgress = programInstance?.member_instance_asset_progress?.find(progress => progress.resource_id === resource.id);
         const assetState = document.createElement('p');
         assetState.className = 'asset-state';
-        assetState.textContent = assetProgress?.state === 'completed' ? 'Complete' : assetProgress?.state === 'in_progress' ? 'In progress' : 'Not started';
+        assetState.textContent = !programInstance ? 'Available after you are joined to the program' : assetProgress?.state === 'completed' ? 'Complete' : assetProgress?.state === 'in_progress' ? 'In progress' : 'Not started';
         item.append(resourceTitle, resourceDescription, assetState);
-        if (assetProgress?.state !== 'completed') {
+        if (programInstance && assetProgress?.state !== 'completed') {
           const button = document.createElement('button');
           button.type = 'button';
           button.className = 'asset-action';
           button.textContent = assetProgress?.state === 'in_progress' ? 'Complete' : 'Start';
           button.addEventListener('click', () => act(button, async () => {
-            await authService.setAssetState(resource.id, assetProgress?.state === 'in_progress' ? 'completed' : 'in_progress');
+            await authService.setInstanceAssetState(programInstance.id, resource.id, assetProgress?.state === 'in_progress' ? 'completed' : 'in_progress');
             renderEntitlements(await authService.entitlements(), authService);
           }));
           item.append(button);
