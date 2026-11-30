@@ -85,14 +85,18 @@ begin
     raise exception 'Approved superadmin access required' using errcode = '42501';
   end if;
   return query
-    select a.target_id, u.email::text, a.new_values->>'offering_id',
+  select activity.user_id, activity.user_email, activity.offering_id,
+    activity.activity_label, activity.asset_title, activity.occurred_at, activity.details
+  from (
+    select a.target_id as user_id, u.email::text as user_email,
+      a.new_values->>'offering_id' as offering_id,
       case a.new_values->>'operation'
         when 'join_program' then 'Program joined'
         when 'grant_program_access' then 'Program access granted'
         when 'revoke_program_access' then 'Program access revoked'
         else coalesce(a.new_values->>'operation', 'Administrative change')
-      end,
-      null::text, a.changed_at, a.new_values
+      end as activity_label,
+      null::text as asset_title, a.changed_at as occurred_at, a.new_values as details
     from public.member_admin_audit a
     left join auth.users u on u.id = a.target_id
     where a.new_values ? 'offering_id'
@@ -125,8 +129,9 @@ begin
     join public.member_resources r on r.id = p.resource_id
     join auth.users u on u.id = i.user_id
     where p.completed_at is not null
-    order by occurred_at desc
-    limit 200;
+  ) as activity
+  order by activity.occurred_at desc
+  limit 200;
 end
 $function$;
 
