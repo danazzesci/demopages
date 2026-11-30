@@ -25,7 +25,8 @@
   <meta name="twitter:image" content="https://danschaupner.com/assets/images/previews/home-sharp-v4.png">
   <meta name="twitter:image:alt" content="Dan Schaupner — A site about AI, work, &amp; digital transformation.">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="admin.mjs?v=program-join-v1"></script>
+  <link rel="stylesheet" href="activity.css">
+  <script type="module" src="admin.mjs?v=program-activity-v1"></script>
 </head>
 <body>
   <header><a href="/members/">danschaupner.com <span>/ members</span></a><span class="badge">FA1A · ADMINISTRATION</span></header>
@@ -61,6 +62,12 @@
         </form>
         <p id="license-status" role="status" aria-live="polite"></p>
         <div class="table-wrap"><table><thead><tr><th>Member</th><th>Program</th><th>Access</th><th>Journey</th><th>Valid dates</th></tr></thead><tbody id="licenses"></tbody></table></div>
+        <section class="activity-section" aria-labelledby="activity-title">
+          <div class="dashboard-heading"><div><p class="eyebrow">History</p><h2 id="activity-title">Program activity</h2></div><button id="refresh-activity" class="secondary" type="button">Refresh</button></div>
+          <p class="subtle">Joins, access changes, and recorded asset starts and completions.</p>
+          <p id="activity-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap"><table><thead><tr><th>When</th><th>Member</th><th>Program</th><th>Activity</th><th>Asset</th><th>Details</th></tr></thead><tbody id="activity"></tbody></table></div>
+        </section>
       </section>
       <button id="signout-idle" class="secondary" type="button" hidden>Sign out</button>
     </section>

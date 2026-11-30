@@ -28,6 +28,7 @@ async function loadDashboard() {
     checked(await client.from('member_offerings').select('id,name,description').order('name')),
   ]);
   await loadLicenses();
+  await loadActivity();
   const userSelect = $('license-form').elements.user_id;
   const programSelect = $('license-form').elements.offering_id;
   userSelect.replaceChildren(new Option('Choose a member', ''));
@@ -60,6 +61,42 @@ async function loadLicenses() {
       `${new Date(license.starts_at).toLocaleString()} – ${license.expires_at ? new Date(license.expires_at).toLocaleString() : 'No expiry'}`,
     ]) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
     body.append(row);
+  }
+}
+
+async function loadActivity() {
+  const body = $('activity');
+  const statusNode = $('activity-status');
+  statusNode.textContent = 'Loading program activity…';
+  try {
+    const rows = checked(await client.rpc('admin_program_activity'));
+    const memberById = new Map(members.map(member => [member.user_id, member.email || member.user_id]));
+    const offeringById = new Map(offerings.map(offering => [offering.id, offering.name]));
+    body.replaceChildren();
+    if (!rows.length) {
+      const row = document.createElement('tr'), cell = document.createElement('td');
+      cell.colSpan = 6; cell.textContent = 'No program activity has been recorded.'; row.append(cell); body.append(row);
+    }
+    for (const event of rows) {
+      const row = document.createElement('tr');
+      const detail = event.details && typeof event.details === 'object'
+        ? Object.entries(event.details).filter(([key, value]) => value != null && key !== 'instance_id').map(([key, value]) => `${key.replaceAll('_', ' ')}: ${value}`).join(' · ')
+        : '';
+      const values = [
+        new Date(event.occurred_at).toLocaleString(),
+        memberById.get(event.user_id) || event.user_email || event.user_id,
+        offeringById.get(event.offering_id) || event.offering_id,
+        event.activity_label,
+        event.asset_title || '—',
+        detail || '—',
+      ];
+      for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
+      body.append(row);
+    }
+    statusNode.textContent = `${rows.length} recent ${rows.length === 1 ? 'event' : 'events'}.`;
+  } catch (error) {
+    body.replaceChildren();
+    statusNode.textContent = error.message || 'Could not load program activity.';
   }
 }
 
@@ -139,6 +176,7 @@ $('license-form').addEventListener('submit', async event => {
     }));
     licenseStatus('Member joined to the program. Their journey is ready to begin.');
     await loadLicenses();
+    await loadActivity();
   } catch (error) { licenseStatus(error.message || 'Could not join the member to this program.'); }
   finally { busy = false; button.disabled = false; }
 });
@@ -160,9 +198,17 @@ $('revoke').addEventListener('click', async () => {
       expires: null,
     }));
     licenseStatus('Program access revoked.');
+    await loadActivity();
     await loadLicenses();
   } catch (error) { licenseStatus(error.message || 'Could not revoke program access.'); }
   finally { busy = false; $('revoke').disabled = false; }
+});
+
+$('refresh-activity').addEventListener('click', async () => {
+  const button = $('refresh-activity');
+  button.disabled = true;
+  try { await loadActivity(); }
+  finally { button.disabled = false; }
 });
 
 for (const id of ['signout', 'signout-idle']) $(id).addEventListener('click', async () => {
