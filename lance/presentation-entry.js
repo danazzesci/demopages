@@ -25,6 +25,7 @@
   launch.type = 'button';
   launch.textContent = 'Start presentation with sound';
   launch.setAttribute('aria-describedby', 'presentation-start-status');
+  launch.disabled = true;
   launch.style.cssText = 'position:fixed;z-index:3000;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 20px;border:1px solid #fff8e4aa;border-radius:8px;background:#30283e;color:#fff8e4;font:600 16px/1.3 Arial,sans-serif;box-shadow:0 5px 24px #0008;cursor:pointer';
   document.body.append(launch);
   const launchStatus = document.createElement('p');
@@ -108,4 +109,9 @@
   launch.addEventListener('click', start);
   exit.addEventListener('click', close);
   stage.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  function enableLaunchWhenReady() {
+    if (!document.body.classList.contains('palette-ready')) { requestAnimationFrame(enableLaunchWhenReady); return; }
+    launch.disabled = false;
+  }
+  enableLaunchWhenReady();
 })();;
