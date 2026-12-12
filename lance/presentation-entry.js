@@ -14,6 +14,24 @@
   const exit = stage.querySelector('.presentation-exit');
   let busy = false;
   let portraitFrame;
+  let audioContext;
+  let audioBuffer;
+  let audioSource;
+  const audioOffset = 1.10;
+  const portraitCue = 3.44;
+  const soundtrack = fetch('/lance/assets/presentation/special-intro.mp3').then(response => { if (!response.ok) throw new Error('The intro soundtrack could not be loaded.'); return response.arrayBuffer(); });
+  const launch = document.createElement('button');
+  launch.id = 'presentation-start';
+  launch.type = 'button';
+  launch.textContent = 'Start presentation with sound';
+  launch.setAttribute('aria-describedby', 'presentation-start-status');
+  launch.style.cssText = 'position:fixed;z-index:3000;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 20px;border:1px solid #fff8e4aa;border-radius:8px;background:#30283e;color:#fff8e4;font:600 16px/1.3 Arial,sans-serif;box-shadow:0 5px 24px #0008;cursor:pointer';
+  document.body.append(launch);
+  const launchStatus = document.createElement('p');
+  launchStatus.id = 'presentation-start-status';
+  launchStatus.setAttribute('role', 'status');
+  launchStatus.style.cssText = 'position:fixed;z-index:3000;left:50%;top:calc(50% + 42px);transform:translateX(-50%);margin:0;max-width:min(90vw,600px);color:#fff8e4;font:14px/1.4 Arial,sans-serif;text-align:center';
+  document.body.append(launchStatus);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function origin() {
     const box = canvas.getBoundingClientRect();
@@ -30,7 +48,7 @@
     cancelAnimationFrame(portraitFrame);
     const tick = () => {
       if (!stage.open) return;
-      if ((performance.now() - startTime) / 1000 >= 3.44) portrait.classList.add('portrait-visible');
+      if (audioContext.currentTime - startTime >= portraitCue) portrait.classList.add('portrait-visible');
       else portraitFrame = requestAnimationFrame(tick);
     };
     portraitFrame = requestAnimationFrame(tick);
@@ -38,25 +56,45 @@
   async function start() {
     if (busy || stage.open) return;
     busy = true;
+    launch.disabled = true;
+    launchStatus.textContent = 'Enabling sound and loading the intro…';
     try {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      const resumed = audioContext.resume();
+      const [bytes] = await Promise.all([soundtrack, resumed, portrait.decode().catch(() => {})]);
+      if (!audioBuffer) audioBuffer = await audioContext.decodeAudioData(bytes.slice(0));
+      if (audioContext.state !== 'running') throw new Error('The browser did not enable audio. Click to retry.');
       swirl.src = '/lance/assets/presentation/special-intro-timed.gif';
-      await Promise.all([portrait.decode().catch(() => {}), swirl.decode().catch(() => {})]);
+      await swirl.decode().catch(() => {});
       stage.showModal();
       stage.classList.add('presentation-entering');
       const start = origin();
       void ident.offsetWidth;
       ident.classList.add('ident-playing');
-      cuePortrait(performance.now());
+      audioSource = audioContext.createBufferSource();
+      audioSource.buffer = audioBuffer;
+      audioSource.connect(audioContext.destination);
+      const startedAt = audioContext.currentTime;
+      audioSource.start(startedAt, audioOffset);
+      cuePortrait(startedAt);
       document.body.classList.add('presentation-mode');
+      launchStatus.textContent = '';
+      launch.textContent = 'Replay presentation with sound';
       await animate([start, expanded]);
       stage.classList.remove('presentation-entering');
       exit.focus({ preventScroll: true });
+    } catch (error) {
+      launchStatus.textContent = error.message || 'The intro sound could not start.';
+      launch.textContent = 'Retry presentation with sound';
+      launch.disabled = false;
     } finally { busy = false; }
   }
   async function close() {
     if (busy || !stage.open) return;
     busy = true;
     cancelAnimationFrame(portraitFrame);
+    audioSource?.stop();
+    audioSource = null;
     await animate([expanded, origin()]);
     stage.close();
     ident.classList.remove('ident-playing');
@@ -64,13 +102,10 @@
     portrait.classList.remove('portrait-visible');
     document.body.classList.remove('presentation-mode');
     busy = false;
-    document.querySelector('#content h1')?.focus({ preventScroll: true });
+    launch.disabled = false;
+    launch.focus({ preventScroll: true });
   }
+  launch.addEventListener('click', start);
   exit.addEventListener('click', close);
   stage.addEventListener('cancel', event => { event.preventDefault(); close(); });
-  function launchWhenReady() {
-    if (!document.body.classList.contains('palette-ready')) { requestAnimationFrame(launchWhenReady); return; }
-    requestAnimationFrame(() => requestAnimationFrame(start));
-  }
-  launchWhenReady();
-})();
+})();;
