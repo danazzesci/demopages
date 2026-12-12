@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 24648)
+Total output lines: 792
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -26,16 +29,15 @@
     :root{--plum:#302a3d;--plum-deep:#211c2a;--cream:#fff8e4;--muted:#d8cfbb;--gold:#e6bc80;--rule:#fff8e44a;--green:#b7d5be;--orange:#edc18a;--blue:#a8c7df}
     *{box-sizing:border-box}
     html,body{width:100%;height:100%;margin:0}
-    body{overflow:hidden;background:var(--plum);color:var(--cream);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300}
+    body{overflow:hidden;background:linear-gradient(#19152144,#19152144),url('/lance/assets/master-background.png') center/cover fixed no-repeat;color:var(--cream);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300}
     button,a{font:inherit;color:inherit}
     button{cursor:pointer}
     a{text-decoration-color:#fff8e477;text-underline-offset:.16em}
     a:hover{color:var(--gold)}
-    #stage{position:fixed;inset:clamp(8px,1.4cqw,24px);container-type:size;overflow:hidden;border:2px solid var(--cream);border-radius:clamp(16px,1.55cqw,28px);background:radial-gradient(ellipse at 78% 16%,#473b55 0%,transparent 38%),linear-gradient(135deg,#302a3d 0%,#282232 100%);box-shadow:0 14px 60px #120e1c55}
-    #stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff05,transparent 44%),radial-gradient(ellipse at 9% 100%,#5b3b5940,transparent 42%)}
-    #brand{position:absolute;z-index:3;left:clamp(24px,4.5cqw,74px);top:clamp(18px,3.4cqh,42px);font-size:clamp(12px,.95cqw,16px);letter-spacing:.08em;color:var(--muted)}
-    #frame-label{position:absolute;z-index:3;right:clamp(24px,4.5cqw,74px);top:clamp(18px,3.4cqh,42px);font-size:clamp(10px,.72cqw,13px);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-    #slides{position:absolute;inset:0}
+    #stage{position:fixed;inset:clamp(24px,3.2vw,52px);container-type:size;overflow:visible;border:3px solid var(--cream);border-radius:clamp(20px,2vw,34px);background:radial-gradient(ellipse at 78% 16%,#473b55 0%,transparent 38%),linear-gradient(135deg,#302a3d 0%,#282232 100%);box-shadow:0 14px 60px #120e1c55}
+    #stage:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff05,transparent 44%),radial-gradient(ellipse at 9% 100%,#5b3b5940,transparent 42%)}
+    #slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+    #frame-signature{position:absolute;z-index:6;right:7%;bottom:-.72em;padding:0 16px;background:#282232;color:var(--cream);font-size:clamp(16px,1.55vw,26px);font-weight:400;letter-spacing:.015em;line-height:1.15;white-space:nowrap}
     .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
     .slide.active{display:flex}
     @keyframes arrive{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -316,7 +318,9 @@
     }
     @media(max-width:760px){
       body{overflow:auto}
-      #stage{position:relative;inset:auto;width:calc(100% - 16px);min-height:calc(100dvh - 16px);margin:8px;border-radius:18px;overflow:hidden}
+      body{min-height:100%;overflow:auto;background-attachment:fixed}
+      #stage{position:relative;inset:auto;width:calc(100% - 32px);min-height:calc(100dvh - 48px);margin:24px 16px;border-radius:22px;overflow:visible}
+      #frame-signature{right:8%;bottom:-.7em;font-size:16px;padding:0 10px}
       #slides{position:relative;min-height:calc(100dvh - 20px)}
       .slide{position:relative;min-height:calc(100dvh - 20px);padding:72px 26px 95px;justify-content:flex-start}
       .slide:not(.active){display:none}
@@ -424,147 +428,7 @@
       .endpoint-slide h1{font-size:clamp(30px,7.8cqw,44px)}
       .endpoint-slide .lead{font-size:18px}
       .endpoint-slide .bottomline{font-size:17px}
-      .runtime-arrow{font-size:0;opacity:1;animation:none}
-      .runtime-arrow:before{content:"↓";font-size:22px}
-      .decision-slide h1{font-size:clamp(32px,8cqw,48px)}
-      .decision-slide .lead{font-size:19px}
-      .scale{grid-template-columns:1fr}
-      .scale>div{min-height:0}
-      .path{flex-direction:column;align-items:stretch}
-      .path li+li:before{content:"↓";left:50%;top:-22px}
-      .property-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .source-register{grid-template-columns:1fr;max-height:none}
-      .matrix th,.matrix td{font-size:13px;padding:9px 7px}
-      .intro-slide{padding-top:66px;padding-bottom:95px}
-      .intro-heading{display:block;margin-bottom:18px}
-      .intro-heading h1{font-size:clamp(36px,9cqw,54px)}
-      .intro-credentials{margin-top:5px;font-size:17px}
-      .intro-main,.intro-roles,.intro-experience{grid-template-columns:1fr}
-      .intro-portrait{width:min(220px,70%);margin:0 auto 18px}
-      .intro-courses{grid-template-columns:1fr}
-      .intro-role h2{font-size:19px}
-      .intro-role p,.intro-experience p{font-size:15px}
-      .intro-experience{margin-top:20px}
-      .intro-experience h3{font-size:17px}
-      .topic-slide{padding-top:66px;padding-bottom:96px}
-      .topic-slide h1{font-size:clamp(31px,8cqw,48px)}
-      .topic-grid,.topic-left{grid-template-columns:1fr;grid-template-rows:auto;flex:none}
-      .topic-card img{flex:none;height:auto;max-height:42cqh;object-fit:contain}
-      .topic-right .topic-card img{max-height:52cqh}
-      #controls{position:fixed;left:18px;right:18px;bottom:12px;padding:8px;border:1px solid #fff3;border-radius:12px;background:#211c2ae8;backdrop-filter:blur(8px)}
-      #brand,#frame-label{position:fixed}
-      .bottomline{margin-top:24px}
-      .notes{position:fixed;bottom:72px;left:18px;right:18px;max-height:38cqh}
-    }
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-  </style>
-</head>
-<body>
-  <main id="stage" aria-label="Defeating Cybersecurity Constraints With AI presentation">
-    <h1 id="presentation-title">Defeating Cybersecurity Constraints With AI</h1>
-    <div id="brand">DAN SCHAUPNER</div><div id="frame-label">WORKING PRESENTATION · DECEMBER 2026</div>
-    <div id="slides">
-      <section class="slide cover active" data-label="Opening" aria-labelledby="s1">
-        <div class="cover-mark"></div><p class="kicker">Observed activity · Defender starting points</p>
-        <h1 id="s1">Defeating Cybersecurity Constraints With AI</h1>
-        <p class="lead">How AI may change the constraints around familiar attacks, and what enterprise defenders can check with capabilities already at hand.</p>
-        <div class="bottomline"><strong>Focus:</strong> documented activity, bounded implications, and practical defender checks.</div>
-        <aside class="notes"><strong>Speaker note:</strong> This is an initial working presentation. The four conditions are analytical lenses, not an established taxonomy. Several incident claims come from vendor threat-intelligence reports and should be attributed accordingly.</aside>
-      </section>
-
-      <section class="slide intro-slide" data-label="About Dan Schaupner" aria-labelledby="speaker-title">
-        <p class="kicker">About the speaker</p>
-        <div class="intro-heading"><h1 id="speaker-title">Dan Schaupner</h1><p class="intro-credentials">MBA, CISSP, CISM</p></div>
-        <div class="intro-main">
-          <img class="intro-portrait" src="/cinpa_ai_1226/images/slide-01.jpg" alt="Black and white portrait of Dan Schaupner">
-          <div class="intro-roles">
-            <section class="intro-role"><h2>Associate Director, Ohio Cyber Range Institute</h2><p>Joined in February 2026. Oversees the Ohio Cyber Library.</p></section>
-            <section class="intro-role"><h2>Adjunct Professor, University of Cincinnati</h2><p>Teaching since January 2026.</p><div class="intro-courses"><span>Advanced Topics in Cybersecurity</span><span>Senior Design</span><span>Python and Bash</span><span>Governance, Risk, and Compliance</span><span>Information Security and Assurance</span></div></section>
-          </div>
-        </div>
-        <div class="intro-experience">
-          <section><h3>Government clients</h3><p>DARPA, U.S. Department of Defense, Department of Homeland Security, IRS</p></section>
-          <section><h3>Other clients</h3><p>Global automotive companies, Wall Street firms, banks, an NFL franchise, law enforcement</p></section>
-          <section><h3>Previous work</h3><p>Incident response, training, cloud security architecture, audit, assessments, engineering, leadership</p></section>
-        </div>
-      </section>
-
-      <section class="slide" data-label="OCRI and the Ohio Cyber Library" aria-labelledby="s2">
-        <p class="kicker">Announcement 1 · Ohio Cyber Range Institute</p><div class="announcer"><div><h1 id="s2">Building the Ohio Cyber Library</h1><p class="lead">I’ve been at OCRI since February 2026.</p></div><div><p>The Ohio Cyber Library is being built to make cybersecurity teaching materials available <strong>free to Ohio teachers and nonprofits.</strong></p><p class="small">Use this announcement to name the audience and purpose, then show one concrete example of a resource or lesson when the library’s public entry point is ready.</p><div class="bottomline"><strong>Bridge:</strong> public access to usable cybersecurity learning is one part of strengthening the defender community.</div></div></div>
-        <aside class="notes"><strong>Speaker note:</strong> Add the preferred library URL and a specific example before public presentation. Avoid implying the library is complete if it is still being built.</aside>
-      </section>
-
-      <section class="slide" data-label="ISC2 course announcement" aria-labelledby="s3">
-        <p class="kicker">Announcement 2 · ISC2</p><div class="announcer"><div><h1 id="s3">SAST, DAST &amp; Code Intelligence</h1><p class="lead">An ISC2 course authored by Dan Schaupner, addressing AI and software security testing.</p></div><div><p>Scheduled for release <strong>December 16, 2026</strong>, as part of ISC2’s broader AI security training programs.</p><p class="small">The course sits within ISC2’s software-security learning pathway.</p><p><a href="https://www.isc2.org/Insights/2026/11/isc2-launches-ai-security-academy-to-build-cybersecurity-professionals-ai-security-skills" target="_blank" rel="noopener">ISC2 Academy press release ↗</a><br><a href="https://www.isc2.org/professional-development/certificates/ai-sec-pract-software-security" target="_blank" rel="noopener">ISC2 Software Security certificate ↗</a></p><div class="bottomline"><strong>Bridge:</strong> this talk addresses the operational threat side of the same broader shift.</div></div></div>
-        <aside class="notes"><strong>Speaker note:</strong> The public ISC2 page verified the course as coming in December 2026; December 16 is the release date supplied by Dan and should be confirmed against ISC2’s final announcement before the event. The press release linked here announces the larger AI Security Academy.</aside>
-      </section>
-
-      <section class="slide topic-slide" data-label="Today’s topic" aria-labelledby="topic-title">
-        <p class="kicker">The headlines</p><h1 id="topic-title">Today’s Topic: AI and Attacker Constraints</h1>
-        <div class="topic-grid">
-          <div class="topic-left">
-            <figure class="topic-card"><img src="/cinpa_ai_1226/images/slide-02.webp" alt="The Hill headline: Watch live: House panel examines AI, cybersecurity threats"><figcaption>The Hill</figcaption></figure>
-            <figure class="topic-card"><img src="/cinpa_ai_1226/images/slide-03.webp" alt="The Baltimore Sun headline: Banks are confronting growing risks as AI reshapes cybersecurity threats"><figcaption>The Baltimore Sun</figcaption></figure>
-          </div>
-          <figure class="topic-card topic-right"><img src="/cinpa_ai_1226/images/slide-04.webp" alt="The Times headline: AI hacks are surging, and 95% of UK firms lack basic defences"><figcaption>The Times</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="slide" data-label="The thesis" aria-labelledby="s4">
-        <p class="kicker">Practitioner briefing</p><h1 id="s4">What changes when AI reduces constraints?</h1>
-        <p class="lead">For practitioners who already understand AI, the useful question is what it changes in the work required to develop, adapt, and coordinate an operation.</p>
-        <div class="grid three"><div class="panel"><h2>Familiar techniques</h2><p class="small">Scripting, native tools, access misuse, reconnaissance, and automation predate generative AI.</p></div><div class="panel"><h2>Potential AI contribution</h2><p class="small">Less effort to interpret systems, produce code, troubleshoot, or supervise several tasks.</p></div><div class="panel"><h2>Defender implication</h2><p class="small">Existing safeguards may face more capable, adaptive, or concurrent use.</p></div></div>
-        <div class="bottomline">An enterprise may face changed exposure even when its assets, approved software, and assigned permissions stay the same.</div>
-        <aside class="notes"><strong>Speaker note:</strong> AI does not establish that every operation is faster or more successful. Treat the proposed effects as questions for risk assessment and safeguard testing.</aside>
-      </section>
-
-      <section class="slide agenda-slide" data-label="Discussion roadmap" aria-labelledby="agenda-title">
-        <p class="kicker">Today’s discussion</p>
-        <h1 id="agenda-title">From reduced constraints to defender action</h1>
-        <p class="lead">We’ll examine where AI may reduce effort across four attacker constraints, then consider what defenders can validate in their own environments.</p>
-        <ol class="agenda-list">
-          <li><h2>Four constraints</h2><p>Technical proficiency, individual capability, cognitive capacity, and operational bandwidth.</p></li>
-          <li><h2>Concrete examples</h2><p>What AI may change in each area of cyber work.</p></li>
-          <li><h2>Field reporting</h2><p>What researchers and responders report—and what the evidence does and does not show.</p></li>
-          <li><h2>Defender strategies</h2><p>Practical controls, visibility, and technical tests for encountering AI-enabled threats.</p></li>
-          <li><h2>Open dialogue</h2><p>Questions, implications, and what to assess in your environment.</p></li>
-        </ol>
-        <div class="bottomline">The goal: distinguish reported activity from plausible capability and identify useful defensive tests.</div>
-      </section>
-      <section class="slide" data-label="Four constraints and examples" aria-labelledby="s10">
-        <p class="kicker">Comparative view</p><h1 id="s10">Four constraints and examples</h1>
-        <table class="matrix"><thead><tr><th>Constraint</th><th>Example condition</th><th>Possible AI contribution</th></tr></thead><tbody>
-          <tr><td>Technical proficiency</td><td>Living off the Land</td><td>Understand, adapt, or troubleshoot existing tools</td></tr>
-          <tr><td>Individual competency</td><td>Insider threat amplification</td><td>Help users attempt more technical tasks</td></tr>
-          <tr><td>Cognitive capacity</td><td>Decision-making support</td><td>Interpret results and select next steps</td></tr>
-          <tr><td>Operational bandwidth</td><td>Parallel operations</td><td>Coordinate more simultaneous workstreams</td></tr>
-        </tbody></table>
-        <div class="bottomline">These are hypotheses about changed operating conditions. Test them against your environment and evidence.</div>
-      </section>
-      <section class="slide endpoint-slide" data-label="Living off the Land" aria-labelledby="s6">
-        <p class="kicker">01 · Capability democratization</p><h1 id="s6">Living off the Land (LOTL)</h1>
-        <p class="lead">AI may lower the effort needed to understand or adapt tools already present in an environment: operating-system utilities, PowerShell or Bash, Python, Office scripting, and administrative tools. The activity still depends on access, privileges, and an operator choosing how to use those tools.</p>
-        <div class="grid three">
-          <div class="case"><h2>Huntress recovered AI-assisted PowerShell</h2><p>In a June 2026 intrusion, an actor with compromised credentials used RDP and a custom PowerShell script to enumerate Active Directory, then used legitimate s5cmd and a share-enumeration tool. AI authorship was inferred from code artifacts.</p><a class="source" href="https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory" target="_blank" rel="noopener">Huntress, 8 Jul 2026 ↗</a></div>
-          <div class="case"><h2>Unit 42 linked LLM support with built-in utilities</h2><p>In 2026 Latin American campaigns, researchers observed LOTL activity and operational scripts. Exposed attacker infrastructure supported Unit 42’s assessment that LLMs helped generate workaround scripts and address execution failures.</p><a class="source" href="https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/" target="_blank" rel="noopener">Palo Alto Networks Unit 42, 2 Sep 2026 ↗</a></div>
-          <div class="case"><h2>KONNI deployed an AI-written PowerShell backdoor</h2><p>Check Point reported a 2026 campaign using a PowerShell backdoor with code features consistent with AI generation. This shows assistance with code creation; the actor still introduced malicious code.</p><a class="source" href="https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/" target="_blank" rel="noopener">Check Point Research, 22 Jan 2026 ↗</a></div>
-        </div>
-        <div class="bottomline">Defender question: have we tested safeguards against unauthorized use of authorized software?</div>
-        <aside class="notes"><strong>Evidence boundary:</strong> Huntress recovered the script and assessed its AI authorship from several indicators; it did not recover the prompt history. Unit 42’s AI linkage is also an assessment based on exposed infrastructure. These incidents show AI-assisted scripting and LOTL elements, not a universal shift or a proven increase in actor success. “No new malware” is too absolute: the Huntress actor deployed a new script, though it ran in an existing scripting environment.</aside>
-      </section>
-      <section class="slide" data-label="Insider threat amplification" aria-labelledby="s7">
-        <p class="kicker">02 · Capability democratization</p><h1 id="s7">Insider Amplification</h1>
-        <p class="lead">AI assistance may expand what an individual can attempt by helping with unfamiliar tools, code, and troubleshooting. The person’s assigned access may stay the same. This applies to malicious, negligent, and collusive insiders.</p>
-        <div class="grid"><div><div class="property-list" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="property"><strong>Same permissions</strong><span>Existing identity and access still set the boundary.</span></div><div class="property"><strong>More assistance</strong><span>An external LLM can explain tools, draft code, and help troubleshoot.</span></div></div><div class="bottomline" style="margin-top:12px">Potentially more capable users, without a corresponding privilege change.</div></div>
-          <div class="case"><h2>What the controlled evidence says</h2><p>In RAND’s 2026 randomized trial, 157 participants attempted cyber challenges. On the easiest chain, novices had an 18 percentage-point higher completion estimate with AI than without it; overall uplift estimates were generally not statistically significant, and nearly all participants failed the harder chains.</p><a class="source" href="https://www.rand.org/pubs/research_reports/RRA3892-1.html" target="_blank" rel="noopener">RAND, commissioned by UK AISI, 28 May 2026 ↗</a><br><a class="source" href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">UK AISI, frontier cyber-capability evaluations ↗</a><br><a class="source" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf" target="_blank" rel="noopener">NIST SP 800-53, least privilege and audit controls ↗</a><h2 style="margin-top:18px">What it does not establish</h2><p>The study did not simulate employees misusing real enterprise access. AISI model evaluations also measure model performance, not insider behavior. The reviewed evidence does not show that AI has increased insider incident frequency.</p></div></div>
-        <div class="bottomline">Defender question: does our insider threat assessment reflect what an ordinary employee can now attempt with AI assistance?</div>
-        <aside class="notes"><strong>Qualification:</strong> This is a plausible capability amplification, not a demonstrated rise in malicious, negligent, or collusive insider incidents. RAND described novice uplift estimates as statistically insignificant overall; preserve that caveat. Existing controls include least privilege, audit review, and insider-threat awareness. The question is whether those controls are sufficient under changed user capability.</aside>
-      </section>
-      <section class="slide decision-slide" data-label="Decision-making support" aria-labelledby="s8">
-        <p class="kicker">03 · LLM-enabled operational capacity</p><h1 id="s8">Decision-Making Support</h1>
-        <p class="lead">An LLM may help an operator interpret output, learn an unfamiliar system, troubleshoot a failure, and choose what to try next. The focus here is the decision work between observations and actions.</p>
-        <div class="runtime-board" aria-label="Operational decision loop: observe, interpret, decide, act, and observe the result"><div class="runtime-flow"><div class="runtime-stage"><span class="runtime-emoji">📡</span><strong>Observe<br>result</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🤖🔎</span><strong>Interpret<br>context</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🧭</span><strong>Choose<br>next step</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🛠️</span><strong>Act and<br>observe</strong></div></div><p class="runtime-caption">The AI contribution may be advice, troubleshooting, or action through an agent framework.</p></div>
-        <div class="grid three">
+      …4648 tokens truncated…id three">
           <div class="case"><h2>Research into an unfamiliar vulnerability</h2><p>Microsoft reported Emerald Sleet using an LLM to research the publicly reported MSDT vulnerability. The report documents research support, not proof that AI caused a successful exploit.</p><a class="source" href="https://www.microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai/" target="_blank" rel="noopener">Microsoft Threat Intelligence, 6 Mar 2026 ↗</a></div>
           <div class="case"><h2>Troubleshooting during credential harvesting</h2><p>Google and Mandiant reported an agent handling scanning errors and IP rotation in a Q2 2026 campaign that harvested thousands of credentials.</p><a class="source" href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai" target="_blank" rel="noopener">Google GTIG, 8 Sep 2026 ↗</a></div>
           <div class="case"><h2>AI support across intrusion tasks</h2><p>Anthropic reported that Claude Code agents supported reconnaissance, vulnerability work, lateral movement, data analysis, and other tasks in the September 2025 GTG-1002 campaign.</p><a class="source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic, 13 Nov 2025 ↗</a></div>
@@ -749,6 +613,7 @@
     </div>
     <div class="notes" id="notes-panel" aria-live="polite"></div>
     <nav id="controls" aria-label="Presentation controls"><button class="control" id="prev" aria-label="Previous slide">←</button><div id="progress" aria-hidden="true"><span></span></div><span id="count">01 / 18</span><button class="control" id="notes-toggle" aria-label="Show speaker notes" title="Speaker notes (N)">N</button><button class="control" id="full" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="next" aria-label="Next slide">→</button></nav>
+    <div id="frame-signature" aria-label="danschaupner.com">danschaupner.com</div>
   </main>
   <script>
     (()=>{
