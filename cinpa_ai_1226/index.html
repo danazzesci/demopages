@@ -32,12 +32,15 @@
     a{text-decoration-color:#fff8e477;text-underline-offset:.16em}
     a:hover{color:var(--gold)}
     #stage{position:fixed;inset:clamp(24px,3.2vw,52px);container-type:size;overflow:visible;border:3px solid var(--cream);border-radius:clamp(20px,2vw,34px);background:radial-gradient(ellipse at 78% 16%,#473b5580 0%,transparent 38%),linear-gradient(135deg,#302a3d80 0%,#28223280 100%);box-shadow:0 14px 60px #120e1c55}
-    #stage:fullscreen{inset:clamp(32px,4vw,64px);border-radius:clamp(20px,2vw,34px)}
+    :root:fullscreen #stage{inset:clamp(32px,4vw,64px);border-radius:clamp(20px,2vw,34px)}
+    :root:-webkit-full-screen #stage{inset:clamp(32px,4vw,64px);border-radius:clamp(20px,2vw,34px)}
     #stage:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff05,transparent 44%),radial-gradient(ellipse at 9% 100%,#5b3b5940,transparent 42%)}
     #slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
     #frame-signature{position:absolute;z-index:6;right:7%;bottom:-.72em;padding:0 16px;background:#282232;color:var(--cream);font-size:clamp(16px,1.55vw,26px);font-weight:400;letter-spacing:.015em;line-height:1.15;white-space:nowrap}
-    #stage:fullscreen #controls{bottom:clamp(54px,6vh,76px)}
-    #stage:fullscreen .slide{padding-bottom:clamp(116px,16cqh,152px)}
+    :root:fullscreen #stage #controls{bottom:clamp(54px,6vh,76px)}
+    :root:-webkit-full-screen #stage #controls{bottom:clamp(54px,6vh,76px)}
+    :root:fullscreen #stage .slide{padding-bottom:clamp(116px,16cqh,152px)}
+    :root:-webkit-full-screen #stage .slide{padding-bottom:clamp(116px,16cqh,152px)}
     .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
     .slide.active{display:flex}
     @keyframes arrive{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -335,7 +338,8 @@
       body{overflow:auto}
       body{min-height:100%;overflow:auto;background-attachment:fixed}
       #stage{position:relative;inset:auto;width:calc(100% - 32px);min-height:calc(100dvh - 48px);margin:24px 16px;border-radius:22px;overflow:visible}
-      #stage:fullscreen{position:fixed;inset:clamp(32px,4vw,64px);width:auto;min-height:0;margin:0;border-radius:clamp(20px,2vw,34px)}
+      :root:fullscreen #stage{position:fixed;inset:clamp(32px,4vw,64px);width:auto;min-height:0;margin:0;border-radius:clamp(20px,2vw,34px)}
+      :root:-webkit-full-screen #stage{position:fixed;inset:clamp(32px,4vw,64px);width:auto;min-height:0;margin:0;border-radius:clamp(20px,2vw,34px)}
       #frame-signature{right:8%;bottom:-.7em;font-size:16px;padding:0 10px}
       #slides{position:relative;min-height:calc(100dvh - 20px)}
       .slide{position:relative;min-height:calc(100dvh - 20px);padding:72px 26px 95px;justify-content:flex-start}
@@ -774,7 +778,7 @@
       function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((s,i)=>s.classList.toggle('active',i===current));count.textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;bar.style.width=`${((current+1)/slides.length)*100}%`;notesPanel.innerHTML=slides[current].querySelector('.notes')?.innerHTML||'<strong>No speaker note for this slide.</strong>';notesPanel.classList.remove('open');document.title=`${slides[current].dataset.label} · Defeating Cybersecurity Constraints With AI`}
       document.querySelector('#prev').addEventListener('click',()=>show(current-1));document.querySelector('#next').addEventListener('click',()=>show(current+1));
       document.querySelector('#notes-toggle').addEventListener('click',()=>notesPanel.classList.toggle('open'));
-      document.querySelector('#full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.querySelector('#stage').requestFullscreen();else await document.exitFullscreen()}catch{}});
+      document.querySelector('#full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{}});
       document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('a,button'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key.toLowerCase()==='n')notesPanel.classList.toggle('open');else if(e.key.toLowerCase()==='f')document.querySelector('#full').click();});
       let startX=0;document.querySelector('#stage').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.querySelector('#stage').addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-startX;if(Math.abs(delta)>60)show(current+(delta<0?1:-1))},{passive:true});
       const preview=document.createElement('aside');preview.id='link-preview';preview.setAttribute('role','tooltip');preview.innerHTML='<span class="preview-domain"></span><strong class="preview-title"></strong><p class="preview-context"></p><span class="preview-url"></span>';document.body.append(preview);
