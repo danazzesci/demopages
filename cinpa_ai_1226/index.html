@@ -178,21 +178,26 @@
     .agenda-list h2{margin:0;font-size:clamp(18px,1.45cqw,23px)}
     .agenda-list p{margin:0;color:var(--muted);font-size:clamp(14px,1.12cqw,18px);line-height:1.35}
     .agenda-slide .bottomline{font-size:clamp(16px,1.35cqw,22px)}
-    .defender-ai-slide{padding-top:clamp(40px,5.5cqh,68px);padding-bottom:clamp(56px,7.5cqh,88px)}
-    .defender-ai-slide h1{font-size:clamp(32px,3.7cqw,58px);margin-bottom:10px}
-    .defender-ai-slide .lead{max-width:1160px;font-size:clamp(17px,1.42cqw,23px);margin-bottom:clamp(14px,2cqh,22px)}
-    .defender-ai-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5cqw,20px);margin:0 0 clamp(12px,1.8cqh,20px)}
-    .defender-ai-card{min-width:0;padding:clamp(13px,1.5cqw,20px);border:1px solid #fff8e43b;border-radius:13px;background:#ffffff07}
-    .defender-ai-card:nth-child(1){border-top:3px solid var(--blue)}.defender-ai-card:nth-child(2){border-top:3px solid var(--gold)}.defender-ai-card:nth-child(3){border-top:3px solid var(--green)}
-    .defender-ai-card h2{margin:0 0 9px;font-size:clamp(17px,1.4cqw,22px);font-weight:500}
-    .defender-ai-card p{margin:0 0 7px;color:var(--muted);font-size:clamp(13px,1cqw,16px);line-height:1.35}
-    .defender-ai-card p:last-child{margin-bottom:0}.defender-ai-card strong{color:var(--cream);font-weight:500}
-    .defender-ai-friction{display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.8fr);gap:12px;align-items:center;padding:12px 15px;border-left:3px solid var(--gold);background:#e6bc800d}
-    .defender-ai-friction h2{margin:0;color:var(--gold);font-size:clamp(14px,1.05cqw,17px);letter-spacing:.06em;text-transform:uppercase}
-    .defender-ai-pills{display:flex;flex-wrap:wrap;gap:7px}.defender-ai-pills span{padding:6px 9px;border:1px solid #fff8e433;border-radius:999px;color:var(--muted);font-size:clamp(11px,.84cqw,14px)}
-    .defender-ai-boundary{margin:10px 0 0;color:var(--muted);font-size:clamp(12px,.9cqw,15px);line-height:1.35}
-    .defender-ai-sources{margin:8px 0 0;color:var(--muted);font-size:clamp(10px,.75cqw,12px)}.defender-ai-sources a{color:var(--muted);margin-right:12px}
-    .defender-ai-slide .bottomline{font-size:clamp(15px,1.2cqw,20px);padding-top:9px}
+    .defender-ai-slide{padding-top:clamp(30px,4.2cqh,50px);padding-bottom:clamp(42px,6cqh,64px)}
+    .defender-ai-slide h1{font-size:clamp(32px,3.5cqw,54px);margin-bottom:8px}
+    .defender-ai-slide .lead{max-width:1160px;font-size:clamp(16px,1.3cqw,21px);line-height:1.3;margin-bottom:clamp(8px,1.2cqh,14px)}
+    .defender-ai-svg{display:block;width:100%;height:auto;max-height:58cqh;margin:0;overflow:visible}
+    .defender-ai-svg text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+    .defender-ai-svg .stage-title{fill:var(--cream);font-size:23px;font-weight:600}
+    .defender-ai-svg .stage-number{fill:var(--plum-deep);font-size:17px;font-weight:700;text-anchor:middle}
+    .defender-ai-svg .node-title{fill:var(--cream);font-size:19px;font-weight:600}
+    .defender-ai-svg .node-copy{fill:var(--muted);font-size:15px;font-weight:400}
+    .defender-ai-svg .node-small{fill:var(--muted);font-size:14px;font-weight:400}
+    .defender-ai-svg .route-label{fill:var(--gold);font-size:15px;font-weight:500}
+    .defender-ai-svg .wire{fill:none;stroke:#fff8e4a8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .defender-ai-svg .conditional{stroke:var(--gold);stroke-dasharray:8 7}
+    .defender-ai-svg .node{fill:#302a3dcc;stroke:#fff8e46b;stroke-width:1.5}
+    .defender-ai-svg .agent-mark{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .defender-ai-svg .app-mark{fill:var(--gold)}
+    .defender-ai-svg .human-mark{fill:var(--green)}
+    .defender-ai-svg .muted-icon{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .defender-ai-footnote{margin:2px 0 0;color:var(--muted);font-size:clamp(11px,.82cqw,13px);line-height:1.3}
+    .defender-ai-sources{margin:7px 0 0;color:var(--muted);font-size:clamp(10px,.75cqw,12px)}.defender-ai-sources a{color:var(--muted);margin-right:12px}
     .endpoint-slide{padding-top:clamp(34px,4.5cqh,56px);padding-bottom:clamp(54px,6.5cqh,76px)}
     .endpoint-slide .kicker{margin-bottom:7px}
     .endpoint-slide h1{font-size:clamp(31px,3.35cqw,52px);margin-bottom:8px}
@@ -503,11 +508,10 @@
       .parallel-slide .bottomline{font-size:17px}
       .defender-ai-slide{padding-top:66px;padding-bottom:96px}
       .defender-ai-slide h1{font-size:clamp(31px,8cqw,48px)}
-      .defender-ai-slide .lead{font-size:18px}
-      .defender-ai-flow{grid-template-columns:1fr;gap:9px}
-      .defender-ai-card{padding:13px 14px}.defender-ai-card h2{font-size:18px;margin-bottom:6px}.defender-ai-card p{font-size:14px}
-      .defender-ai-friction{grid-template-columns:1fr;gap:8px}.defender-ai-friction h2{font-size:13px}.defender-ai-pills span{font-size:12px}
-      .defender-ai-boundary{font-size:13px}.defender-ai-sources{font-size:11px}.defender-ai-slide .bottomline{font-size:17px}
+      .defender-ai-slide .lead{font-size:17px}
+      .defender-ai-svg{max-height:none}
+      .defender-ai-footnote{font-size:12px}
+      .defender-ai-sources{font-size:11px}
       .caveat-slide{padding-top:66px;padding-bottom:96px}
       .caveat-slide h1{font-size:clamp(31px,8cqw,48px)}
       .caveat-layout{grid-template-columns:1fr;gap:20px;flex:initial}
@@ -780,33 +784,104 @@
       </section>
 
       <section class="slide defender-ai-slide" data-label="AI-assisted defense" aria-labelledby="s17">
-        <p class="kicker">Defender opportunity · Evidence to decisions</p>
         <h1 id="s17">Defenders <em>can</em> use AI to counter these threats</h1>
         <p class="lead">Grounded in defender intent and evidence, AI can help turn discovery and testing results into decision support for safeguards, architecture, and risk.</p>
-        <div class="defender-ai-flow">
-          <article class="defender-ai-card">
-            <h2>Bring the evidence together</h2>
-            <p><strong>Technical:</strong> discovery, code and configuration analysis, and authorized testing.</p>
-            <p><strong>Context:</strong> intended system operation, reference architectures, security requirements, and threat intelligence.</p>
-          </article>
-          <article class="defender-ai-card">
-            <h2>Build a more useful picture</h2>
-            <p>Trace candidate system, control, and data flows; relate permissions and potential weaknesses to trust boundaries and critical security-zone crossings.</p>
-            <p>Surface supporting evidence, connections, and information gaps for analyst review.</p>
-          </article>
-          <article class="defender-ai-card">
-            <h2>Focus action on context</h2>
-            <p>Compare observed behavior with intended operation. Help identify safeguard or architecture options and prioritize findings by exposure, affected assets, and potential consequence.</p>
-            <p>Use findings to guide the next test or focused follow-up.</p>
-          </article>
-        </div>
-        <div class="defender-ai-friction">
-          <h2>Reduce analysis friction</h2>
-          <div class="defender-ai-pills"><span>Evidence compilation</span><span>Missing-information discovery</span><span>Knowledge continuity</span><span>More focused interviews</span><span>Contextual prioritization</span></div>
-        </div>
-        <p class="defender-ai-boundary"><strong>Operating boundary:</strong> Results depend on evidence coverage and quality. Validate AI-generated interpretations; accountable defenders make the safeguard, architecture, and risk decisions.</p>
+        <svg class="defender-ai-svg" viewBox="0 0 1440 500" role="img" aria-labelledby="s17-diagram-title s17-diagram-desc" preserveAspectRatio="xMidYMid meet">
+          <title id="s17-diagram-title">Evidence-to-decision workflow for AI-assisted cyber defense</title>
+          <desc id="s17-diagram-desc">Enterprise evidence is gathered by three parallel agents and operational sources. An AI application orchestrates and presents findings directly to a human defender. It can optionally request LLM analysis. The defender authorizes action, then the enterprise is re-observed and tested.</desc>
+          <defs>
+            <marker id="s17-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#fff8e4"/></marker>
+            <marker id="s17-arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#e6bc80"/></marker>
+            <marker id="s17-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#b7d5be"/></marker>
+          </defs>
+
+          <!-- Step 1: enterprise and parallel evidence collection -->
+          <circle cx="39" cy="35" r="17" fill="#a8c7df"/><text class="stage-number" x="39" y="41">1</text>
+          <text class="stage-title" x="66" y="42">Collect enterprise evidence</text>
+          <rect class="node" x="25" y="177" width="145" height="132" rx="12"/>
+          <g class="muted-icon" transform="translate(76 194)">
+            <path d="M0 48V15h36v33M-8 48h52M8 15V4h20v11M8 24h6m8 0h6M8 34h6m8 0h6M8 44h6m8 0h6"/>
+          </g>
+          <text class="node-title" x="97" y="271" text-anchor="middle">Enterprise</text>
+          <text class="node-small" x="97" y="292" text-anchor="middle">systems &amp; controls</text>
+
+          <path class="wire" d="M170 243H188V180H207" marker-end="url(#s17-arrow)"/>
+          <path class="wire" d="M170 243H207" marker-end="url(#s17-arrow)"/>
+          <path class="wire" d="M170 243H188V306H207" marker-end="url(#s17-arrow)"/>
+
+          <rect class="node" x="207" y="148" width="330" height="65" rx="9"/>
+          <g class="agent-mark"><circle cx="224" cy="166" r="6"/><path d="M228.5 170.5 234 176"/></g>
+          <text class="node-title" x="241" y="174">Discovery Agent</text>
+          <text class="node-copy" x="222" y="197">Maps assets, relationships, flows &amp; transfers</text>
+
+          <rect class="node" x="207" y="226" width="330" height="76" rx="9"/>
+          <g class="agent-mark"><path d="M219 237h10l5 5v14h-15zM229 237v6h5M222 248h8M222 252h8"/></g>
+          <text class="node-title" x="241" y="252">Intended-State Agent</text>
+          <text class="node-copy" x="222" y="275">Retrieves intended operations, architecture,</text>
+          <text class="node-copy" x="222" y="294">business requirements &amp; permissions</text>
+
+          <rect class="node" x="207" y="315" width="330" height="65" rx="9"/>
+          <g class="agent-mark"><path d="M226 326l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12v-7zM222 337l3 3 6-7"/></g>
+          <text class="node-title" x="241" y="341">Testing Agent</text>
+          <text class="node-copy" x="222" y="364">Tests safeguards, asset controls &amp; behavior</text>
+
+          <text class="node-small" x="207" y="407">Operational evidence &amp; context</text>
+          <text class="node-copy" x="207" y="429">Runbooks  ·  SIEM  ·  XDR  ·  threat intel</text>
+
+          <!-- Evidence routes merge into application orchestration -->
+          <path class="wire" d="M537 180H559M537 264H559M537 347H559M559 180V347M559 264H590" marker-end="url(#s17-arrow)"/>
+          <path class="wire" d="M537 424H572V344H590" marker-end="url(#s17-arrow)"/>
+
+          <!-- Step 2: orchestration -->
+          <circle cx="612" cy="35" r="17" fill="#e6bc80"/><text class="stage-number" x="612" y="41">2</text>
+          <text class="stage-title" x="639" y="42">AI application</text>
+          <rect x="590" y="214" width="280" height="150" rx="12" fill="#e6bc8012" stroke="#e6bc80b8" stroke-width="2"/>
+          <g class="app-mark" transform="translate(611 232)">
+            <rect x="0" y="0" width="30" height="30" rx="5" fill="none" stroke="#e6bc80" stroke-width="2"/>
+            <path d="M7 9h16M7 15h16M7 21h10" fill="none" stroke="#e6bc80" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <text class="node-title" x="653" y="254">Orchestration</text>
+          <text class="node-copy" x="612" y="287">Gathers &amp; assembles evidence</text>
+          <text class="node-copy" x="612" y="311">Compares &amp; relates information</text>
+          <text class="node-copy" x="612" y="335">Determines whether inference is warranted</text>
+
+          <!-- Step 3: optional, conditional analysis branch -->
+          <circle cx="720" cy="76" r="17" fill="#e6bc80"/><text class="stage-number" x="720" y="82">3</text>
+          <text class="stage-title" x="747" y="83">Optional LLM analysis</text>
+          <rect class="node" x="658" y="99" width="280" height="58" rx="11" stroke="#e6bc80b8"/>
+          <g fill="none" stroke="#e6bc80" stroke-width="2">
+            <circle cx="681" cy="120" r="4"/><circle cx="696" cy="113" r="4"/><circle cx="711" cy="120" r="4"/><circle cx="696" cy="134" r="4"/>
+            <path d="M685 118l7-3m8 0 7 3m-11-1v10m-11-4 7 5m8 0 7-5"/>
+          </g>
+          <text class="node-title" x="728" y="124">LLM</text>
+          <text class="node-small" x="728" y="144">analysis only · no direct execution</text>
+          <path class="wire conditional" d="M650 214V190Q650 177 660 164V157" marker-end="url(#s17-arrow-gold)"/>
+          <text class="route-label" x="535" y="188">Inference needed</text>
+          <path class="wire conditional" d="M938 157V172Q938 187 921 198L870 224" marker-end="url(#s17-arrow-gold)"/>
+          <text class="route-label" x="950" y="185">Analysis and advice</text>
+
+          <!-- Step 4: direct findings route and human decision -->
+          <circle cx="1072" cy="35" r="17" fill="#b7d5be"/><text class="stage-number" x="1072" y="41">4</text>
+          <text class="stage-title" x="1099" y="42">Defender decision</text>
+          <path class="wire" d="M870 278H1070" marker-end="url(#s17-arrow)"/>
+          <text class="route-label" x="920" y="266">Present findings</text>
+          <rect class="node" x="1075" y="214" width="340" height="150" rx="12"/>
+          <g class="human-mark" transform="translate(1098 239)" fill="none" stroke="#b7d5be" stroke-width="3" stroke-linecap="round">
+            <circle cx="25" cy="17" r="12"/><path d="M4 67c2-19 10-28 21-28s19 9 21 28M12 67h26"/>
+          </g>
+          <text class="node-title" x="1172" y="251">Human practitioner</text>
+          <text class="node-copy" x="1172" y="282">Reviews findings &amp; options</text>
+          <text class="node-copy" x="1172" y="306">Applies operational &amp; business context</text>
+          <text class="node-copy" x="1172" y="330">Decides &amp; authorizes action</text>
+
+          <!-- Step 5: authorized feedback loop -->
+          <circle cx="723" cy="412" r="17" fill="#b7d5be"/><text class="stage-number" x="723" y="418">5</text>
+          <text class="stage-title" x="750" y="419">Act, re-observe &amp; test outcomes</text>
+          <text class="node-small" x="1070" y="443" text-anchor="middle">Authorized action returns to the enterprise for observation and testing</text>
+          <path d="M1245 364V466Q1245 477 1233 477H107V309" fill="none" stroke="#b7d5be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s17-arrow-green)"/>
+        </svg>
+        <p class="defender-ai-footnote"><em>The application may be entirely deterministic; LLM inference is invoked only when warranted.</em></p>
         <p class="defender-ai-sources">References: <a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE DevSecOps reference model</a><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 software verification guidance</a></p>
-        <aside class="notes"><strong>Framing:</strong> This is the defensive counterpart to the attacker capability story: AI can help reduce the work required to assemble and interpret evidence, especially when paired with discovery, testing, and trusted system context. It does not create visibility where telemetry or artifacts are missing. “Knowledge continuity” means retrieving and summarizing documented knowledge; it does not replace interviews or recover undocumented expertise. Treat recommendations as candidates for review, not autonomous risk decisions. NIST supports combining threat modeling and verification techniques; its current NCCoE DevSecOps reference model frames GenAI as human-directed assistance, including support for threat modeling and security analysis.</aside>
       </section>
 
       <section class="slide caveat-slide" data-label="Caveat: fortified strategy" aria-labelledby="s16">
