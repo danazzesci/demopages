@@ -220,6 +220,8 @@
     .decision-slide .case h2{font-size:clamp(18px,1.45cqw,24px);margin-bottom:7px}
     .decision-slide .case p{font-size:clamp(14px,1.08cqw,18px);margin-bottom:8px}
     .decision-slide .bottomline{font-size:clamp(16px,1.4cqw,23px);padding-top:12px}
+    .scripting-graphic{display:flex;justify-content:center;align-items:center;max-width:100%;height:min(22cqh,250px);margin:clamp(10px,1.4cqh,16px) auto 0}
+    .scripting-graphic img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain}
     .parallel-slide{padding-top:clamp(38px,5cqh,64px);padding-bottom:clamp(58px,7cqh,82px)}
     .parallel-slide h1{font-size:clamp(31px,3.45cqw,54px);margin-bottom:10px}
     .parallel-slide .lead{max-width:1160px;font-size:clamp(16px,1.35cqw,21px);margin-bottom:clamp(16px,2.2cqh,24px)}
@@ -670,6 +672,7 @@
           <div class="case"><h2>AI support across intrusion tasks</h2><p>Anthropic reported that Claude Code agents supported reconnaissance, vulnerability work, lateral movement, data analysis, and other tasks in the September 2025 GTG-1002 campaign.</p><a class="source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic, 13 Nov 2025 ↗</a></div>
         </div>
         <div class="bottomline">Defender question: do our detection and response assumptions depend on an attacker needing time to interpret results?</div>
+        <figure class="scripting-graphic"><img src="/cinpa_ai_1226/images/scripting.jpeg" alt="Close-up of JavaScript code in a dark code editor."></figure>
         <aside class="notes"><strong>Distinction:</strong> Decision support concerns cognitive bottlenecks between observation and action. Parallel operations concern how many separate activities can proceed at once. Some agentic examples involve both. Attribution and effectiveness claims should remain tied to their reporting organizations.</aside>
       </section>
       <section class="slide concurrency-slide" data-label="Parallel operations" aria-labelledby="s9">
