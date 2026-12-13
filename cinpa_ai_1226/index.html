@@ -189,10 +189,11 @@
     .defender-ai-svg .node-title{fill:var(--cream);font-size:21px;font-weight:600}
     .defender-ai-svg .node-copy{fill:var(--muted);font-size:17px;font-weight:400}
     .defender-ai-svg .node-small{fill:var(--muted);font-size:16px;font-weight:400}
-    .defender-ai-svg .route-label{fill:var(--cream);font-size:17px;font-weight:500}
-    .defender-ai-svg .wire{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .defender-ai-svg .route-label{fill:var(--cream);font-size:15px;font-weight:500}
+    .defender-ai-svg .route-label-small{font-size:13px}
+    .defender-ai-svg .wire{fill:none;stroke:var(--blue);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
     .defender-ai-svg .conditional{stroke:#c8a7ff;stroke-dasharray:9 7}
-    .defender-ai-svg .feedback{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+    .defender-ai-svg .feedback{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
     .defender-ai-svg .stage-one{fill:#a8c7df09;stroke:var(--blue);stroke-width:2.5}
     .defender-ai-svg .agent-card{fill:#a8c7df0a;stroke:#a8c7df77;stroke-width:1.4}
     .defender-ai-svg .app-node{fill:#e6bc800a;stroke:var(--gold);stroke-width:2.5}
@@ -794,12 +795,12 @@
         <p class="lead">Grounded in defender intent and evidence, AI can help turn discovery and testing results into decision support for safeguards, architecture, and risk.</p>
         <svg class="defender-ai-svg" viewBox="0 0 1440 620" role="img" aria-labelledby="s17-diagram-title s17-diagram-desc" preserveAspectRatio="xMidYMid meet">
           <title id="s17-diagram-title">Evidence-to-decision workflow for AI-assisted cyber defense</title>
-          <desc id="s17-diagram-desc">Enterprise evidence is gathered by three parallel agents and operational sources. An AI application orchestrates and presents findings directly to a human defender. It can optionally request LLM analysis. The defender authorizes action, then the enterprise is re-observed and tested.</desc>
+          <desc id="s17-diagram-desc">Three parallel agents and operational sources provide enterprise evidence. An AI application assembles and relates evidence. If inference is warranted, it sends a request to an LLM and routes analysis and advice to the defender; otherwise, it presents findings directly. The defender decides and authorizes action, then the enterprise is re-observed and tested.</desc>
           <defs>
-            <marker id="s17-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#a8c7df"/></marker>
-            <marker id="s17-arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#e6bc80"/></marker>
-            <marker id="s17-arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#c8a7ff"/></marker>
-            <marker id="s17-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#b7d5be"/></marker>
+            <marker id="s17-arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#a8c7df"/></marker>
+            <marker id="s17-arrow-gold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#e6bc80"/></marker>
+            <marker id="s17-arrow-violet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#c8a7ff"/></marker>
+            <marker id="s17-arrow-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#b7d5be"/></marker>
           </defs>
           <rect class="panel" x="8" y="8" width="1424" height="604" rx="22"/>
 
@@ -840,6 +841,7 @@
 
           <!-- Evidence moves to the AI application -->
           <path class="wire" d="M490 320H550" marker-end="url(#s17-arrow-blue)"/>
+          <text class="node-small" x="520" y="305" text-anchor="middle" style="font-size:12px">Evidence</text>
           <path class="wire" d="M484 500H520Q536 500 536 484V417H550" marker-end="url(#s17-arrow-blue)"/>
 
           <!-- 2: AI application orchestrates evidence -->
@@ -868,14 +870,14 @@
           <text class="node-copy" x="697" y="174">options &amp; advice</text>
           <text class="node-small" x="697" y="198">No direct execution</text>
 
-          <path class="wire conditional" d="M675 268V218" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label" x="760" y="243" text-anchor="middle">Inference needed</text>
-          <path class="wire conditional" d="M840 218V268" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label" x="965" y="243" text-anchor="middle">Analysis &amp; advice</text>
+          <path class="wire conditional" d="M820 268V218" marker-end="url(#s17-arrow-violet)"/>
+          <text class="route-label" x="820" y="243" text-anchor="middle">If needed</text>
+          <path class="wire conditional" d="M980 180H1004Q1016 180 1016 192V244H1080V268" marker-end="url(#s17-arrow-violet)"/>
+          <text class="route-label" x="1080" y="236" text-anchor="middle" style="font-size:13px">Analysis &amp; advice</text>
 
           <!-- 4: direct findings route and practitioner decision -->
           <path class="wire" d="M890 367H1040" marker-end="url(#s17-arrow-blue)"/>
-          <text class="route-label" x="919" y="354">Present findings</text>
+          <text class="route-label route-label-small" x="965" y="350" text-anchor="middle">Otherwise (direct advice)</text>
           <rect class="human-node" x="1040" y="268" width="372" height="208" rx="20"/>
           <circle cx="1073" cy="302" r="21" fill="#b7d5be"/><text class="stage-number" x="1073" y="309">4</text>
           <text class="stage-title" x="1106" y="301">Defender decision</text>
