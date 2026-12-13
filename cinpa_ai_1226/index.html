@@ -740,6 +740,36 @@
         <aside class="notes"><strong>Operating boundary:</strong> Scope and authorize all active scanning and emulation. For each test, define the stimulus, expected evidence, sensor vantage, correlation rule, and response owner. Distinguish tool availability from demonstrated coverage. Treat AI as an analysis and test-planning aid; a responsible operator validates findings and approves changes to the test sequence.</aside>
       </section>
 
+      <section class="slide defender-ai-slide" data-label="AI-assisted defense" aria-labelledby="s17">
+        <p class="kicker">Defender opportunity · Evidence to decisions</p>
+        <h1 id="s17">Defenders <em>can</em> use AI to counter these threats</h1>
+        <p class="lead">Grounded in defender intent and evidence, AI can help turn discovery and testing results into decision support for safeguards, architecture, and risk.</p>
+        <div class="defender-ai-flow">
+          <article class="defender-ai-card">
+            <h2>Bring the evidence together</h2>
+            <p><strong>Technical:</strong> discovery, code and configuration analysis, and authorized testing.</p>
+            <p><strong>Context:</strong> intended system operation, reference architectures, security requirements, and threat intelligence.</p>
+          </article>
+          <article class="defender-ai-card">
+            <h2>Build a more useful picture</h2>
+            <p>Trace candidate system, control, and data flows; relate permissions and potential weaknesses to trust boundaries and critical security-zone crossings.</p>
+            <p>Surface supporting evidence, connections, and information gaps for analyst review.</p>
+          </article>
+          <article class="defender-ai-card">
+            <h2>Focus action on context</h2>
+            <p>Compare observed behavior with intended operation. Help identify safeguard or architecture options and prioritize findings by exposure, affected assets, and potential consequence.</p>
+            <p>Use findings to guide the next test or focused follow-up.</p>
+          </article>
+        </div>
+        <div class="defender-ai-friction">
+          <h2>Reduce analysis friction</h2>
+          <div class="defender-ai-pills"><span>Evidence compilation</span><span>Missing-information discovery</span><span>Knowledge continuity</span><span>More focused interviews</span><span>Contextual prioritization</span></div>
+        </div>
+        <p class="defender-ai-boundary"><strong>Operating boundary:</strong> Results depend on evidence coverage and quality. Validate AI-generated interpretations; accountable defenders make the safeguard, architecture, and risk decisions.</p>
+        <p class="defender-ai-sources">References: <a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE DevSecOps reference model</a><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 software verification guidance</a></p>
+        <aside class="notes"><strong>Framing:</strong> This is the defensive counterpart to the attacker capability story: AI can help reduce the work required to assemble and interpret evidence, especially when paired with discovery, testing, and trusted system context. It does not create visibility where telemetry or artifacts are missing. “Knowledge continuity” means retrieving and summarizing documented knowledge; it does not replace interviews or recover undocumented expertise. Treat recommendations as candidates for review, not autonomous risk decisions. NIST supports combining threat modeling and verification techniques; its current NCCoE DevSecOps reference model frames GenAI as human-directed assistance, including support for threat modeling and security analysis.</aside>
+      </section>
+
       <section class="slide caveat-slide" data-label="Caveat: fortified strategy" aria-labelledby="s16">
         <p class="kicker">A caveat on the defender checks</p>
         <h1 id="s16">Caveat: These only work when part of a fortified strategy</h1>
