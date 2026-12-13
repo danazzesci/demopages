@@ -186,9 +186,9 @@
     .defender-ai-svg .panel{fill:#211c2af2;stroke:#fff8e42b;stroke-width:1.5}
     .defender-ai-svg .stage-title{fill:var(--cream);font-size:24px;font-weight:600}
     .defender-ai-svg .stage-number{fill:var(--plum-deep);font-size:18px;font-weight:700;text-anchor:middle}
-    .defender-ai-svg .node-title{fill:var(--cream);font-size:21px;font-weight:600}
-    .defender-ai-svg .node-copy{fill:var(--muted);font-size:17px;font-weight:400}
-    .defender-ai-svg .node-small{fill:var(--muted);font-size:16px;font-weight:400}
+    .defender-ai-svg .node-title{fill:var(--cream);font-size:17px;font-weight:600}
+    .defender-ai-svg .node-copy{fill:var(--muted);font-size:14px;font-weight:400}
+    .defender-ai-svg .node-small{fill:var(--muted);font-size:13px;font-weight:400}
     .defender-ai-svg .route-label{fill:var(--cream);font-size:15px;font-weight:500}
     .defender-ai-svg .route-label-small{font-size:13px}
     .defender-ai-svg .wire{fill:none;stroke:var(--blue);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -795,7 +795,7 @@
         <p class="lead">Grounded in defender intent and evidence, AI can help turn discovery and testing results into decision support for safeguards, architecture, and risk.</p>
         <svg class="defender-ai-svg" viewBox="0 0 1440 620" role="img" aria-labelledby="s17-diagram-title s17-diagram-desc" preserveAspectRatio="xMidYMid meet">
           <title id="s17-diagram-title">Evidence-to-decision workflow for AI-assisted cyber defense</title>
-          <desc id="s17-diagram-desc">Three parallel agents and operational sources provide enterprise evidence. An AI application assembles and relates evidence. If inference is warranted, it sends a request to an LLM and routes analysis and advice to the defender; otherwise, it presents findings directly. The defender decides and authorizes action, then the enterprise is re-observed and tested.</desc>
+          <desc id="s17-diagram-desc">Enterprise systems are examined by Discovery, Intended-State, Testing, and Threat Intelligence agents. Threat intelligence is retrieved from its own feed. Runbooks, SIEM, and XDR appear as operational evidence within the AI application. The application may request conditional LLM analysis or deliver direct advice. A human defender authorizes action, then re-observation and testing feed back to the enterprise.</desc>
           <defs>
             <marker id="s17-arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#a8c7df"/></marker>
             <marker id="s17-arrow-gold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#e6bc80"/></marker>
@@ -804,48 +804,55 @@
           </defs>
           <rect class="panel" x="8" y="8" width="1424" height="604" rx="22"/>
 
-          <!-- 1: grouped enterprise evidence -->
+          <!-- 1: enterprise evidence and parallel agents -->
           <rect class="stage-one" x="24" y="124" width="466" height="402" rx="20"/>
           <circle cx="58" cy="164" r="22" fill="#a8c7df"/><text class="stage-number" x="58" y="171">1</text>
           <text class="stage-title" x="91" y="172">Collect enterprise evidence</text>
-          <text class="node-small" x="174" y="207">Agents · purpose</text>
 
           <g class="muted-icon" transform="translate(67 264)">
             <path d="M0 55V18h26v37M31 55V4h27v51M-7 55h73M6 27h5m8 0h5M37 15h5m8 0h5M37 26h5m8 0h5M37 37h5m8 0h5M7 39h5m8 0h5"/>
           </g>
           <text class="node-title" x="96" y="356" text-anchor="middle">Enterprise</text>
           <text class="node-small" x="96" y="379" text-anchor="middle">systems &amp; controls</text>
-          <path class="wire" d="M134 320H154M154 250V435"/>
-          <path class="wire" d="M154 250H174M154 342H174M154 435H174" marker-end="url(#s17-arrow-blue)"/>
 
-          <rect class="agent-card" x="174" y="216" width="310" height="72" rx="12"/>
-          <g class="agent-mark"><circle cx="196" cy="239" r="7"/><path d="M201 244l7 7"/></g>
-          <text class="node-title" x="218" y="242">Discovery Agent</text>
-          <text class="node-copy" x="218" y="265">Maps assets, relationships,</text>
-          <text class="node-copy" x="218" y="283">flows &amp; transfers</text>
+          <!-- Enterprise feeds three system-focused agents -->
+          <path class="wire" d="M134 320H154M154 242V390"/>
+          <path class="wire" d="M154 242H174M154 316H174M154 390H174" marker-end="url(#s17-arrow-blue)"/>
 
-          <rect class="agent-card" x="174" y="296" width="310" height="92" rx="12"/>
-          <g class="agent-mark"><path d="M188 305h12l6 6v18h-18zM200 305v7h6M192 318h10M192 323h10"/></g>
-          <text class="node-title" x="218" y="323">Intended-State Agent</text>
-          <text class="node-copy" x="218" y="346">Retrieves intended operation</text>
-          <text class="node-copy" x="218" y="365">architecture &amp; business requirements</text>
-          <text class="node-copy" x="218" y="384">and permissions</text>
+          <rect class="agent-card" x="174" y="212" width="310" height="60" rx="10"/>
+          <g class="agent-mark"><circle cx="196" cy="232" r="7"/><path d="M201 237l7 7"/></g>
+          <text class="node-title" x="218" y="238">Discovery Agent</text>
+          <text class="node-copy" x="218" y="258">Assets · relationships · flows · transfers</text>
 
-          <rect class="agent-card" x="174" y="396" width="310" height="78" rx="12"/>
-          <g class="agent-mark"><path d="M197 388l10 4v8c0 8-5 13-10 16-6-3-10-8-10-16v-8zM192 401l4 4 7-9"/></g>
-          <text class="node-title" x="218" y="424">Testing Agent</text>
-          <text class="node-copy" x="218" y="448">Tests safeguards &amp; asset controls</text>
-          <text class="node-copy" x="218" y="467">and system behavior</text>
+          <rect class="agent-card" x="174" y="282" width="310" height="68" rx="10"/>
+          <g class="agent-mark"><path d="M188 294h12l6 6v20h-18zM200 294v7h6M192 308h10M192 314h10"/></g>
+          <text class="node-title" x="218" y="311">Intended-State Agent</text>
+          <text class="node-copy" x="218" y="331">Operations · architecture · requirements</text>
+          <text class="node-copy" x="218" y="345">Business needs · permissions</text>
 
-          <text class="node-small" x="174" y="503">Runbooks · SIEM · XDR · threat intel</text>
+          <rect class="agent-card" x="174" y="360" width="310" height="60" rx="10"/>
+          <g class="agent-mark"><path d="M197 363l10 4v8c0 8-5 13-10 16-6-3-10-8-10-16v-8zM192 376l4 4 7-8"/></g>
+          <text class="node-title" x="218" y="386">Testing Agent</text>
+          <text class="node-copy" x="218" y="407">Safeguards · controls · system behavior</text>
 
-          <!-- Evidence moves to the AI application -->
+          <!-- Threat intel is retrieved by its own agent from a separate feed -->
+          <g class="muted-icon" transform="translate(48 436)" style="stroke-width:1.8">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20M4 6h16M4 18h16"/>
+          </g>
+          <text class="node-small" x="76" y="450" style="font-size:12px">Threat intel</text>
+          <text class="node-small" x="76" y="465" style="font-size:12px">feeds</text>
+          <path class="wire" d="M128 474H154V460H174" marker-end="url(#s17-arrow-blue)"/>
+          <rect class="agent-card" x="174" y="430" width="310" height="60" rx="10"/>
+          <g class="agent-mark" style="stroke-width:1.8"><circle cx="198" cy="460" r="10"/><path d="M188 460h20M198 450a15 15 0 0 1 0 20M198 450a15 15 0 0 0 0 20"/></g>
+          <text class="node-title" x="218" y="456">Threat Intelligence Agent</text>
+          <text class="node-copy" x="218" y="477">Retrieves relevant threat intelligence</text>
+
+          <!-- Evidence flows left-to-right into orchestration -->
           <path class="wire" d="M490 320H550" marker-end="url(#s17-arrow-blue)"/>
           <text class="node-small" x="520" y="305" text-anchor="middle" style="font-size:12px">Evidence</text>
-          <path class="wire" d="M484 500H520Q536 500 536 484V417H550" marker-end="url(#s17-arrow-blue)"/>
 
-          <!-- 2: AI application orchestrates evidence -->
-          <rect class="app-node" x="550" y="268" width="340" height="208" rx="20"/>
+          <!-- 2: AI application orchestrates and houses operational evidence sources -->
+          <rect class="app-node" x="550" y="268" width="340" height="280" rx="20"/>
           <circle cx="582" cy="302" r="21" fill="#e6bc80"/><text class="stage-number" x="582" y="309">2</text>
           <text class="stage-title" x="615" y="301">AI application</text>
           <text class="node-small" x="615" y="324">Orchestration</text>
@@ -856,13 +863,31 @@
           <path class="app-mark" d="M576 418h20M576 425h14M576 432h17M592 418v14"/>
           <text class="node-copy" x="608" y="423">Determines whether inference</text>
           <text class="node-copy" x="608" y="445">is warranted</text>
+          <path d="M570 462H870" fill="none" stroke="#e6bc8055" stroke-width="1.2"/>
+          <text class="node-small" x="580" y="483">Operational evidence</text>
 
-          <!-- 3: optional LLM analysis, invoked only when needed -->
+          <g class="app-mark" transform="translate(610 494)" style="stroke-width:1.8">
+            <path d="M0 2h13c4 0 6 2 6 5v18c0-3-2-5-6-5H0zM19 7c0-3 2-5 6-5h13v18H25c-4 0-6 2-6 5"/>
+            <path d="M5 8h8M5 13h8M25 8h8M25 13h8"/>
+          </g>
+          <text class="node-small" x="629" y="533" text-anchor="middle" style="font-size:12px">Runbooks</text>
+
+          <g class="app-mark" transform="translate(706 496)" style="stroke-width:1.8">
+            <ellipse cx="14" cy="4" rx="12" ry="4"/><path d="M2 4v17c0 5 24 5 24 0V4M2 12c0 5 24 5 24 0"/>
+          </g>
+          <text class="node-small" x="720" y="533" text-anchor="middle" style="font-size:12px">SIEM</text>
+
+          <g class="app-mark" transform="translate(807 496)" style="stroke-width:1.8">
+            <circle cx="4" cy="4" r="3"/><circle cx="25" cy="4" r="3"/><circle cx="14.5" cy="22" r="3"/><path d="M7 5.5l6 13M22 5.5l-6 13M7 4h15"/>
+          </g>
+          <text class="node-small" x="821" y="533" text-anchor="middle" style="font-size:12px">XDR</text>
+
+          <!-- 3: conditional inference branch -->
           <rect class="llm-node" x="610" y="54" width="370" height="164" rx="20"/>
           <circle cx="645" cy="91" r="21" fill="#c8a7ff"/><text class="stage-number" x="645" y="98">3</text>
           <text class="stage-title" x="678" y="91">LLM analysis</text>
           <text class="node-small" x="678" y="114">Conditional</text>
-          <g fill="none" stroke="#c8a7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none" stroke="#c8a7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="645" cy="153" r="5"/><circle cx="661" cy="145" r="5"/><circle cx="677" cy="153" r="5"/><circle cx="661" cy="169" r="5"/>
             <path d="M650 151l7-4m9 0 7 4m-12 1v12m-12-7 8 8m9 0 8-8"/>
           </g>
@@ -871,11 +896,11 @@
           <text class="node-small" x="697" y="198">No direct execution</text>
 
           <path class="wire conditional" d="M820 268V218" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label" x="820" y="243" text-anchor="middle">If needed</text>
+          <text class="route-label route-label-small" x="820" y="243" text-anchor="middle">If needed</text>
           <path class="wire conditional" d="M980 180H1004Q1016 180 1016 192V244H1080V268" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label" x="1080" y="236" text-anchor="middle" style="font-size:13px">Analysis &amp; advice</text>
+          <text class="route-label route-label-small" x="1080" y="236" text-anchor="middle">Analysis &amp; advice</text>
 
-          <!-- 4: direct findings route and practitioner decision -->
+          <!-- 4: direct path bypasses inference; practitioner authorizes action -->
           <path class="wire" d="M890 367H1040" marker-end="url(#s17-arrow-blue)"/>
           <text class="route-label route-label-small" x="965" y="350" text-anchor="middle">Otherwise (direct advice)</text>
           <rect class="human-node" x="1040" y="268" width="372" height="208" rx="20"/>
@@ -889,11 +914,10 @@
           <text class="node-copy" x="1144" y="417">Prioritizes by business impact</text>
           <text class="node-copy" x="1144" y="445">Decides &amp; authorizes action</text>
 
-          <!-- 5: authorized feedback loop -->
-          <circle cx="608" cy="510" r="21" fill="#b7d5be"/><text class="stage-number" x="608" y="517">5</text>
-          <text class="stage-title" x="641" y="508">Act · re-observe · test</text>
-          <text class="node-small" x="641" y="535">Authorized action returns to the enterprise; test outcomes</text>
-          <path class="feedback" d="M1226 476V562H45V280H60" marker-end="url(#s17-arrow-green)"/>
+          <!-- 5: one clean rounded return path to the enterprise -->
+          <path class="feedback" d="M1226 476V546Q1226 558 1214 558H24Q12 558 12 546V298Q12 286 24 286H67" marker-end="url(#s17-arrow-green)"/>
+          <circle cx="720" cy="558" r="18" fill="#b7d5be"/><text class="stage-number" x="720" y="564">5</text>
+          <text class="node-title" x="720" y="596" text-anchor="middle" style="font-size:16px">Act · re-observe · test</text>
         </svg>
         <p class="defender-ai-footnote"><em>The application may be entirely deterministic; LLM inference is invoked only when warranted.</em></p>
         <p class="defender-ai-sources">References: <a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE DevSecOps reference model</a><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 software verification guidance</a></p>
