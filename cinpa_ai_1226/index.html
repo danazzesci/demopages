@@ -32,11 +32,10 @@
     a{text-decoration-color:#fff8e477;text-underline-offset:.16em}
     a:hover{color:var(--gold)}
     #stage{position:fixed;inset:clamp(24px,3.2vw,52px);container-type:size;overflow:visible;border:3px solid var(--cream);border-radius:clamp(20px,2vw,34px);background:radial-gradient(ellipse at 78% 16%,#473b5580 0%,transparent 38%),linear-gradient(135deg,#302a3d80 0%,#28223280 100%);box-shadow:0 14px 60px #120e1c55}
-    #stage:fullscreen{inset:0;border-radius:0}
+    #stage:fullscreen{inset:clamp(24px,3.2vw,52px);border-radius:clamp(20px,2vw,34px)}
     #stage:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff05,transparent 44%),radial-gradient(ellipse at 9% 100%,#5b3b5940,transparent 42%)}
     #slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
     #frame-signature{position:absolute;z-index:6;right:7%;bottom:-.72em;padding:0 16px;background:#282232;color:var(--cream);font-size:clamp(16px,1.55vw,26px);font-weight:400;letter-spacing:.015em;line-height:1.15;white-space:nowrap}
-    #stage:fullscreen #frame-signature{right:7%;bottom:clamp(12px,1.6vh,22px)}
     #stage:fullscreen #controls{bottom:clamp(54px,6vh,76px)}
     #stage:fullscreen .slide{padding-bottom:clamp(116px,16cqh,152px)}
     .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
