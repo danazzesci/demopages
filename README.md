@@ -1,5 +1,9 @@
 # demopages
 
+## Presentation launcher template
+
+The repeatable homepage-to-presentation grow-and-expand pattern is documented in [PRESENTATION-LAUNCHER-TEMPLATE.md](PRESENTATION-LAUNCHER-TEMPLATE.md). It covers the silent CiNPA launcher, hash shortcut, standalone share URL, and integration checklist.
+
 ## Browser notifications and link previews
 
 The primary pages include Open Graph and Twitter card metadata using the existing presenter photograph. Hash routes share their containing page’s preview. Messaging and social services may cache previews or choose their own rendering.
