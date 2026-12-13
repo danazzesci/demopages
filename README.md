@@ -1,8 +1,8 @@
 # demopages
 
-## Presentation launcher template
+## Presentation template
 
-The repeatable homepage-to-presentation grow-and-expand pattern is documented in [PRESENTATION-LAUNCHER-TEMPLATE.md](PRESENTATION-LAUNCHER-TEMPLATE.md). It covers the silent CiNPA launcher, hash shortcut, standalone share URL, and integration checklist.
+The reusable web presentation approach—including slide layout, responsive scaling, navigation, typography, metadata, and the optional homepage expansion launcher—is documented in [PRESENTATION-TEMPLATE.md](PRESENTATION-TEMPLATE.md).
 
 ## Browser notifications and link previews
 
