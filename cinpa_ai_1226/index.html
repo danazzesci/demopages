@@ -35,14 +35,17 @@
     :root:fullscreen #stage{inset:clamp(32px,4vw,64px);border-radius:clamp(20px,2vw,34px)}
     :root:-webkit-full-screen #stage{inset:clamp(32px,4vw,64px);border-radius:clamp(20px,2vw,34px)}
     #stage:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff05,transparent 44%),radial-gradient(ellipse at 9% 100%,#5b3b5940,transparent 42%)}
-    #slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+    #slides{position:absolute;inset:0;width:100%;max-width:100%;min-width:0;overflow:hidden;border-radius:inherit}
     #frame-signature{position:absolute;z-index:6;right:7%;bottom:-.72em;padding:0 16px;background:#282232;color:var(--cream);font-size:clamp(16px,1.55vw,26px);font-weight:400;letter-spacing:.015em;line-height:1.15;white-space:nowrap}
     :root:fullscreen #stage #controls{bottom:clamp(54px,6vh,76px)}
     :root:-webkit-full-screen #stage #controls{bottom:clamp(54px,6vh,76px)}
     :root:fullscreen #stage .slide{padding-bottom:clamp(116px,16cqh,152px)}
     :root:-webkit-full-screen #stage .slide{padding-bottom:clamp(116px,16cqh,152px)}
-    .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
+    .slide{position:absolute;inset:0;width:100%;max-width:100%;min-width:0;display:none;flex-direction:column;justify-content:safe center;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
     .slide.active{display:flex}
+    .slide>*{max-width:100%;min-width:0}
+    .slide :is(img,svg,video,canvas,table){max-width:100%}
+    .slide :is(.grid,.grid.three,.announcer,.evidence-layout,.evidence-rows,.topic-grid,.runtime-board,.runtime-flow,.concurrency-board,.parallel-visibility,.exposure-sources){min-width:0;max-width:100%}
     @keyframes arrive{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
     .cap-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(10px,2cqw,26px);align-items:center;margin:18px 0 24px;text-align:center}
     .cap-step{padding:16px 10px;border:1px solid #fff8e44a;border-radius:14px;background:#ffffff06;opacity:0;animation:cap-pop .48s cubic-bezier(.2,.8,.2,1) forwards}
@@ -329,6 +332,9 @@
     .cover h1{max-width:1000px;font-size:clamp(40px,6.1cqw,98px)}
     .cover .lead{max-width:850px}
     .cover-byline{margin:clamp(18px,3cqh,32px) 0 0;color:var(--muted);font-size:clamp(16px,1.25cqw,20px);line-height:1.55}
+    .cover-disclosure{max-width:1100px;margin:auto 0 0;color:var(--muted);font-size:clamp(12px,.9cqw,15px);line-height:1.35}
+    .slide.conclusion-slide h1{font-size:clamp(32px,3.5cqw,54px)}
+    .slide.conclusion-slide .lead{font-size:clamp(16px,1.3cqw,21px)}
     .intro-slide{padding:clamp(38px,5cqh,62px) clamp(30px,6.2cqw,104px) clamp(82px,9cqh,100px)}
     .intro-slide .kicker{margin-bottom:8px}
     .intro-heading{display:flex;align-items:baseline;gap:22px;margin-bottom:18px}
@@ -340,8 +346,8 @@
     .intro-role,.intro-experience section{padding-top:10px;border-top:1px solid #e6bc80a8}
     .intro-role h2{margin:0 0 6px;font-size:clamp(17px,1.45cqw,23px)}
     .intro-role p,.intro-experience p{margin:0;color:var(--muted);font-size:clamp(13px,1.05cqw,17px);line-height:1.4}
-    .intro-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:8px}
-    .intro-courses span{font-size:clamp(12px,.95cqw,15px);line-height:1.3;color:var(--muted)}
+    .intro-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:8px 0 0;padding-left:18px;list-style:disc}
+    .intro-courses li{font-size:clamp(12px,.95cqw,15px);line-height:1.3;color:var(--muted)}
     .intro-experience{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2cqw,30px);margin-top:clamp(16px,2.4cqh,26px)}
     .intro-experience h3{margin:0 0 7px;font-size:clamp(15px,1.2cqw,19px);color:var(--cream)}
     .topic-slide{padding:clamp(42px,6cqh,74px) clamp(28px,6.2cqw,104px) clamp(76px,9cqh,100px)}
@@ -358,6 +364,8 @@
     .announcement-slide h1{font-size:clamp(30px,3.45cqw,54px)}
     .announcement-slide .lead{font-size:clamp(19px,1.8cqw,29px);line-height:1.25}
     .announcement-copy p{font-size:clamp(15px,1.22cqw,20px);line-height:1.42}
+    .announcement-bullets{margin:0 0 1em;padding-left:1.25em}
+    .announcement-bullets li{font-size:clamp(14px,1.12cqw,18px);line-height:1.32;margin-bottom:3px}
     .announcement-graphic{width:min(100%,956px);margin:clamp(12px,2cqh,22px) auto 0}
     .announcement-graphic img{display:block;width:100%;height:auto;border-radius:6px}
     .announcement-copy .small{font-size:clamp(12px,.93cqw,15px)}
@@ -577,6 +585,7 @@
         <h1 id="s1">Defeating Cybersecurity Constraints With AI</h1>
         <p class="lead">How AI may change the constraints around familiar attacks, and what enterprise defenders can check with capabilities already at hand.</p>
         <p class="cover-byline">by Dan Schaupner, MBA, CISSP, CISM<br>December 2026</p>
+        <p class="cover-disclosure">AI assisted with the production, layout, and editing of this presentation. The research and concepts reflect the presenter’s own research and judgment as an experienced professional. ChatGPT assisted with diagrams and visuals; the ideas, flows, and representations they convey were devised by the presenter.</p>
         <aside class="notes"><strong>Speaker note:</strong> This is an initial working presentation. The four conditions are analytical lenses, not an established taxonomy. Several incident claims come from vendor threat-intelligence reports and should be attributed accordingly.</aside>
       </section>
 
@@ -586,7 +595,7 @@
           <img class="intro-portrait" src="/cinpa_ai_1226/images/pro-headshot.png" alt="Black and white headshot of Dan Schaupner in a suit">
           <div class="intro-roles">
             <section class="intro-role"><h2>Associate Director, Ohio Cyber Range Institute</h2><p>Joined in February 2026. Oversees the Ohio Cyber Library.</p></section>
-            <section class="intro-role"><h2>Adjunct Professor, University of Cincinnati</h2><p>Teaching since January 2026.</p><div class="intro-courses"><span>Advanced Topics in Cybersecurity</span><span>Senior Design</span><span>Python and Bash</span><span>Governance, Risk, and Compliance</span><span>Information Security and Assurance</span></div></section>
+            <section class="intro-role"><h2>Adjunct Professor, University of Cincinnati</h2><p>Teaching since January 2026.</p><ul class="intro-courses"><li>Advanced Topics in Cybersecurity</li><li>Senior Design</li><li>Python and Bash</li><li>Governance, Risk, and Compliance</li><li>Information Security and Assurance</li></ul></section>
           </div>
         </div>
         <div class="intro-experience">
@@ -603,7 +612,7 @@
       </section>
 
       <section class="slide announcement-slide" data-label="ISC2 course announcement" aria-labelledby="s3">
-        <div class="announcer"><div><h1 id="s3">Announcing ISC2’s Software Security Certificate</h1><p class="lead">AI Security Practitioner: secure AI-assisted development with human-led decisions</p></div><div class="announcement-copy"><p>An exciting new opportunity for security practitioners. Read ISC2’s press release and certificate details:</p><p><a href="https://www.isc2.org/insights/2026/11/isc2-launches-ai-security-academy-to-build-cybersecurity-professionals-ai-security-skills" target="_blank" rel="noopener">ISC2 AI Security Academy press release ↗</a><br><a href="https://www.isc2.org/professional-development/certificates/ai-sec-pract-software-security" target="_blank" rel="noopener">AI Security Practitioner: Software Security Certificate details ↗</a></p><p>The <strong>AI Security Practitioner: Software Security Certificate</strong> includes Dan’s ISC2 course, “SAST, DAST, and Code Intelligence.” It addresses how practitioners can use AI security tools alongside code intelligence and graphs; scope candidate vulnerabilities; assemble evidence; audit and explain model or inference-engine responses; distinguish hallucinations from false positives; and use system context to improve precision.</p><p class="small">ISC2 describes the certificate as securing AI-assisted software development from code to architecture while keeping critical decisions human-led. It is a certificate of course completion, not a professional certification.</p></div></div>
+        <div class="announcer"><div><h1 id="s3">Announcing ISC2’s Software Security Certificate</h1><p class="lead">AI Security Practitioner: secure AI-assisted development with human-led decisions</p></div><div class="announcement-copy"><p>An exciting new opportunity for security practitioners. Read ISC2’s press release and certificate details:</p><p><a href="https://www.isc2.org/insights/2026/11/isc2-launches-ai-security-academy-to-build-cybersecurity-professionals-ai-security-skills" target="_blank" rel="noopener">ISC2 AI Security Academy press release ↗</a><br><a href="https://www.isc2.org/professional-development/certificates/ai-sec-pract-software-security" target="_blank" rel="noopener">AI Security Practitioner: Software Security Certificate details ↗</a></p><p>The <strong>AI Security Practitioner: Software Security Certificate</strong> includes Dan’s ISC2 course, “SAST, DAST, and Code Intelligence.” Practitioners learn to:</p><ul class="announcement-bullets"><li>Use AI security tools with code intelligence and graphs</li><li>Scope candidate vulnerabilities</li><li>Assemble evidence</li><li>Audit and explain model or inference-engine responses</li><li>Distinguish hallucinations from false positives</li><li>Use system context to improve precision</li></ul><p class="small">ISC2 describes the certificate as securing AI-assisted software development from code to architecture while keeping critical decisions human-led. It is a certificate of course completion, not a professional certification.</p></div></div>
         <figure class="announcement-graphic"><img src="/cinpa_ai_1226/images/slide-04-graphic.png" alt="ISC2 AI Security Practitioner: Software Security Certificate banner."></figure>
         <aside class="notes"><strong>Speaker note:</strong> ISC2’s official name is AI Security Practitioner: Software Security Certificate. “Secure AI-assisted software development from code to architecture” is its stated positioning. SAST, DAST and Code Intelligence is one course within the five-course certificate. ISC2 lists the course as coming in December 2026; avoid stating a specific release day unless ISC2 confirms it.</aside>
       </section>
@@ -642,7 +651,7 @@
         </tbody></table>
       </section>
       <section class="slide endpoint-slide evidence-slide" data-label="Living off the Land" aria-labelledby="s6">
-        <div class="evidence-layout"><div class="evidence-intro"><p class="kicker">01 · Capability democratization</p><h1 id="s6">Living off the Land (LOTL)</h1>
+        <div class="evidence-layout"><div class="evidence-intro"><h1 id="s6">Living off the Land (LOTL)</h1>
         <p class="lead">AI may lower the effort needed to understand or adapt tools already present in an environment: operating-system utilities, PowerShell or Bash, Python, Office scripting, and administrative tools. Activity still depends on access, privileges, and an operator’s choices.</p></div>
         <div class="evidence-rows">
           <article class="evidence-row"><h2>Huntress recovered AI-assisted PowerShell</h2><div><p>In a June 2026 intrusion, an actor with compromised credentials used RDP and a custom PowerShell script to enumerate Active Directory, then used legitimate s5cmd and a share-enumeration tool.</p><a class="source" href="https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory" target="_blank" rel="noopener">Huntress, 8 Jul 2026 ↗</a></div></article>
@@ -650,10 +659,11 @@
           <article class="evidence-row"><h2>KONNI* and AI-assisted PowerShell</h2><div><p>Check Point reported a 2026 campaign using a PowerShell backdoor with code features consistent with AI generation.</p><a class="source" href="https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/" target="_blank" rel="noopener">Check Point Research, 22 Jan 2026 ↗</a></div></article>
           <p class="evidence-footnote">* KONNI is a threat actor name used by security researchers for a group linked to North Korea.</p>
         </div></div>
+        <figure class="scripting-graphic"><img src="/cinpa_ai_1226/images/scripting.jpeg" alt="Close-up of JavaScript code in a dark code editor."></figure>
         <aside class="notes"><strong>Evidence boundary:</strong> Huntress recovered the script and assessed its AI authorship from several indicators; it did not recover the prompt history. Unit 42’s AI linkage is also an assessment based on exposed infrastructure. These incidents show AI-assisted scripting and LOTL elements, not a universal shift or a proven increase in actor success. “No new malware” is too absolute: the Huntress actor deployed a new script, though it ran in an existing scripting environment.</aside>
       </section>
       <section class="slide insider-slide evidence-slide" data-label="Insider amplification" aria-labelledby="s7">
-        <div class="evidence-layout"><div class="evidence-intro"><p class="kicker">02 · Capability democratization</p><h1 id="s7">Insider Amplification</h1>
+        <div class="evidence-layout"><div class="evidence-intro"><h1 id="s7">Insider Amplification</h1>
         <p class="lead">AI assistance may expand what an individual can attempt by helping with unfamiliar tools, code, and troubleshooting. The person’s assigned access may stay the same. The pattern can involve malicious, negligent, or collusive insiders.</p></div>
         <div class="evidence-rows">
           <article class="evidence-row"><h2>Unit 42: The AI-assisted insider</h2><div><p>Unit 42 found an insider using the company’s AI assistant to research internal systems, generate a custom denial-of-service script, and troubleshoot errors in real time.</p><a class="source" href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report" target="_blank" rel="noopener">Unit 42, 2026 Global IR Report ↗</a></div></article>
@@ -663,7 +673,7 @@
         <aside class="notes"><strong>Evidence boundary:</strong> Unit 42’s example comes from forensic incident response. Bloomberg supplies the details about Float’s former CTO and Claude; Float’s statement confirms an AI-agent source-code theft but does not discuss individual conduct. DOJ describes the Akhter log-clearing query as an allegation. These cases do not establish a broader increase in insider incidents.</aside>
       </section>
       <section class="slide decision-slide" data-label="Decision-making support" aria-labelledby="s8">
-        <p class="kicker">03 · LLM-enabled operational capacity</p><h1 id="s8">Decision-Making Support</h1>
+        <h1 id="s8">Decision-Making Support</h1>
         <p class="lead">An LLM may help an operator interpret output, learn an unfamiliar system, troubleshoot a failure, and choose what to try next. The focus here is the decision work between observations and actions.</p>
         <div class="runtime-board" aria-label="Iterative decision-support loop: observe results, have an AI model synthesize evidence and present options, have a human operator choose or redirect, then act and feed new results into the next pass"><div class="runtime-flow"><div class="runtime-stage"><span class="runtime-emoji">📡</span><strong>Observe<br>result</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🤖🔎</span><strong>Synthesize<br>evidence</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">📋</span><strong>Present<br>options</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">👤🧭</span><strong>Human chooses<br>or redirects</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🛠️</span><strong>Act; observe<br>new result</strong></div></div><div class="runtime-feedback"><span aria-hidden="true">↶</span>New result returns to the model for another pass</div><p class="runtime-caption">The model presents synthesized options to a human operator, who accepts, rejects, or redirects.</p></div>
         <div class="grid three aligned-examples">
@@ -672,11 +682,10 @@
           <div class="case"><h2>AI support across intrusion tasks</h2><p>Anthropic reported that Claude Code agents supported reconnaissance, vulnerability work, lateral movement, data analysis, and other tasks in the September 2025 GTG-1002 campaign.</p><a class="source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic, 13 Nov 2025 ↗</a></div>
         </div>
         <div class="bottomline">Defender question: do our detection and response assumptions depend on an attacker needing time to interpret results?</div>
-        <figure class="scripting-graphic"><img src="/cinpa_ai_1226/images/scripting.jpeg" alt="Close-up of JavaScript code in a dark code editor."></figure>
         <aside class="notes"><strong>Distinction:</strong> Decision support concerns cognitive bottlenecks between observation and action. Parallel operations concern how many separate activities can proceed at once. Some agentic examples involve both. Attribution and effectiveness claims should remain tied to their reporting organizations.</aside>
       </section>
       <section class="slide concurrency-slide" data-label="Parallel operations" aria-labelledby="s9">
-        <p class="kicker">04 · LLM-enabled operational capacity</p><h1 id="s9">Parallel Operations</h1>
+        <h1 id="s9">Parallel Operations</h1>
         <p class="lead">Automation can already run tasks in parallel. LLM support may help interpret results and redirect workflows, increasing the number of workstreams an operator can supervise without implying that each operation is faster.</p>
         <div class="concurrency-board" aria-label="Circuit diagram: a human operator's objective feeds three parallel AI-supported workstreams that act on a shared target">
           <svg class="concurrency-circuit" viewBox="0 0 1100 220" role="img" aria-labelledby="circuit-title circuit-desc">
@@ -949,7 +958,7 @@
 
 
 
-      <section class="slide cover" data-label="Conclusion" aria-labelledby="s18">
+      <section class="slide cover conclusion-slide" data-label="Conclusion" aria-labelledby="s18">
         <h1 id="s18">Conclusion: Reported cases show that AI can reduce operator effort across capability, access, inference, and efficiency</h1>
         <p class="lead">Addressing native-tool behavior, least privilege, public intelligence exposure, and cross-source correlation can raise the effort required for a successful attack.</p>
         <p class="conclusion-intro">We addressed:</p>
