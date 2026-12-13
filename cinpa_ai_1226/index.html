@@ -311,9 +311,10 @@
     .control{min-width:38px;height:38px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:#ffffff08;color:var(--cream);font-size:15px}
     .control:hover{background:#ffffff16}
     #presentation-title{position:absolute;left:-9999px}
-    .cover-mark{width:clamp(64px,8cqw,126px);height:5px;margin-bottom:clamp(20px,3cqh,36px);background:var(--gold)}
+    .cover-mark{display:none}
     .cover h1{max-width:1000px;font-size:clamp(40px,6.1cqw,98px)}
     .cover .lead{max-width:850px}
+    .cover-byline{margin:clamp(18px,3cqh,32px) 0 0;color:var(--muted);font-size:clamp(16px,1.25cqw,20px);line-height:1.55}
     .intro-slide{padding:clamp(38px,5cqh,62px) clamp(30px,6.2cqw,104px) clamp(82px,9cqh,100px)}
     .intro-slide .kicker{margin-bottom:8px}
     .intro-heading{display:flex;align-items:baseline;gap:22px;margin-bottom:18px}
@@ -338,6 +339,39 @@
     .topic-card figcaption{padding:5px 10px;background:#211c2a;color:var(--muted);font-size:12px;letter-spacing:.04em}
     .announcer{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(25px,5cqw,80px);align-items:start}
     .announcer .lead{font-size:clamp(22px,2.4cqw,39px)}
+    .announcement-slide{justify-content:flex-start}
+    .announcement-slide .kicker{display:none}
+    .announcement-slide h1{font-size:clamp(30px,3.45cqw,54px)}
+    .announcement-slide .lead{font-size:clamp(19px,1.8cqw,29px);line-height:1.25}
+    .announcement-copy p{font-size:clamp(15px,1.22cqw,20px);line-height:1.42}
+    .announcement-copy .small{font-size:clamp(12px,.93cqw,15px)}
+    .client-icons{display:flex;align-items:center;gap:12px;margin-top:8px;color:var(--gold)}
+    .client-icons .client-emoji{font-size:clamp(26px,2.2cqw,36px);line-height:1}
+    .client-icons svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .client-icons .helmet{width:42px;height:36px}
+    .evidence-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4cqw,60px);align-items:start;flex:1;min-height:0}
+    .evidence-intro h1{font-size:clamp(31px,3.5cqw,54px);margin-bottom:12px}
+    .evidence-intro .lead{font-size:clamp(16px,1.25cqw,20px);line-height:1.42}
+    .evidence-rows{display:grid;gap:clamp(10px,1.4cqh,16px);min-width:0}
+    .evidence-row{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:clamp(12px,1.8cqw,24px);align-items:start;padding:10px 0;border-bottom:1px solid var(--rule)}
+    .evidence-row:first-child{border-top:1px solid var(--rule)}
+    .evidence-row h2{margin:0;font-size:clamp(16px,1.3cqw,21px);line-height:1.2}
+    .evidence-row p{margin:0 0 5px;color:var(--muted);font-size:clamp(13px,1cqw,16px);line-height:1.35}
+    .evidence-row .source{margin:0}
+    .evidence-footnote{margin:8px 0 0;color:var(--muted);font-size:clamp(11px,.82cqw,13px);line-height:1.3}
+    .defender-checks-slide h1{max-width:none;font-size:clamp(30px,3.4cqw,54px);margin-bottom:8px}
+    .defender-checks-slide .lead{font-size:clamp(17px,1.35cqw,22px);margin-bottom:clamp(10px,1.5cqh,18px)}
+    .hardening-slide h1{max-width:none;font-size:clamp(31px,3.55cqw,56px)}
+    .exposure-slide .exposure-intro{max-width:1100px}
+    .parallel-slide h1{max-width:none;font-size:clamp(31px,3.5cqw,55px)}
+    .parallel-procedure-title{margin:4px 0 8px;font-size:clamp(15px,1.2cqw,19px);font-weight:500;color:var(--gold)}
+    .conclusion-slide{justify-content:flex-start;padding-top:clamp(38px,5cqh,64px);padding-bottom:clamp(62px,8cqh,92px)}
+    .conclusion-slide h1{max-width:none;font-size:clamp(30px,3.35cqw,52px);margin-bottom:10px}
+    .conclusion-slide .lead{font-size:clamp(16px,1.35cqw,22px);line-height:1.35;margin-bottom:clamp(12px,2cqh,22px)}
+    .conclusion-table{margin-top:0}
+    .conclusion-table td:first-child{width:45%;color:var(--cream)}
+    .conclusion-table td{font-size:clamp(13px,1.08cqw,17px);padding:clamp(7px,.8cqw,12px)}
+    .conclusion-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:clamp(15px,1.25cqw,20px);color:var(--cream)}
     .url{overflow-wrap:anywhere}
     .source-register{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;max-height:54cqh;overflow:auto;padding-right:8px}
     .source-register li{font-size:clamp(12px,.95cqw,16px);line-height:1.33;color:var(--muted)}
@@ -364,6 +398,21 @@
       .lead{font-size:clamp(17px,4.8cqw,22px)}
       p,li{font-size:clamp(15px,4cqw,18px)}
       .grid,.grid.three,.announcer{grid-template-columns:1fr}
+      .evidence-layout{grid-template-columns:1fr;gap:8px}
+      .evidence-intro h1{font-size:clamp(31px,8cqw,48px)}
+      .evidence-intro .lead{font-size:18px;margin-bottom:12px}
+      .evidence-row{grid-template-columns:1fr;gap:5px;padding:10px 0}
+      .evidence-row h2{font-size:18px}
+      .evidence-row p{font-size:14px}
+      .evidence-footnote{font-size:12px}
+      .announcement-slide h1{font-size:clamp(30px,8cqw,46px)}
+      .announcement-slide .lead{font-size:20px}
+      .announcement-copy p{font-size:16px}
+      .cover-byline{font-size:16px}
+      .defender-checks-slide h1,.hardening-slide h1,.parallel-slide h1,.conclusion-slide h1{font-size:clamp(29px,7.6cqw,46px)}
+      .conclusion-slide .lead{font-size:17px}
+      .conclusion-table th,.conclusion-table td{font-size:13px;padding:8px 6px}
+      .conclusion-note{font-size:16px}
       .cap-flow{grid-template-columns:1fr;gap:8px}
       .concept-tree{margin-top:18px}
       .tree-root{min-width:0;width:100%}
@@ -509,15 +558,13 @@
     <h1 id="presentation-title">Defeating Cybersecurity Constraints With AI</h1>
     <div id="slides">
       <section class="slide cover active" data-label="Opening" aria-labelledby="s1">
-        <div class="cover-mark"></div><p class="kicker">Observed activity · Defender starting points</p>
         <h1 id="s1">Defeating Cybersecurity Constraints With AI</h1>
         <p class="lead">How AI may change the constraints around familiar attacks, and what enterprise defenders can check with capabilities already at hand.</p>
-        <div class="bottomline"><strong>Focus:</strong> documented activity, bounded implications, and practical defender checks.</div>
+        <p class="cover-byline">by Dan Schaupner, MBA, CISSP, CISM<br>December 2026</p>
         <aside class="notes"><strong>Speaker note:</strong> This is an initial working presentation. The four conditions are analytical lenses, not an established taxonomy. Several incident claims come from vendor threat-intelligence reports and should be attributed accordingly.</aside>
       </section>
 
       <section class="slide intro-slide" data-label="About Dan Schaupner" aria-labelledby="speaker-title">
-        <p class="kicker">About the speaker</p>
         <div class="intro-heading"><h1 id="speaker-title">Dan Schaupner</h1><p class="intro-credentials">MBA, CISSP, CISM</p></div>
         <div class="intro-main">
           <img class="intro-portrait" src="/cinpa_ai_1226/images/slide-01.jpg" alt="Black and white portrait of Dan Schaupner">
@@ -527,20 +574,20 @@
           </div>
         </div>
         <div class="intro-experience">
-          <section><h3>Government clients</h3><p>DARPA, U.S. Department of Defense, Department of Homeland Security, IRS</p></section>
-          <section><h3>Other clients</h3><p>Global automotive companies, Wall Street firms, banks, an NFL franchise, law enforcement</p></section>
-          <section><h3>Previous work</h3><p>Incident response, training, cloud security architecture, audit, assessments, engineering, leadership</p></section>
+          <section><h3>Government clients</h3><p>DARPA, U.S. Department of Defense, Department of Homeland Security, IRS</p><div class="client-icons" aria-label="United States Department of Defense"><svg viewBox="0 0 40 40" role="img" aria-label="Pentagon emblem"><path d="M20 3 36 14.5 30 33H10L4 14.5 20 3Z"/><path d="M12 17h16M14 22h12M16 27h8"/></svg></div></section>
+          <section><h3>Other clients</h3><p>Global automotive companies, Wall Street firms, banks, an NFL franchise, law enforcement</p><div class="client-icons" aria-label="Automotive, healthcare, finance, and football"><span class="client-emoji" aria-hidden="true">🏭</span><span class="client-emoji" aria-hidden="true">🏥</span><span class="client-emoji" aria-hidden="true">🏦</span><svg class="helmet" viewBox="0 0 48 40" role="img" aria-label="Football helmet"><path d="M7 24C7 12 15 4 26 4c9 0 15 6 16 15l-8 5H20v7H8l-1-7Z"/><path d="M20 24v9h12l4-9M25 8v9M30 9v8M35 12v6"/></svg></div></section>
+          <section><h3>Previous work</h3><p>Incident response, training, cloud security architecture, audit, assessments, engineering, leadership</p><div class="client-icons" aria-label="Incident response, teaching, and security"><span class="client-emoji" aria-hidden="true">📡</span><span class="client-emoji" aria-hidden="true">👩‍🏫</span><span class="client-emoji" aria-hidden="true">🛡️</span></div></section>
         </div>
       </section>
 
-      <section class="slide" data-label="OCRI and the Ohio Cyber Library" aria-labelledby="s2">
-        <p class="kicker">Announcement 1 · Ohio Cyber Range Institute</p><div class="announcer"><div><h1 id="s2">Building the Ohio Cyber Library</h1><p class="lead">I’ve been at OCRI since February 2026.</p></div><div><p>The Ohio Cyber Library is being built to make cybersecurity teaching materials available <strong>free to Ohio teachers and nonprofits.</strong></p><p class="small">Use this announcement to name the audience and purpose, then show one concrete example of a resource or lesson when the library’s public entry point is ready.</p><div class="bottomline"><strong>Bridge:</strong> public access to usable cybersecurity learning is one part of strengthening the defender community.</div></div></div>
-        <aside class="notes"><strong>Speaker note:</strong> Add the preferred library URL and a specific example before public presentation. Avoid implying the library is complete if it is still being built.</aside>
+      <section class="slide announcement-slide" data-label="OCRI and the Ohio Cyber Library" aria-labelledby="s2">
+        <div class="announcer"><div><h1 id="s2">Building the Ohio Cyber Library</h1><p class="lead">Dan serves as Associate Director at the Ohio Cyber Range Institute (OCRI).</p></div><div class="announcement-copy"><p>The Ohio Cyber Library brings together courses and educational materials created by professors at universities across Ohio—from large public universities such as Ohio State and the University of Cincinnati to regional universities and colleges. Ohio teachers can use these resources <strong>for free.</strong></p><p>OCRI also offers teacher training, student learning sessions, and Capture the Flag events. <strong>Capture Ohio ’27 is scheduled for April 3, 2027</strong>; Ohio college and high school students and their mentors are invited.</p><p>Ohio teachers can also use the Ohio Cyber Range at no cost to teach and instruct on a large-scale virtual environment built on VMware.</p></div></div>
+        <aside class="notes"><strong>Speaker note:</strong> The Capture Ohio ’27 date and invitation wording here are supplied by Dan; confirm event registration details before presenting if they have changed.</aside>
       </section>
 
-      <section class="slide" data-label="ISC2 course announcement" aria-labelledby="s3">
-        <p class="kicker">Announcement 2 · ISC2</p><div class="announcer"><div><h1 id="s3">SAST, DAST &amp; Code Intelligence</h1><p class="lead">An ISC2 course authored by Dan Schaupner, addressing AI and software security testing.</p></div><div><p>Scheduled for release <strong>December 16, 2026</strong>, as part of ISC2’s broader AI security training programs.</p><p class="small">The course sits within ISC2’s software-security learning pathway.</p><p><a href="https://www.isc2.org/Insights/2026/11/isc2-launches-ai-security-academy-to-build-cybersecurity-professionals-ai-security-skills" target="_blank" rel="noopener">ISC2 Academy press release ↗</a><br><a href="https://www.isc2.org/professional-development/certificates/ai-sec-pract-software-security" target="_blank" rel="noopener">ISC2 Software Security certificate ↗</a></p><div class="bottomline"><strong>Bridge:</strong> this talk addresses the operational threat side of the same broader shift.</div></div></div>
-        <aside class="notes"><strong>Speaker note:</strong> The public ISC2 page verified the course as coming in December 2026; December 16 is the release date supplied by Dan and should be confirmed against ISC2’s final announcement before the event. The press release linked here announces the larger AI Security Academy.</aside>
+      <section class="slide announcement-slide" data-label="ISC2 course announcement" aria-labelledby="s3">
+        <div class="announcer"><div><h1 id="s3">Announcing ISC2’s Software Security Certificate</h1><p class="lead">AI Security Practitioner: secure AI-assisted development with human-led decisions</p></div><div class="announcement-copy"><p>An exciting new opportunity for security practitioners. Read ISC2’s press release and certificate details:</p><p><a href="https://www.isc2.org/insights/2026/11/isc2-launches-ai-security-academy-to-build-cybersecurity-professionals-ai-security-skills" target="_blank" rel="noopener">ISC2 AI Security Academy press release ↗</a><br><a href="https://www.isc2.org/professional-development/certificates/ai-sec-pract-software-security" target="_blank" rel="noopener">AI Security Practitioner: Software Security Certificate details ↗</a></p><p>The <strong>AI Security Practitioner: Software Security Certificate</strong> includes Dan’s ISC2 course, “SAST, DAST, and Code Intelligence.” It addresses how practitioners can use AI security tools alongside code intelligence and graphs; scope candidate vulnerabilities; assemble evidence; audit and explain model or inference-engine responses; distinguish hallucinations from false positives; and use system context to improve precision.</p><p class="small">ISC2 describes the certificate as securing AI-assisted software development from code to architecture while keeping critical decisions human-led. It is a certificate of course completion, not a professional certification.</p></div></div>
+        <aside class="notes"><strong>Speaker note:</strong> ISC2’s official name is AI Security Practitioner: Software Security Certificate. “Secure AI-assisted software development from code to architecture” is its stated positioning. SAST, DAST and Code Intelligence is one course within the five-course certificate. ISC2 lists the course as coming in December 2026; avoid stating a specific release day unless ISC2 confirms it.</aside>
       </section>
 
       <section class="slide topic-slide" data-label="Today’s topic" aria-labelledby="topic-title">
@@ -575,28 +622,26 @@
           <tr><td><strong>Cognitive capacity</strong><small>Effort required to adapt decisions as conditions change during an operation.</small></td><td>Decision-making support</td><td>Interpret results and select next steps</td></tr>
           <tr><td><strong>Operational bandwidth</strong><small>Time and coordination required to compress critical attack paths.</small></td><td>Parallel operations</td><td>Coordinate more simultaneous workstreams</td></tr>
         </tbody></table>
-        <div class="bottomline">These are hypotheses about changed operating conditions. Test them against your environment and evidence.</div>
       </section>
-      <section class="slide endpoint-slide" data-label="Living off the Land" aria-labelledby="s6">
-        <p class="kicker">01 · Capability democratization</p><h1 id="s6">Living off the Land (LOTL)</h1>
-        <p class="lead">AI may lower the effort needed to understand or adapt tools already present in an environment: operating-system utilities, PowerShell or Bash, Python, Office scripting, and administrative tools. The activity still depends on access, privileges, and an operator choosing how to use those tools.</p>
-        <div class="grid three aligned-examples">
-          <div class="case"><h2>Huntress recovered AI-assisted PowerShell</h2><p>In a June 2026 intrusion, an actor with compromised credentials used RDP and a custom PowerShell script to enumerate Active Directory, then used legitimate s5cmd and a share-enumeration tool. AI authorship was inferred from code artifacts.</p><a class="source" href="https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory" target="_blank" rel="noopener">Huntress, 8 Jul 2026 ↗</a></div>
-          <div class="case"><h2>Unit 42 linked LLM support with built-in utilities</h2><p>In 2026 Latin American campaigns, researchers observed LOTL activity and operational scripts. Exposed attacker infrastructure supported Unit 42’s assessment that LLMs helped generate workaround scripts and address execution failures.</p><a class="source" href="https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/" target="_blank" rel="noopener">Palo Alto Networks Unit 42, 2 Sep 2026 ↗</a></div>
-          <div class="case"><h2>KONNI deployed an AI-written PowerShell backdoor</h2><p>Check Point reported a 2026 campaign using a PowerShell backdoor with code features consistent with AI generation. This shows assistance with code creation; the actor still introduced malicious code.</p><a class="source" href="https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/" target="_blank" rel="noopener">Check Point Research, 22 Jan 2026 ↗</a></div>
-        </div>
-        <div class="bottomline">Defender question: have we tested safeguards against unauthorized use of authorized software?</div>
+      <section class="slide endpoint-slide evidence-slide" data-label="Living off the Land" aria-labelledby="s6">
+        <div class="evidence-layout"><div class="evidence-intro"><p class="kicker">01 · Capability democratization</p><h1 id="s6">Living off the Land (LOTL)</h1>
+        <p class="lead">AI may lower the effort needed to understand or adapt tools already present in an environment: operating-system utilities, PowerShell or Bash, Python, Office scripting, and administrative tools. Activity still depends on access, privileges, and an operator’s choices.</p></div>
+        <div class="evidence-rows">
+          <article class="evidence-row"><h2>Huntress recovered AI-assisted PowerShell</h2><div><p>In a June 2026 intrusion, an actor with compromised credentials used RDP and a custom PowerShell script to enumerate Active Directory, then used legitimate s5cmd and a share-enumeration tool.</p><a class="source" href="https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory" target="_blank" rel="noopener">Huntress, 8 Jul 2026 ↗</a></div></article>
+          <article class="evidence-row"><h2>Unit 42 observed LOTL activity</h2><div><p>Unit 42 reported LOTL activity and operational scripts in 2026 campaigns targeting Latin American organizations.</p><a class="source" href="https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/" target="_blank" rel="noopener">Palo Alto Networks Unit 42, 2 Sep 2026 ↗</a></div></article>
+          <article class="evidence-row"><h2>KONNI* and AI-assisted PowerShell</h2><div><p>Check Point reported a 2026 campaign using a PowerShell backdoor with code features consistent with AI generation.</p><a class="source" href="https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/" target="_blank" rel="noopener">Check Point Research, 22 Jan 2026 ↗</a></div></article>
+          <p class="evidence-footnote">* KONNI is a threat actor name used by security researchers for a group linked to North Korea.</p>
+        </div></div>
         <aside class="notes"><strong>Evidence boundary:</strong> Huntress recovered the script and assessed its AI authorship from several indicators; it did not recover the prompt history. Unit 42’s AI linkage is also an assessment based on exposed infrastructure. These incidents show AI-assisted scripting and LOTL elements, not a universal shift or a proven increase in actor success. “No new malware” is too absolute: the Huntress actor deployed a new script, though it ran in an existing scripting environment.</aside>
       </section>
-      <section class="slide insider-slide" data-label="Insider amplification" aria-labelledby="s7">
-        <p class="kicker">02 · Capability democratization</p><h1 id="s7">Insider Amplification</h1>
-        <p class="lead">AI assistance may expand what an individual can attempt by helping with unfamiliar tools, code, and troubleshooting. The person’s assigned access may stay the same. This applies to malicious, negligent, and collusive insiders.</p>
-        <div class="grid three aligned-examples insider-examples">
-          <div class="case"><h2>Unit 42: The AI-assisted insider</h2><p class="insider-evidence">Forensic incident investigation</p><p>Unit 42 found an insider using the company’s AI assistant to research internal systems, generate a custom denial-of-service script, and troubleshoot errors in real time.</p><div class="insider-sources"><a class="source" href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report" target="_blank" rel="noopener">Unit 42, 2026 Global IR Report ↗</a></div></div>
-          <div class="case"><h2>Float: AI-assisted code theft</h2><p class="insider-evidence">Company statement and investigative reporting</p><p>Bloomberg reported that Float’s former CTO used Claude to automate copying source code into personal accounts and sought help concealing it.</p><div class="insider-sources"><a class="source" href="https://bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup" target="_blank" rel="noopener">Bloomberg Businessweek ↗</a><a class="source" href="https://float.energy/news/a-statement-from-float" target="_blank" rel="noopener">Float statement, 3 Dec 2026 ↗</a></div></div>
-          <div class="case"><h2>Akhter brothers: AI consulted after deletion</h2><p class="insider-evidence">Federal investigation and court proceedings</p><p>DOJ alleges Muneeb Akhter deleted about 96 government databases after termination. About a minute after deleting a DHS database, court documents say he asked an AI tool how to clear the logs.</p><div class="insider-sources"><a class="source" href="https://www.justice.gov/opa/pr/two-virginia-men-arrested-conspiring-destroy-government-databases" target="_blank" rel="noopener">DOJ, 3 Dec 2025 ↗</a></div></div>
-        </div>
-        <div class="bottomline">AI may bridge a skill gap, amplify technical misuse of trusted access, or assist with concealment; the person retains the objective and access.</div>
+      <section class="slide insider-slide evidence-slide" data-label="Insider amplification" aria-labelledby="s7">
+        <div class="evidence-layout"><div class="evidence-intro"><p class="kicker">02 · Capability democratization</p><h1 id="s7">Insider Amplification</h1>
+        <p class="lead">AI assistance may expand what an individual can attempt by helping with unfamiliar tools, code, and troubleshooting. The person’s assigned access may stay the same. The pattern can involve malicious, negligent, or collusive insiders.</p></div>
+        <div class="evidence-rows">
+          <article class="evidence-row"><h2>Unit 42: The AI-assisted insider</h2><div><p>Unit 42 found an insider using the company’s AI assistant to research internal systems, generate a custom denial-of-service script, and troubleshoot errors in real time.</p><a class="source" href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report" target="_blank" rel="noopener">Unit 42, 2026 Global IR Report ↗</a></div></article>
+          <article class="evidence-row"><h2>Float: AI-assisted code theft</h2><div><p>Bloomberg reported that Float’s former CTO used Claude to automate copying source code into personal accounts and sought help concealing it.</p><a class="source" href="https://bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup" target="_blank" rel="noopener">Bloomberg Businessweek ↗</a> <a class="source" href="https://float.energy/news/a-statement-from-float" target="_blank" rel="noopener">Float statement, 3 Dec 2026 ↗</a></div></article>
+          <article class="evidence-row"><h2>Akhter brothers: AI consulted after deletion</h2><div><p>DOJ alleges Muneeb Akhter deleted about 96 government databases after termination. Court documents say he asked an AI tool how to clear logs about a minute after deleting a DHS database.</p><a class="source" href="https://www.justice.gov/opa/pr/two-virginia-men-arrested-conspiring-destroy-government-databases" target="_blank" rel="noopener">DOJ, 3 Dec 2025 ↗</a></div></article>
+        </div></div>
         <aside class="notes"><strong>Evidence boundary:</strong> Unit 42’s example comes from forensic incident response. Bloomberg supplies the details about Float’s former CTO and Claude; Float’s statement confirms an AI-agent source-code theft but does not discuss individual conduct. DOJ describes the Akhter log-clearing query as an allegation. These cases do not establish a broader increase in insider incidents.</aside>
       </section>
       <section class="slide decision-slide" data-label="Decision-making support" aria-labelledby="s8">
@@ -639,8 +684,9 @@
         <div class="bottomline">Defender question: can our teams observe, correlate, and respond to concurrent activity across assets?</div>
         <aside class="notes"><strong>Qualification:</strong> Scale, concurrency, and speed are separate properties. The sources describe vendor investigations and may not independently measure how much AI changed the outcome. Anthropic’s estimates and campaign attribution are its own. No inference that every individual workstream ran faster.</aside>
       </section>
-      <section class="slide" data-label="Four defender checks" aria-labelledby="s11">
-        <p class="kicker">From attacker constraints to defender tests</p><h1 id="s11">Test behavior, access, exposure, and visibility</h1>
+      <section class="slide defender-checks-slide" data-label="Four defender checks" aria-labelledby="s11">
+        <h1 id="s11">Addressing Reduced Constraints Attributable to AI</h1>
+        <p class="lead">The defender’s challenge—and opportunity</p>
         <table class="matrix"><thead><tr><th>Constraint</th><th>Defender focus</th><th>Technical test</th></tr></thead><tbody>
           <tr><td>Living off the Land</td><td>Expected behavior</td><td>Compare process ancestry, commands, account, destination, and outcome with the asset’s role and normal task.</td></tr>
           <tr><td>Insider amplification</td><td>Access and execution</td><td>Test role permissions, software installation, application control, and script execution.</td></tr>
@@ -648,12 +694,10 @@
           <tr><td>Parallel operations</td><td>Tool placement, observability, and adaptive testing</td><td>Place tools at defined network vantage points; combine scoped tests to model what an actor could observe; use results to guide the next authorized test.</td></tr>
         </tbody></table>
         <p class="small">Guidance: <a href="https://www.cisa.gov/sites/default/files/2024-02/Joint-Guidance-Identifying-and-Mitigating-LOTL_V3508c.pdf" target="_blank" rel="noopener">CISA LOTL guidance</a> · <a href="https://csrc.nist.gov/pubs/sp/800/167/final" target="_blank" rel="noopener">NIST application control</a> · <a href="https://attack.mitre.org/techniques/T1592/" target="_blank" rel="noopener">MITRE host information</a> · <a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener">NIST log management</a></p>
-        <div class="bottomline">Use the same four questions in controlled tests: what should happen, what is allowed, what is exposed, and what can be observed together?</div>
       </section>
 
       <section class="slide lotl-slide" data-label="Expected LOTL behavior" aria-labelledby="s12">
-        <p class="kicker">Defender focus 1: Living off the Land</p>
-        <h1 id="s12">Compare tool use with expected behavior</h1>
+        <h1 id="s12">Defender Focus 1: Living off the Land</h1>
         <p class="lead">Native tools are already present and often trusted, so their presence alone says little. Interpret their use against the asset, account, role, and task.</p>
         <div class="lotl-illustration" role="img" aria-label="A scoped maintenance task runs through PowerShell or Bash, producing observable execution evidence and possible effects on the filesystem, database, application, network, and registry. Detection compares those signals and changes with the task expected for that asset and role.">
           <p class="lotl-thesis">Same trusted tool. Different context. Different meaning.</p>
@@ -670,37 +714,33 @@
               <div class="lotl-surface"><span class="lotl-surface-mark">REG</span><span><strong>Windows registry</strong><small>key or value changes</small></span></div>
             </div></div>
           </div>
-          <div class="lotl-compare"><span class="lotl-compare-question"><strong>Detection question:</strong> Do the execution chain and resulting changes fit the expected task for this asset and role?</span><span class="lotl-verdict">Fits → expected</span><span class="lotl-verdict investigate">Differs → investigate</span></div>
         </div>
         <div class="lotl-test"><h2>Technical test</h2><p>Run a scoped, authorized PowerShell or Bash maintenance task on a representative endpoint. Confirm telemetry captures the fields above, then compare the activity with the approved task for that asset and role.</p></div>
         <p class="lotl-sources">References: <a href="https://www.cisa.gov/sites/default/files/2024-02/Joint-Guidance-Identifying-and-Mitigating-LOTL_V3508c.pdf" target="_blank" rel="noopener">CISA LOTL guidance</a><a href="https://attack.mitre.org/detectionstrategies/DET0478/" target="_blank" rel="noopener">MITRE ATT&amp;CK behavior-chain detection</a></p>
-        <div class="bottomline">A trusted tool can still produce unexpected behavior. Investigate its context and result.</div>
         <aside class="notes"><strong>Speaker note:</strong> CISA recommends baselines and contextual analysis for LOTL detection. MITRE’s behavior-chain strategy connects user activity, process execution, and network egress. A tool’s name alone does not establish intent. The test should show whether the expected telemetry is collected and useful, not whether AI wrote the command.</aside>
       </section>
 
-      <section class="slide" data-label="Least privilege and execution control" aria-labelledby="s13">
-        <p class="kicker">Defender focus 2 · Insider amplification</p><h1 id="s13">Restrict what each user can access and run</h1>
+      <section class="slide hardening-slide" data-label="Least privilege and execution control" aria-labelledby="s13">
+        <h1 id="s13">Defender Focus 2: Insider Amplification</h1>
         <p class="lead">AI assistance may expand what a person can attempt while the assigned account stays the same. Bound the account’s permissions and the software and system functions it can use.</p>
         <div class="hardening-visual" role="img" aria-label="A trusted hardening baseline provides a security configuration guide and automated checks. Administrators tailor and apply least privilege, installation, and application execution rules to role-specific systems. Automated checks validate configuration and test outcomes, then return findings for administrator remediation or exception review.">
           <div class="hardening-flow">
-            <div class="hardening-card"><p class="hardening-label">Baseline source</p><p class="hardening-heading">Publisher or security owner</p><p class="hardening-copy">Maintains a versioned, role-aware hardening baseline.</p><div class="hardening-artifacts"><div class="hardening-artifact"><span class="hardening-mark">GUIDE</span><span>Security configuration guidance</span></div><div class="hardening-artifact"><span class="hardening-mark">TEST</span><span>Automated configuration checks</span></div></div></div>
+            <div class="hardening-card"><p class="hardening-heading">1. Publisher or security owner</p><p class="hardening-copy">Maintains a versioned, role-aware hardening baseline.</p><div class="hardening-artifacts"><div class="hardening-artifact"><span class="hardening-mark">GUIDE</span><span>Security configuration guidance</span></div><div class="hardening-artifact"><span class="hardening-mark">TEST</span><span>Automated configuration checks</span></div></div></div>
             <span class="hardening-flow-arrow" aria-hidden="true">→</span>
-            <div class="hardening-card"><p class="hardening-label">Administrator applies</p><p class="hardening-heading">Tailor rules to each role</p><div class="hardening-rules"><div class="hardening-rule">Least privilege; review standing and temporary admin rights</div><div class="hardening-rule">Limit installs and sensitive host, data, and management access by role</div><div class="hardening-rule">Allow approved applications, scripts, and admin tools</div></div></div>
+            <div class="hardening-card"><p class="hardening-heading">2. Tailor rules to each role</p><div class="hardening-rules"><div class="hardening-rule">Least privilege; review standing and temporary admin rights</div><div class="hardening-rule">Limit installs and sensitive host, data, and management access by role</div><div class="hardening-rule">Allow approved applications, scripts, and admin tools</div></div></div>
             <span class="hardening-flow-arrow" aria-hidden="true">→</span>
-            <div class="hardening-card"><p class="hardening-label">Systems and applications under test</p><p class="hardening-heading">Apply and verify by purpose</p><div class="hardening-targets"><span class="hardening-target">Workstations</span><span class="hardening-target">Servers</span><span class="hardening-target">Applications</span><span class="hardening-target">Data stores</span></div></div>
+            <div class="hardening-card"><p class="hardening-heading">3. Apply and verify by purpose</p><div class="hardening-targets"><span class="hardening-target">Workstations</span><span class="hardening-target">Servers</span><span class="hardening-target">Applications</span><span class="hardening-target">Data stores</span></div></div>
           </div>
           <div class="hardening-lanes"><div class="hardening-lane"><strong>Manual path · Admin action</strong><p>Map the baseline to each system’s role, apply settings, and record approved exceptions.</p></div><div class="hardening-lane automated"><strong>Automated path · Check and report</strong><p>Validate configuration and test allowed versus restricted access, installation, and execution; send gaps to the administrator.</p></div></div>
-          <div class="hardening-outcomes"><span class="allow">Permitted task → succeeds</span><span class="block">Restricted install / execution → denied and logged</span><span>Drift or exception → review, remediate, and retest</span></div>
         </div>
         <div class="case" style="margin-top:20px"><h2>Controlled role test</h2><p>Use a standard account and an authorized administrative test account. Verify each can perform its assigned tasks, then test whether restricted software installation or execution is denied, logged, and surfaced for review.</p></div>
         <p class="small">References: <a href="https://csrc.nist.gov/glossary/term/least_privilege" target="_blank" rel="noopener">NIST least privilege</a> · <a href="https://csrc.nist.gov/pubs/sp/800/167/final" target="_blank" rel="noopener">NIST SP 800-167 application control</a> · <a href="https://csrc.nist.gov/CSRC/media/Projects/risk-management/800-53%20Downloads/800-53r5/SP_800-53_v5_1-derived-OSCAL.pdf" target="_blank" rel="noopener">NIST SP 800-53 Rev. 5</a></p>
-        <div class="bottomline">Application controls limit unauthorized execution; expected-behavior monitoring still matters when users invoke approved native tools.</div>
         <aside class="notes"><strong>Qualification:</strong> Application control helps constrain which software runs. It does not by itself prevent an authorized user from misusing an approved utility. Pair access and execution controls with logging, review, and behavior testing.</aside>
       </section>
 
       <section class="slide exposure-slide" data-label="Information exposure" aria-labelledby="s14">
-        <p class="kicker">Defender focus 3 · Decision-making support</p><h1 id="s14">Review what an attacker can learn before acting</h1>
-        <p class="exposure-intro">System and software clues may surface in:</p>
+        <h1 id="s14">Defender Focus 3: Audit Publicly Available Intel</h1>
+        <p class="exposure-intro">Public details may give attackers using AI a more precise basis for targeting.</p>
         <div class="exposure-sources" aria-label="Potential sources of system and software clues">
           <div class="exposure-source"><div class="exposure-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M5.6 5.6h12.8M5.6 18.4h12.8"/></svg></div><strong>Public sites</strong><span>Organization pages and job postings</span></div>
           <div class="exposure-source"><div class="exposure-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v5M5 21v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M8 8a4 4 0 1 0 8 0M3 21h18"/><path d="M12 12v2"/></svg></div><strong>DNS &amp; certificates</strong><span>Names, ownership, and service relationships</span></div>
@@ -710,17 +750,15 @@
         </div>
         <div class="exposure-ai-callout"><span class="exposure-ai-mark" aria-hidden="true">AI</span><p>AI could combine scattered clues into targeting decisions <strong>before an attack or while one is underway</strong>—so exposed details may matter before any intrusion begins.</p></div>
         <div class="grid">
-          <div><h2>Exposure review</h2><p>From an external perspective, inventory public host, software, version, network, and configuration details. Include organization pages, job postings, certificates, DNS records, service banners, and scan databases.</p><p class="small"><strong>Test:</strong> record each detail, its business need, sensitivity, age, where it appears, and what an outsider could infer when combining it with other sources.</p></div>
-          <div><h2>Reduce avoidable detail</h2><p>Remove or limit disclosures that do not serve a clear purpose. Prioritize findings that reveal exposed services, outdated components, or high-value system relationships.</p><p class="small">Information minimization complements patching and asset management. A hidden version string does not fix a vulnerable or exposed service.</p></div>
+          <div><h2>Exposure review</h2><p>From an external perspective, inventory public host, software, version, network, and configuration details. Include organization pages, job postings, certificates, DNS records, service banners, and scan databases.</p></div>
+          <div><h2>Reduce avoidable detail</h2><p>Remove or limit disclosures that do not serve a clear purpose. Prioritize findings that reveal exposed services, outdated components, or high-value system relationships.</p></div>
         </div>
         <p class="small">References: <a href="https://attack.mitre.org/techniques/T1592/" target="_blank" rel="noopener">MITRE T1592, Gather Victim Host Information</a> · <a href="https://attack.mitre.org/techniques/T1596/" target="_blank" rel="noopener">MITRE T1596, Search Open Technical Databases</a> · <a href="https://attack.mitre.org/techniques/T1594/" target="_blank" rel="noopener">MITRE T1594, Search Victim-Owned Websites</a></p>
-        <div class="bottomline">Test how much useful context a motivated outsider can assemble, not just what one page reveals.</div>
         <aside class="notes"><strong>Evidence boundary:</strong> MITRE documents host and network information gathering as reconnaissance and recommends minimizing externally available data. That supports treating disclosure as an exposure. It does not, by itself, establish that AI caused an attacker to use a particular clue or that every disclosed detail creates material risk. Keep AI-assisted synthesis framed as the decision-support hypothesis.</aside>
       </section>
 
       <section class="slide parallel-slide" data-label="Parallel operations testing" aria-labelledby="s15">
-        <p class="kicker">Defender focus 4 · Parallel operations</p>
-        <h1 id="s15">Test the network view across tools and vantage points</h1>
+        <h1 id="s15">Defender Focus 4: Test and Observe in Parallel</h1>
         <p class="lead">Each tool sees only part of the network. Combine authorized vantage points to approximate what an actor could observe, then use test results to identify what to examine next.</p>
         <div class="parallel-visibility" role="img" aria-label="Illustrative road-lane metaphor for network visibility. Nmap sees reachable hosts and services from its scan point, Wireshark sees packets at its selected capture point, and endpoint or identity telemetry sees events on covered systems. Red segments mark possible blind spots outside each source's view.">
           <div class="parallel-map-heading"><strong>Be aware of visibility blind spots</strong><span>Illustrative fields of view · actual coverage depends on scope, placement, and telemetry</span></div>
@@ -729,6 +767,7 @@
           <div class="parallel-view-row"><strong class="parallel-view-label">Endpoint + identity telemetry</strong><div class="parallel-track"><span class="parallel-gap" style="width:62%">uncovered assets</span><span class="parallel-seen" style="left:62%;width:38%">monitored systems</span></div><span class="parallel-view-note">Shows process and account events only where collection is enabled.</span></div>
           <div class="parallel-legend"><span><i class="parallel-swatch"></i>Observed from this placement</span><span><i class="parallel-swatch gap"></i>Potential blind spot</span></div>
         </div>
+        <h2 class="parallel-procedure-title">Possible testing procedure across various enterprise viewpoints</h2>
         <div class="parallel-test-loop" aria-label="Authorized test and adaptation loop">
           <div class="parallel-loop-step"><strong>1 · Stimulate</strong><span>Scoped Nmap scan or known Metasploit / emulation activity.</span></div>
           <div class="parallel-loop-step"><strong>2 · Observe</strong><span>Capture at a defined NIC or SPAN/TAP; collect endpoint and identity events.</span></div>
@@ -789,9 +828,16 @@
 
 
       <section class="slide cover" data-label="Conclusion" aria-labelledby="s18">
-        <div class="cover-mark"></div><p class="kicker">Conclusion</p><h1 id="s18">Observe the change.<br>Test what you can see.</h1>
-        <p class="lead">AI may reduce barriers to using existing tools, amplify individual capability, support decisions, and expand concurrent work. The degree and consequence vary by operation.</p>
-        <div class="bottomline"><strong>Defender task:</strong> use capabilities already at hand to examine evidence, test safeguards and perception points, and execute, monitor, and adjust within the risk-management program—while assessing whether scale or speed has reduced readiness time.</div>
+        <h1 id="s18">Conclusion: Reported cases show that AI can reduce operator effort across capability, access, inference, and efficiency</h1>
+        <p class="lead">Addressing native-tool behavior, least privilege, public intelligence exposure, and cross-source correlation can raise the effort required for a successful attack.</p>
+        <p class="conclusion-intro">We addressed:</p>
+        <table class="matrix conclusion-table"><thead><tr><th>Constraint-reducing effect</th><th>Defender countermeasure</th></tr></thead><tbody>
+          <tr><td>Capability: easier use of native tools</td><td>Baseline expected behavior and investigate execution in context</td></tr>
+          <tr><td>Access: greater technical reach within assigned access</td><td>Apply least privilege and test application and execution controls</td></tr>
+          <tr><td>Inference: faster synthesis of public system clues</td><td>Audit public disclosures and reduce avoidable detail</td></tr>
+          <tr><td>Efficiency: more concurrent activity to observe</td><td>Correlate endpoint, identity, network, and security-tool evidence</td></tr>
+        </tbody></table>
+        <p class="conclusion-note">These practices work best within the scope of a well-operated security program.</p>
         <aside class="notes"><strong>Closing:</strong> The audience should leave with four evidence-grounded conditions to consider and practical checks to apply. AI does not guarantee faster or more successful attacks; however, where it increases concurrency or reduces human pauses, defenders may have less time to prepare and respond.</aside>
       </section>
 
