@@ -178,6 +178,21 @@
     .agenda-list h2{margin:0;font-size:clamp(18px,1.45cqw,23px)}
     .agenda-list p{margin:0;color:var(--muted);font-size:clamp(14px,1.12cqw,18px);line-height:1.35}
     .agenda-slide .bottomline{font-size:clamp(16px,1.35cqw,22px)}
+    .defender-ai-slide{padding-top:clamp(40px,5.5cqh,68px);padding-bottom:clamp(56px,7.5cqh,88px)}
+    .defender-ai-slide h1{font-size:clamp(32px,3.7cqw,58px);margin-bottom:10px}
+    .defender-ai-slide .lead{max-width:1160px;font-size:clamp(17px,1.42cqw,23px);margin-bottom:clamp(14px,2cqh,22px)}
+    .defender-ai-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5cqw,20px);margin:0 0 clamp(12px,1.8cqh,20px)}
+    .defender-ai-card{min-width:0;padding:clamp(13px,1.5cqw,20px);border:1px solid #fff8e43b;border-radius:13px;background:#ffffff07}
+    .defender-ai-card:nth-child(1){border-top:3px solid var(--blue)}.defender-ai-card:nth-child(2){border-top:3px solid var(--gold)}.defender-ai-card:nth-child(3){border-top:3px solid var(--green)}
+    .defender-ai-card h2{margin:0 0 9px;font-size:clamp(17px,1.4cqw,22px);font-weight:500}
+    .defender-ai-card p{margin:0 0 7px;color:var(--muted);font-size:clamp(13px,1cqw,16px);line-height:1.35}
+    .defender-ai-card p:last-child{margin-bottom:0}.defender-ai-card strong{color:var(--cream);font-weight:500}
+    .defender-ai-friction{display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.8fr);gap:12px;align-items:center;padding:12px 15px;border-left:3px solid var(--gold);background:#e6bc800d}
+    .defender-ai-friction h2{margin:0;color:var(--gold);font-size:clamp(14px,1.05cqw,17px);letter-spacing:.06em;text-transform:uppercase}
+    .defender-ai-pills{display:flex;flex-wrap:wrap;gap:7px}.defender-ai-pills span{padding:6px 9px;border:1px solid #fff8e433;border-radius:999px;color:var(--muted);font-size:clamp(11px,.84cqw,14px)}
+    .defender-ai-boundary{margin:10px 0 0;color:var(--muted);font-size:clamp(12px,.9cqw,15px);line-height:1.35}
+    .defender-ai-sources{margin:8px 0 0;color:var(--muted);font-size:clamp(10px,.75cqw,12px)}.defender-ai-sources a{color:var(--muted);margin-right:12px}
+    .defender-ai-slide .bottomline{font-size:clamp(15px,1.2cqw,20px);padding-top:9px}
     .endpoint-slide{padding-top:clamp(34px,4.5cqh,56px);padding-bottom:clamp(54px,6.5cqh,76px)}
     .endpoint-slide .kicker{margin-bottom:7px}
     .endpoint-slide h1{font-size:clamp(31px,3.35cqw,52px);margin-bottom:8px}
@@ -437,6 +452,13 @@
       .parallel-loop-step span{font-size:12px}
       .parallel-slide .small{font-size:12px}
       .parallel-slide .bottomline{font-size:17px}
+      .defender-ai-slide{padding-top:66px;padding-bottom:96px}
+      .defender-ai-slide h1{font-size:clamp(31px,8cqw,48px)}
+      .defender-ai-slide .lead{font-size:18px}
+      .defender-ai-flow{grid-template-columns:1fr;gap:9px}
+      .defender-ai-card{padding:13px 14px}.defender-ai-card h2{font-size:18px;margin-bottom:6px}.defender-ai-card p{font-size:14px}
+      .defender-ai-friction{grid-template-columns:1fr;gap:8px}.defender-ai-friction h2{font-size:13px}.defender-ai-pills span{font-size:12px}
+      .defender-ai-boundary{font-size:13px}.defender-ai-sources{font-size:11px}.defender-ai-slide .bottomline{font-size:17px}
       .caveat-slide{padding-top:66px;padding-bottom:96px}
       .caveat-slide h1{font-size:clamp(31px,8cqw,48px)}
       .caveat-layout{grid-template-columns:1fr;gap:20px;flex:initial}
@@ -732,15 +754,45 @@
         <aside class="notes"><strong>Framing:</strong> These technical checks depend on an operating cybersecurity program. The NIST CSF 2.0 offers an outcomes-based structure across Govern, Identify, Protect, Detect, Respond, and Recover; it helps organize the broader activities around tools and tests. It does not prescribe a single AI-specific control set.</aside>
       </section>
 
-      <section class="slide cover" data-label="Conclusion" aria-labelledby="s17">
-        <div class="cover-mark"></div><p class="kicker">Conclusion</p><h1 id="s17">Observe the change.<br>Test what you can see.</h1>
+      <section class="slide defender-ai-slide" data-label="AI-assisted defense" aria-labelledby="s17">
+        <p class="kicker">Defender opportunity · Evidence to decisions</p>
+        <h1 id="s17">Defenders <em>can</em> use AI to counter these threats</h1>
+        <p class="lead">Grounded in defender intent and evidence, AI can help turn discovery and testing results into decision support for safeguards, architecture, and risk.</p>
+        <div class="defender-ai-flow">
+          <article class="defender-ai-card">
+            <h2>Bring the evidence together</h2>
+            <p><strong>Technical:</strong> discovery, code and configuration analysis, and authorized testing.</p>
+            <p><strong>Context:</strong> intended system operation, reference architectures, security requirements, and threat intelligence.</p>
+          </article>
+          <article class="defender-ai-card">
+            <h2>Build a more useful picture</h2>
+            <p>Trace candidate system, control, and data flows; relate permissions and potential weaknesses to trust boundaries and critical security-zone crossings.</p>
+            <p>Surface supporting evidence, connections, and information gaps for analyst review.</p>
+          </article>
+          <article class="defender-ai-card">
+            <h2>Focus action on context</h2>
+            <p>Compare observed behavior with intended operation. Help identify safeguard or architecture options and prioritize findings by exposure, affected assets, and potential consequence.</p>
+            <p>Use findings to guide the next test or focused follow-up.</p>
+          </article>
+        </div>
+        <div class="defender-ai-friction">
+          <h2>Reduce analysis friction</h2>
+          <div class="defender-ai-pills"><span>Evidence compilation</span><span>Missing-information discovery</span><span>Knowledge continuity</span><span>More focused interviews</span><span>Contextual prioritization</span></div>
+        </div>
+        <p class="defender-ai-boundary"><strong>Operating boundary:</strong> Results depend on evidence coverage and quality. Validate AI-generated interpretations; accountable defenders make the safeguard, architecture, and risk decisions.</p>
+        <p class="defender-ai-sources">References: <a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE DevSecOps reference model</a><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 software verification guidance</a></p>
+        <aside class="notes"><strong>Framing:</strong> This is the defensive counterpart to the attacker capability story: AI can help reduce the work required to assemble and interpret evidence, especially when paired with discovery, testing, and trusted system context. It does not create visibility where telemetry or artifacts are missing. “Knowledge continuity” means retrieving and summarizing documented knowledge; it does not replace interviews or recover undocumented expertise. Treat recommendations as candidates for review, not autonomous risk decisions. NIST supports combining threat modeling and verification techniques; its current NCCoE DevSecOps reference model frames GenAI as human-directed assistance, including support for threat modeling and security analysis.</aside>
+      </section>
+
+      <section class="slide cover" data-label="Conclusion" aria-labelledby="s18">
+        <div class="cover-mark"></div><p class="kicker">Conclusion</p><h1 id="s18">Observe the change.<br>Test what you can see.</h1>
         <p class="lead">AI may reduce barriers to using existing tools, amplify individual capability, support decisions, and expand concurrent work. The degree and consequence vary by operation.</p>
         <div class="bottomline"><strong>Defender task:</strong> use capabilities already at hand to examine evidence, test safeguards and perception points, and execute, monitor, and adjust within the risk-management program—while assessing whether scale or speed has reduced readiness time.</div>
         <aside class="notes"><strong>Closing:</strong> The audience should leave with four evidence-grounded conditions to consider and practical checks to apply. AI does not guarantee faster or more successful attacks; however, where it increases concurrency or reduces human pauses, defenders may have less time to prepare and respond.</aside>
       </section>
 
-      <section class="slide" data-label="Sources" aria-labelledby="s18">
-        <p class="kicker">Working source register</p><h1 id="s18">Sources for this briefing</h1>
+      <section class="slide" data-label="Sources" aria-labelledby="s19">
+        <p class="kicker">Working source register</p><h1 id="s19">Sources for this briefing</h1>
         <ul class="source-register">
           <li><a href="https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory" target="_blank" rel="noopener">Huntress — AI-coded PowerShell used for Active Directory enumeration</a><br>Incident on 3 June; report published 8 July 2026.</li>
           <li><a href="https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/" target="_blank" rel="noopener">Palo Alto Networks Unit 42 — AI tool use in Latin America campaigns</a><br>Observed LOTL, LLM support, and execution workarounds, September 2026.</li>
@@ -763,6 +815,8 @@
           <li><a href="https://attack.mitre.org/techniques/T1594/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1594 — Search Victim-Owned Websites</a><br>Public organization content used to gather actionable information.</li>
           <li><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener">NIST SP 800-92 — Guide to Computer Security Log Management</a><br>Log management, event correlation, and time consistency.</li>
           <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0</a><br>Outcomes-based structure for managing cybersecurity risk across Govern, Identify, Protect, Detect, Respond, and Recover.</li>
+          <li><a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE — Notional DevSecOps reference model</a><br>Human-directed GenAI assistance for threat modeling, security analysis, testing, and development workflows.</li>
+          <li><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 — Guidelines on Minimum Standards for Developer Verification of Software</a><br>Threat modeling, automated testing, code scanning, fuzzing, and other complementary verification methods.</li>
         </ul>
         <aside class="notes"><strong>Before external presentation:</strong> add the Ohio Cyber Library URL and a concrete example; review all source claims against the event time limit. Incident descriptions are attributed to reporting organizations. The insider examples are documented cases, but do not establish an increase in incident frequency.</aside>
       </section>
