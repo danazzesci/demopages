@@ -39,7 +39,7 @@
     #stage:fullscreen #frame-signature{right:7%;bottom:clamp(12px,1.6vh,22px)}
     #stage:fullscreen #controls{bottom:clamp(54px,6vh,76px)}
     #stage:fullscreen .slide{padding-bottom:clamp(116px,16cqh,152px)}
-    .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
+    .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(64px,9cqh,112px) clamp(30px,8.2cqw,138px) clamp(84px,12cqh,132px);animation:arrive .28s ease-out both}
     .slide.active{display:flex}
     @keyframes arrive{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
     .cap-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(10px,2cqw,26px);align-items:center;margin:18px 0 24px;text-align:center}
@@ -326,7 +326,7 @@
     .source-register li{font-size:clamp(12px,.95cqw,16px);line-height:1.33;color:var(--muted)}
     .source-register a{color:var(--cream)}
     @media(max-height:740px) and (min-width:761px){
-      .slide{padding-top:clamp(48px,7cqh,72px);padding-bottom:clamp(58px,9cqh,88px)}
+      .slide{padding-top:clamp(48px,7cqh,72px);padding-bottom:clamp(84px,12cqh,96px)}
       .concurrency-slide,.decision-slide{padding-top:clamp(38px,5cqh,58px);padding-bottom:clamp(54px,8cqh,76px)}
       .concurrency-slide .lead,.decision-slide .lead{margin-bottom:clamp(8px,1.5cqh,14px)}
       .concurrency-board,.runtime-board{margin-top:4px;margin-bottom:6px}
