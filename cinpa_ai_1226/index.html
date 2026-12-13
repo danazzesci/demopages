@@ -843,17 +843,17 @@
           <path class="wire" d="M484 500H520Q536 500 536 484V417H550" marker-end="url(#s17-arrow-blue)"/>
 
           <!-- 2: AI application orchestrates evidence -->
-          <rect class="app-node" x="550" y="248" width="340" height="208" rx="20"/>
-          <circle cx="582" cy="282" r="21" fill="#e6bc80"/><text class="stage-number" x="582" y="289">2</text>
-          <text class="stage-title" x="615" y="281">AI application</text>
-          <text class="node-small" x="615" y="304">Orchestration</text>
-          <path class="app-mark" d="M575 331h20v18h-20zM580 337h10M580 342h10M580 347h7"/>
-          <text class="node-copy" x="608" y="346">Gathers &amp; assembles evidence</text>
-          <path class="app-mark" d="M576 367c5-7 12-7 18 0m-18 0c5 7 12 7 18 0M580 367h10"/>
-          <text class="node-copy" x="608" y="374">Compares &amp; relates information</text>
-          <path class="app-mark" d="M576 398h20M576 405h14M576 412h17M592 398v14"/>
-          <text class="node-copy" x="608" y="403">Determines whether inference</text>
-          <text class="node-copy" x="608" y="425">is warranted</text>
+          <rect class="app-node" x="550" y="268" width="340" height="208" rx="20"/>
+          <circle cx="582" cy="302" r="21" fill="#e6bc80"/><text class="stage-number" x="582" y="309">2</text>
+          <text class="stage-title" x="615" y="301">AI application</text>
+          <text class="node-small" x="615" y="324">Orchestration</text>
+          <path class="app-mark" d="M575 351h20v18h-20zM580 357h10M580 362h10M580 367h7"/>
+          <text class="node-copy" x="608" y="366">Gathers &amp; assembles evidence</text>
+          <path class="app-mark" d="M576 387c5-7 12-7 18 0m-18 0c5 7 12 7 18 0M580 387h10"/>
+          <text class="node-copy" x="608" y="394">Compares &amp; relates information</text>
+          <path class="app-mark" d="M576 418h20M576 425h14M576 432h17M592 418v14"/>
+          <text class="node-copy" x="608" y="423">Determines whether inference</text>
+          <text class="node-copy" x="608" y="445">is warranted</text>
 
           <!-- 3: optional LLM analysis, invoked only when needed -->
           <rect class="llm-node" x="610" y="54" width="370" height="164" rx="20"/>
@@ -868,30 +868,30 @@
           <text class="node-copy" x="697" y="174">options &amp; advice</text>
           <text class="node-small" x="697" y="198">No direct execution</text>
 
-          <path class="wire conditional" d="M675 248V218" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label" x="752" y="232" text-anchor="middle">Inference needed</text>
-          <path class="wire conditional" d="M840 218V248" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label" x="965" y="232" text-anchor="middle">Analysis &amp; advice</text>
+          <path class="wire conditional" d="M675 268V218" marker-end="url(#s17-arrow-violet)"/>
+          <text class="route-label" x="760" y="243" text-anchor="middle">Inference needed</text>
+          <path class="wire conditional" d="M840 218V268" marker-end="url(#s17-arrow-violet)"/>
+          <text class="route-label" x="965" y="243" text-anchor="middle">Analysis &amp; advice</text>
 
           <!-- 4: direct findings route and practitioner decision -->
-          <path class="wire" d="M890 347H1040" marker-end="url(#s17-arrow-blue)"/>
-          <text class="route-label" x="919" y="334">Present findings</text>
-          <rect class="human-node" x="1040" y="248" width="372" height="208" rx="20"/>
-          <circle cx="1073" cy="282" r="21" fill="#b7d5be"/><text class="stage-number" x="1073" y="289">4</text>
-          <text class="stage-title" x="1106" y="281">Defender decision</text>
-          <g class="human-mark" transform="translate(1068 317)">
+          <path class="wire" d="M890 367H1040" marker-end="url(#s17-arrow-blue)"/>
+          <text class="route-label" x="919" y="354">Present findings</text>
+          <rect class="human-node" x="1040" y="268" width="372" height="208" rx="20"/>
+          <circle cx="1073" cy="302" r="21" fill="#b7d5be"/><text class="stage-number" x="1073" y="309">4</text>
+          <text class="stage-title" x="1106" y="301">Defender decision</text>
+          <g class="human-mark" transform="translate(1068 337)">
             <circle cx="30" cy="18" r="13"/><path d="M7 73c2-21 10-31 23-31s21 10 23 31M14 73h32"/>
           </g>
-          <text class="node-copy" x="1144" y="341">Reviews findings &amp; options</text>
-          <text class="node-copy" x="1144" y="369">Applies operational context</text>
-          <text class="node-copy" x="1144" y="397">Prioritizes by business impact</text>
-          <text class="node-copy" x="1144" y="425">Decides &amp; authorizes action</text>
+          <text class="node-copy" x="1144" y="361">Reviews findings &amp; options</text>
+          <text class="node-copy" x="1144" y="389">Applies operational context</text>
+          <text class="node-copy" x="1144" y="417">Prioritizes by business impact</text>
+          <text class="node-copy" x="1144" y="445">Decides &amp; authorizes action</text>
 
           <!-- 5: authorized feedback loop -->
           <circle cx="608" cy="510" r="21" fill="#b7d5be"/><text class="stage-number" x="608" y="517">5</text>
           <text class="stage-title" x="641" y="508">Act · re-observe · test</text>
           <text class="node-small" x="641" y="535">Authorized action returns to the enterprise; test outcomes</text>
-          <path class="feedback" d="M1226 456V562H45V280H60" marker-end="url(#s17-arrow-green)"/>
+          <path class="feedback" d="M1226 476V562H45V280H60" marker-end="url(#s17-arrow-green)"/>
         </svg>
         <p class="defender-ai-footnote"><em>The application may be entirely deterministic; LLM inference is invoked only when warranted.</em></p>
         <p class="defender-ai-sources">References: <a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE DevSecOps reference model</a><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 software verification guidance</a></p>
