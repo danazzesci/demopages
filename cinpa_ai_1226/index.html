@@ -793,7 +793,7 @@
       <section class="slide defender-ai-slide" data-label="AI-assisted defense" aria-labelledby="s17">
         <h1 id="s17">Defenders <em>can</em> use AI to counter these threats</h1>
         <p class="lead">Grounded in defender intent and evidence, AI can help turn discovery and testing results into decision support for safeguards, architecture, and risk.</p>
-        <svg class="defender-ai-svg" viewBox="0 0 1440 620" role="img" aria-labelledby="s17-diagram-title s17-diagram-desc" preserveAspectRatio="xMidYMid meet">
+        <svg class="defender-ai-svg" viewBox="0 0 1440 660" role="img" aria-labelledby="s17-diagram-title s17-diagram-desc" preserveAspectRatio="xMidYMid meet">
           <title id="s17-diagram-title">Evidence-to-decision workflow for AI-assisted cyber defense</title>
           <desc id="s17-diagram-desc">Enterprise systems are examined by Discovery, Intended-State, Testing, and Threat Intelligence agents. Threat intelligence is retrieved from its own feed. Runbooks, SIEM, and XDR appear as operational evidence within the AI application. The application may request conditional LLM analysis or deliver direct advice. A human defender authorizes action, then re-observation and testing feed back to the enterprise.</desc>
           <defs>
@@ -802,9 +802,10 @@
             <marker id="s17-arrow-violet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#c8a7ff"/></marker>
             <marker id="s17-arrow-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#b7d5be"/></marker>
           </defs>
-          <rect class="panel" x="8" y="8" width="1424" height="604" rx="22"/>
+          <rect class="panel" x="8" y="8" width="1424" height="644" rx="22"/>
 
           <!-- 1: enterprise evidence and parallel agents -->
+          <g transform="translate(20 0)">
           <rect class="stage-one" x="24" y="124" width="466" height="402" rx="20"/>
           <circle cx="58" cy="164" r="22" fill="#a8c7df"/><text class="stage-number" x="58" y="171">1</text>
           <text class="stage-title" x="91" y="172">Collect enterprise evidence</text>
@@ -846,23 +847,23 @@
           <g class="agent-mark" style="stroke-width:1.8"><circle cx="198" cy="460" r="10"/><path d="M188 460h20M198 450a15 15 0 0 1 0 20M198 450a15 15 0 0 0 0 20"/></g>
           <text class="node-title" x="218" y="456">Threat Intelligence Agent</text>
           <text class="node-copy" x="218" y="477">Retrieves relevant threat intelligence</text>
+          </g>
 
           <!-- Evidence flows left-to-right into orchestration -->
-          <path class="wire" d="M490 320H550" marker-end="url(#s17-arrow-blue)"/>
-          <text class="node-small" x="520" y="305" text-anchor="middle" style="font-size:12px">Evidence</text>
+          <path class="wire" d="M510 320H550" marker-end="url(#s17-arrow-blue)"/>
+          <text class="node-small" x="530" y="305" text-anchor="middle" style="font-size:12px">Evidence</text>
 
           <!-- 2: AI application orchestrates and houses operational evidence sources -->
           <rect class="app-node" x="550" y="268" width="340" height="280" rx="20"/>
           <circle cx="582" cy="302" r="21" fill="#e6bc80"/><text class="stage-number" x="582" y="309">2</text>
           <text class="stage-title" x="615" y="301">AI application</text>
           <text class="node-small" x="615" y="324">Orchestration</text>
-          <path class="app-mark" d="M575 351h20v18h-20zM580 357h10M580 362h10M580 367h7"/>
-          <text class="node-copy" x="608" y="366">Gathers &amp; assembles evidence</text>
-          <path class="app-mark" d="M576 387c5-7 12-7 18 0m-18 0c5 7 12 7 18 0M580 387h10"/>
-          <text class="node-copy" x="608" y="394">Compares &amp; relates information</text>
-          <path class="app-mark" d="M576 418h20M576 425h14M576 432h17M592 418v14"/>
-          <text class="node-copy" x="608" y="423">Determines whether inference</text>
-          <text class="node-copy" x="608" y="445">is warranted</text>
+          <circle cx="582" cy="361" r="3" fill="#e6bc80"/>
+          <text class="node-copy" x="596" y="366">Gathers &amp; assembles evidence</text>
+          <circle cx="582" cy="389" r="3" fill="#e6bc80"/>
+          <text class="node-copy" x="596" y="394">Compares &amp; relates information</text>
+          <circle cx="582" cy="418" r="3" fill="#e6bc80"/>
+          <text class="node-copy" x="596" y="423">Determines whether inference is warranted</text>
           <path d="M570 462H870" fill="none" stroke="#e6bc8055" stroke-width="1.2"/>
           <text class="node-small" x="580" y="483">Operational evidence</text>
 
@@ -887,40 +888,39 @@
           <circle cx="645" cy="91" r="21" fill="#c8a7ff"/><text class="stage-number" x="645" y="98">3</text>
           <text class="stage-title" x="678" y="91">LLM analysis</text>
           <text class="node-small" x="678" y="114">Conditional</text>
-          <g fill="none" stroke="#c8a7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="645" cy="153" r="5"/><circle cx="661" cy="145" r="5"/><circle cx="677" cy="153" r="5"/><circle cx="661" cy="169" r="5"/>
-            <path d="M650 151l7-4m9 0 7 4m-12 1v12m-12-7 8 8m9 0 8-8"/>
-          </g>
-          <text class="node-copy" x="697" y="151">Analyze evidence; return findings,</text>
-          <text class="node-copy" x="697" y="174">options &amp; advice</text>
-          <text class="node-small" x="697" y="198">No direct execution</text>
+          <circle cx="645" cy="147" r="3" fill="#c8a7ff"/>
+          <text class="node-copy" x="660" y="152">Analyzes evidence</text>
+          <circle cx="645" cy="170" r="3" fill="#c8a7ff"/>
+          <text class="node-copy" x="660" y="175">Returns findings, options &amp; advice</text>
+          <circle cx="645" cy="193" r="3" fill="#c8a7ff"/>
+          <text class="node-copy" x="660" y="198">No direct execution</text>
 
           <path class="wire conditional" d="M820 268V218" marker-end="url(#s17-arrow-violet)"/>
-          <text class="route-label route-label-small" x="820" y="243" text-anchor="middle">If needed</text>
+          <text class="route-label route-label-small" x="834" y="243">If needed*</text>
           <path class="wire conditional" d="M980 180H1004Q1016 180 1016 192V244H1080V268" marker-end="url(#s17-arrow-violet)"/>
           <text class="route-label route-label-small" x="1080" y="236" text-anchor="middle">Analysis &amp; advice</text>
 
           <!-- 4: direct path bypasses inference; practitioner authorizes action -->
           <path class="wire" d="M890 367H1040" marker-end="url(#s17-arrow-blue)"/>
-          <text class="route-label route-label-small" x="965" y="350" text-anchor="middle">Otherwise (direct advice)</text>
+          <text class="route-label route-label-small" x="965" y="350" text-anchor="middle">Present evidence</text>
           <rect class="human-node" x="1040" y="268" width="372" height="208" rx="20"/>
           <circle cx="1073" cy="302" r="21" fill="#b7d5be"/><text class="stage-number" x="1073" y="309">4</text>
           <text class="stage-title" x="1106" y="301">Defender decision</text>
-          <g class="human-mark" transform="translate(1068 337)">
-            <circle cx="30" cy="18" r="13"/><path d="M7 73c2-21 10-31 23-31s21 10 23 31M14 73h32"/>
+          <g aria-label="Cybersecurity defender" role="img">
+            <text x="1083" y="401" text-anchor="middle" style="font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif;font-size:30px">🧑‍💻</text>
+            <text x="1118" y="400" text-anchor="middle" style="font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif;font-size:28px">🛡️</text>
           </g>
-          <text class="node-copy" x="1144" y="361">Reviews findings &amp; options</text>
-          <text class="node-copy" x="1144" y="389">Applies operational context</text>
-          <text class="node-copy" x="1144" y="417">Prioritizes by business impact</text>
-          <text class="node-copy" x="1144" y="445">Decides &amp; authorizes action</text>
+          <circle cx="1144" cy="356" r="2.5" fill="#b7d5be"/><text class="node-copy" x="1158" y="361">Reviews findings &amp; options</text>
+          <circle cx="1144" cy="384" r="2.5" fill="#b7d5be"/><text class="node-copy" x="1158" y="389">Applies operational context</text>
+          <circle cx="1144" cy="412" r="2.5" fill="#b7d5be"/><text class="node-copy" x="1158" y="417">Prioritizes by business impact</text>
+          <circle cx="1144" cy="440" r="2.5" fill="#b7d5be"/><text class="node-copy" x="1158" y="445">Decides &amp; authorizes action</text>
 
           <!-- 5: one clean rounded return path to the enterprise -->
-          <path class="feedback" d="M1226 476V546Q1226 558 1214 558H24Q12 558 12 546V298Q12 286 24 286H67" marker-end="url(#s17-arrow-green)"/>
-          <circle cx="720" cy="558" r="18" fill="#b7d5be"/><text class="stage-number" x="720" y="564">5</text>
-          <text class="node-title" x="720" y="596" text-anchor="middle" style="font-size:16px">Act · re-observe · test</text>
+          <path class="feedback" d="M1226 476V578Q1226 590 1214 590H44Q32 590 32 578V298Q32 286 44 286H87" marker-end="url(#s17-arrow-green)"/>
+          <circle cx="720" cy="590" r="18" fill="#b7d5be"/><text class="stage-number" x="720" y="596">5</text>
+          <text class="node-title" x="720" y="632" text-anchor="middle" style="font-size:16px">Act · re-observe · test</text>
         </svg>
-        <p class="defender-ai-footnote"><em>The application may be entirely deterministic; LLM inference is invoked only when warranted.</em></p>
-        <p class="defender-ai-sources">References: <a href="https://pages.nist.gov/nccoe-devsecops/notational-reference-model.html" target="_blank" rel="noopener">NIST NCCoE DevSecOps reference model</a><a href="https://csrc.nist.gov/pubs/ir/8397/final" target="_blank" rel="noopener">NIST IR 8397 software verification guidance</a></p>
+        <p class="defender-ai-footnote"><em>* A call to the LLM is not always needed in an AI-powered cybersecurity application.</em></p>
       </section>
 
       <section class="slide caveat-slide" data-label="Caveat: fortified strategy" aria-labelledby="s16">
