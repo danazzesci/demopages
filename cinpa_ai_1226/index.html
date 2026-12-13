@@ -241,6 +241,9 @@
     .case{padding:0 0 0 clamp(14px,1.5cqw,23px);border-left:2px solid var(--gold)}
     .case+.case{margin-top:clamp(15px,2.2cqh,27px)}
     .case p{margin-bottom:7px;font-size:clamp(15px,1.25cqw,21px)}
+    .aligned-examples .case{display:flex;flex-direction:column}
+    .aligned-examples .case h2{min-height:3.36em}
+    .aligned-examples .case p{flex:1}
     .source{display:inline-block;margin-top:6px;font-size:clamp(11px,.82cqw,14px);line-height:1.35;color:var(--muted)}
     .source a{color:inherit}
     .metric{font-size:clamp(34px,5cqw,78px);line-height:1;color:var(--gold);letter-spacing:-.05em}
@@ -256,6 +259,8 @@
     .matrix th,.matrix td{padding:clamp(10px,1.25cqw,18px);border-bottom:1px solid var(--rule);vertical-align:top;text-align:left;font-size:clamp(13px,1.15cqw,19px);line-height:1.35}
     .matrix th{color:var(--gold);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(10px,.75cqw,13px)}
     .matrix td:first-child{width:32%;color:var(--muted)}
+    .constraint-table td:first-child strong{display:block;color:var(--cream);font-weight:600}
+    .constraint-table td:first-child small{display:block;margin-top:5px;color:var(--muted);font-size:.86em;line-height:1.35}
     .property-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(15px,2cqh,25px) 0}
     .property{padding:15px;border-top:1px solid var(--gold);background:#ffffff06}
     .property strong{display:block;margin-bottom:7px;font-size:clamp(15px,1.2cqw,20px);font-weight:500}
@@ -509,22 +514,14 @@
         </div>
       </section>
 
-      <section class="slide" data-label="The thesis" aria-labelledby="s4">
-        <p class="kicker">Practitioner briefing</p><h1 id="s4">What changes when AI reduces constraints?</h1>
-        <p class="lead">For practitioners who already understand AI, the useful question is what it changes in the work required to develop, adapt, and coordinate an operation.</p>
-        <div class="grid three"><div class="panel"><h2>Familiar techniques</h2><p class="small">Scripting, native tools, access misuse, reconnaissance, and automation predate generative AI.</p></div><div class="panel"><h2>Potential AI contribution</h2><p class="small">Less effort to interpret systems, produce code, troubleshoot, or supervise several tasks.</p></div><div class="panel"><h2>Defender implication</h2><p class="small">Existing safeguards may face more capable, adaptive, or concurrent use.</p></div></div>
-        <div class="bottomline">An enterprise may face changed exposure even when its assets, approved software, and assigned permissions stay the same.</div>
-        <aside class="notes"><strong>Speaker note:</strong> AI does not establish that every operation is faster or more successful. Treat the proposed effects as questions for risk assessment and safeguard testing.</aside>
-      </section>
-
-      <section class="slide agenda-slide" data-label="Discussion roadmap" aria-labelledby="agenda-title">
+      <section class="slide agenda-slide" data-label="Agenda" aria-labelledby="agenda-title">
         <p class="kicker">Today’s discussion</p>
-        <h1 id="agenda-title">From reduced constraints to defender action</h1>
+        <h1 id="agenda-title">Agenda</h1>
         <p class="lead">We’ll examine where AI may reduce effort across four attacker constraints, then consider what defenders can validate in their own environments.</p>
         <ol class="agenda-list">
-          <li><h2>Four constraints</h2><p>Technical proficiency, individual capability, cognitive capacity, and operational bandwidth.</p></li>
-          <li><h2>Concrete examples</h2><p>What AI may change in each area of cyber work.</p></li>
-          <li><h2>Field reporting</h2><p>What researchers and responders report—and what the evidence does and does not show.</p></li>
+          <li><h2>Four constraints</h2><p>Four barriers that AI may reduce for threat actors.</p></li>
+          <li><h2>Concrete examples</h2><p>How these reduced constraints may appear in cyber operations.</p></li>
+          <li><h2>Field reporting</h2><p>What researchers and responders are reporting.</p></li>
           <li><h2>Defender strategies</h2><p>Practical controls, visibility, and technical tests for encountering AI-enabled threats.</p></li>
           <li><h2>Open dialogue</h2><p>Questions, implications, and what to assess in your environment.</p></li>
         </ol>
@@ -532,18 +529,18 @@
       </section>
       <section class="slide" data-label="Four constraints and examples" aria-labelledby="s10">
         <p class="kicker">Comparative view</p><h1 id="s10">Four constraints and examples</h1>
-        <table class="matrix"><thead><tr><th>Constraint</th><th>Example condition</th><th>Possible AI contribution</th></tr></thead><tbody>
-          <tr><td>Technical proficiency</td><td>Living off the Land</td><td>Understand, adapt, or troubleshoot existing tools</td></tr>
-          <tr><td>Individual competency</td><td>Insider threat amplification</td><td>Help users attempt more technical tasks</td></tr>
-          <tr><td>Cognitive capacity</td><td>Decision-making support</td><td>Interpret results and select next steps</td></tr>
-          <tr><td>Operational bandwidth</td><td>Parallel operations</td><td>Coordinate more simultaneous workstreams</td></tr>
+        <table class="matrix constraint-table"><thead><tr><th>Constraint</th><th>Example condition</th><th>Possible AI contribution</th></tr></thead><tbody>
+          <tr><td><strong>Technical proficiency</strong><small>Effort required to build deep familiarity with specific applications.</small></td><td>Living off the Land</td><td>Understand, adapt, or troubleshoot existing tools</td></tr>
+          <tr><td><strong>Individual capability</strong><small>Learning curve for unfamiliar or underused tools.</small></td><td>Insider threat amplification</td><td>Help users attempt more technical tasks</td></tr>
+          <tr><td><strong>Cognitive capacity</strong><small>Effort required to adapt decisions as conditions change during an operation.</small></td><td>Decision-making support</td><td>Interpret results and select next steps</td></tr>
+          <tr><td><strong>Operational bandwidth</strong><small>Time and coordination required to compress critical attack paths.</small></td><td>Parallel operations</td><td>Coordinate more simultaneous workstreams</td></tr>
         </tbody></table>
         <div class="bottomline">These are hypotheses about changed operating conditions. Test them against your environment and evidence.</div>
       </section>
       <section class="slide endpoint-slide" data-label="Living off the Land" aria-labelledby="s6">
         <p class="kicker">01 · Capability democratization</p><h1 id="s6">Living off the Land (LOTL)</h1>
         <p class="lead">AI may lower the effort needed to understand or adapt tools already present in an environment: operating-system utilities, PowerShell or Bash, Python, Office scripting, and administrative tools. The activity still depends on access, privileges, and an operator choosing how to use those tools.</p>
-        <div class="grid three">
+        <div class="grid three aligned-examples">
           <div class="case"><h2>Huntress recovered AI-assisted PowerShell</h2><p>In a June 2026 intrusion, an actor with compromised credentials used RDP and a custom PowerShell script to enumerate Active Directory, then used legitimate s5cmd and a share-enumeration tool. AI authorship was inferred from code artifacts.</p><a class="source" href="https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory" target="_blank" rel="noopener">Huntress, 8 Jul 2026 ↗</a></div>
           <div class="case"><h2>Unit 42 linked LLM support with built-in utilities</h2><p>In 2026 Latin American campaigns, researchers observed LOTL activity and operational scripts. Exposed attacker infrastructure supported Unit 42’s assessment that LLMs helped generate workaround scripts and address execution failures.</p><a class="source" href="https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/" target="_blank" rel="noopener">Palo Alto Networks Unit 42, 2 Sep 2026 ↗</a></div>
           <div class="case"><h2>KONNI deployed an AI-written PowerShell backdoor</h2><p>Check Point reported a 2026 campaign using a PowerShell backdoor with code features consistent with AI generation. This shows assistance with code creation; the actor still introduced malicious code.</p><a class="source" href="https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/" target="_blank" rel="noopener">Check Point Research, 22 Jan 2026 ↗</a></div>
@@ -563,8 +560,8 @@
         <p class="kicker">03 · LLM-enabled operational capacity</p><h1 id="s8">Decision-Making Support</h1>
         <p class="lead">An LLM may help an operator interpret output, learn an unfamiliar system, troubleshoot a failure, and choose what to try next. The focus here is the decision work between observations and actions.</p>
         <div class="runtime-board" aria-label="Operational decision loop: observe, interpret, decide, act, and observe the result"><div class="runtime-flow"><div class="runtime-stage"><span class="runtime-emoji">📡</span><strong>Observe<br>result</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🤖🔎</span><strong>Interpret<br>context</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🧭</span><strong>Choose<br>next step</strong></div><span class="runtime-arrow">→</span><div class="runtime-stage"><span class="runtime-emoji">🛠️</span><strong>Act and<br>observe</strong></div></div><p class="runtime-caption">The AI contribution may be advice, troubleshooting, or action through an agent framework.</p></div>
-        <div class="grid three">
-          <div class="case"><h2>Research into an unfamiliar vulnerability</h2><p>Microsoft reported Emerald Sleet using an LLM to research the publicly reported MSDT vulnerability. The report documents research support, not proof that AI caused a successful exploit.</p><a class="source" href="https://www.microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai/" target="_blank" rel="noopener">Microsoft Threat Intelligence, 6 Mar 2026 ↗</a></div>
+        <div class="grid three aligned-examples">
+          <div class="case"><h2>LLM-supported vulnerability research</h2><p>Microsoft reported Emerald Sleet using an LLM to research the publicly reported MSDT vulnerability, helping interpret technical details and identify possible attack vectors. That is decision-making support: synthesizing vulnerability information to guide what an operator investigates next. The report does not establish that AI produced an exploit or caused successful exploitation.</p><a class="source" href="https://www.microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai/" target="_blank" rel="noopener">Microsoft Threat Intelligence, 6 Mar 2026 ↗</a></div>
           <div class="case"><h2>Troubleshooting during credential harvesting</h2><p>Google and Mandiant reported an agent handling scanning errors and IP rotation in a Q2 2026 campaign that harvested thousands of credentials.</p><a class="source" href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai" target="_blank" rel="noopener">Google GTIG, 8 Sep 2026 ↗</a></div>
           <div class="case"><h2>AI support across intrusion tasks</h2><p>Anthropic reported that Claude Code agents supported reconnaissance, vulnerability work, lateral movement, data analysis, and other tasks in the September 2025 GTG-1002 campaign.</p><a class="source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic, 13 Nov 2025 ↗</a></div>
         </div>
@@ -591,7 +588,7 @@
           <div class="circuit-mobile" aria-hidden="true"><div class="circuit-mobile-node"><span>👤🎯</span><strong>Operator</strong><small>sets objective</small></div><div class="circuit-mobile-arrow">↓</div><div class="circuit-mobile-label">Parallel workstreams</div><div class="circuit-mobile-lanes"><div class="circuit-mobile-lane"><span>🗺️</span><strong>Reconnaissance</strong></div><div class="circuit-mobile-lane"><span>🔍</span><strong>Exposure analysis</strong></div><div class="circuit-mobile-lane"><span>📊</span><strong>Data analysis</strong></div></div><div class="circuit-mobile-arrow">↓</div><div class="circuit-mobile-node"><span>🖥️</span><strong>Affected asset</strong><small>shared target</small></div></div>
           <p class="circuit-caption">Three simultaneous branches share the operator’s objective and the affected asset.</p>
         </div>
-        <div class="grid three">
+        <div class="grid three aligned-examples">
           <div class="case"><h2>Anthropic reported coordinated agents</h2><p>In September 2025, Claude Code agents supported operations against roughly 30 targets. Anthropic reported a small number of successful intrusions and estimated substantial tactical work was conducted by agents.</p><a class="source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic, 13 Nov 2025 ↗</a></div>
           <div class="case"><h2>Google reported a campaign in under six hours</h2><p>An AI-supported workflow managed scanning and credential harvesting, with reported compromises of thousands of third-party credentials.</p><a class="source" href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai" target="_blank" rel="noopener">Google GTIG, 8 Sep 2026 ↗</a></div>
           <div class="case"><h2>GTIG tracked multi-target reconnaissance</h2><p>In late summer 2026, a threat actor used a customized PentAGI-based platform for systematic reconnaissance and vulnerability scanning against organizations in Asia.</p><a class="source" href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" target="_blank" rel="noopener">Google GTIG, 16 Nov 2026 ↗</a></div>
