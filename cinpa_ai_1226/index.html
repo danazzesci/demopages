@@ -356,11 +356,14 @@
     .announcement-slide h1{font-size:clamp(30px,3.45cqw,54px)}
     .announcement-slide .lead{font-size:clamp(19px,1.8cqw,29px);line-height:1.25}
     .announcement-copy p{font-size:clamp(15px,1.22cqw,20px);line-height:1.42}
+    .announcement-graphic{width:min(100%,956px);margin:clamp(12px,2cqh,22px) auto 0}
+    .announcement-graphic img{display:block;width:100%;height:auto;border-radius:6px}
     .announcement-copy .small{font-size:clamp(12px,.93cqw,15px)}
     .client-icons{display:flex;align-items:center;gap:12px;margin-top:8px;color:var(--gold)}
     .client-icons .client-emoji{font-size:clamp(26px,2.2cqw,36px);line-height:1}
     .client-icons svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .client-icons .helmet{width:42px;height:36px}
+    .client-icons .dod-seal{width:38px;height:38px;object-fit:contain}
     .evidence-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4cqw,60px);align-items:start;flex:1;min-height:0}
     .evidence-intro h1{font-size:clamp(31px,3.5cqw,54px);margin-bottom:12px}
     .evidence-intro .lead{font-size:clamp(16px,1.25cqw,20px);line-height:1.42}
@@ -578,26 +581,28 @@
       <section class="slide intro-slide" data-label="About Dan Schaupner" aria-labelledby="speaker-title">
         <div class="intro-heading"><h1 id="speaker-title">Dan Schaupner</h1><p class="intro-credentials">MBA, CISSP, CISM</p></div>
         <div class="intro-main">
-          <img class="intro-portrait" src="/cinpa_ai_1226/images/slide-01.jpg" alt="Black and white portrait of Dan Schaupner">
+          <img class="intro-portrait" src="/cinpa_ai_1226/images/pro-headshot.png" alt="Black and white headshot of Dan Schaupner in a suit">
           <div class="intro-roles">
             <section class="intro-role"><h2>Associate Director, Ohio Cyber Range Institute</h2><p>Joined in February 2026. Oversees the Ohio Cyber Library.</p></section>
             <section class="intro-role"><h2>Adjunct Professor, University of Cincinnati</h2><p>Teaching since January 2026.</p><div class="intro-courses"><span>Advanced Topics in Cybersecurity</span><span>Senior Design</span><span>Python and Bash</span><span>Governance, Risk, and Compliance</span><span>Information Security and Assurance</span></div></section>
           </div>
         </div>
         <div class="intro-experience">
-          <section><h3>Government clients</h3><p>DARPA, U.S. Department of Defense, Department of Homeland Security, IRS</p><div class="client-icons" aria-label="United States Department of Defense"><svg viewBox="0 0 40 40" role="img" aria-label="Pentagon emblem"><path d="M20 3 36 14.5 30 33H10L4 14.5 20 3Z"/><path d="M12 17h16M14 22h12M16 27h8"/></svg></div></section>
-          <section><h3>Other clients</h3><p>Global automotive companies, Wall Street firms, banks, an NFL franchise, law enforcement</p><div class="client-icons" aria-label="Automotive, healthcare, finance, and football"><span class="client-emoji" aria-hidden="true">🏭</span><span class="client-emoji" aria-hidden="true">🏥</span><span class="client-emoji" aria-hidden="true">🏦</span><svg class="helmet" viewBox="0 0 48 40" role="img" aria-label="Football helmet"><path d="M7 24C7 12 15 4 26 4c9 0 15 6 16 15l-8 5H20v7H8l-1-7Z"/><path d="M20 24v9h12l4-9M25 8v9M30 9v8M35 12v6"/></svg></div></section>
+          <section><h3>Government clients</h3><p>DARPA, U.S. Department of Defense, Department of Homeland Security, IRS</p><div class="client-icons"><img class="dod-seal" src="/cinpa_ai_1226/images/Seal_of_the_United_States_Department_of_Defense.svg.webp" alt="Seal of the United States Department of Defense"></div></section>
+          <section><h3>Other clients</h3><p>Global automotive companies, Wall Street firms, banks, an NFL franchise, law enforcement</p><div class="client-icons" aria-label="Automotive, healthcare, finance, and football"><span class="client-emoji" aria-hidden="true">🏭</span><span class="client-emoji" aria-hidden="true">🏥</span><span class="client-emoji" aria-hidden="true">🏦</span><span class="client-emoji" aria-hidden="true">🏈</span></div></section>
           <section><h3>Previous work</h3><p>Incident response, training, cloud security architecture, audit, assessments, engineering, leadership</p><div class="client-icons" aria-label="Incident response, teaching, and security"><span class="client-emoji" aria-hidden="true">📡</span><span class="client-emoji" aria-hidden="true">👩‍🏫</span><span class="client-emoji" aria-hidden="true">🛡️</span></div></section>
         </div>
       </section>
 
       <section class="slide announcement-slide" data-label="OCRI and the Ohio Cyber Library" aria-labelledby="s2">
-        <div class="announcer"><div><h1 id="s2">Building the Ohio Cyber Library</h1><p class="lead">Dan serves as Associate Director at the Ohio Cyber Range Institute (OCRI).</p></div><div class="announcement-copy"><p>The Ohio Cyber Library brings together courses and educational materials created by professors at universities across Ohio—from large public universities such as Ohio State and the University of Cincinnati to regional universities and colleges. Ohio teachers can use these resources <strong>for free.</strong></p><p>OCRI also offers teacher training, student learning sessions, and Capture the Flag events. <strong>Capture Ohio ’27 is scheduled for April 3, 2027</strong>; Ohio college and high school students and their mentors are invited.</p><p>Ohio teachers can also use the Ohio Cyber Range at no cost to teach and instruct on a large-scale virtual environment built on VMware.</p></div></div>
+        <div class="announcer"><div><h1 id="s2">Building the Ohio Cyber Library</h1><p class="lead">Dan serves as Associate Director at the Ohio Cyber Range Institute (OCRI).</p></div><div class="announcement-copy"><p>The Ohio Cyber Library brings together courses and educational materials created by professors at universities across Ohio—from large public universities such as Ohio State and the University of Cincinnati to regional universities and colleges. Ohio teachers can use these resources <strong>for free.</strong></p><p>OCRI also offers teacher training, student learning sessions, and Capture the Flag events. <strong>Capture Ohio ’27 is scheduled for April 3, 2027</strong>; Ohio college and high school students and their mentors are invited.</p><p>Ohio teachers can also use the Ohio Cyber Range at no cost to teach and instruct on a large-scale virtual environment built on VMware.</p><p class="small">Source: <a href="https://www.ohiocyberrangeinstitute.org/_files/ugd/6b1c31_d60c9738636d4fbd98a46ff7ddabebd4.pdf" target="_blank" rel="noopener">Ohio Cyber Range Institute, 2026 Annual Report (PDF) ↗</a></p></div></div>
+        <figure class="announcement-graphic"><img src="/cinpa_ai_1226/images/slide-03-graphic.png" alt="Ohio Cyber Range Institute profile card introducing Dan Schaupner as Associate Director of the new Cyber Library."></figure>
         <aside class="notes"><strong>Speaker note:</strong> The Capture Ohio ’27 date and invitation wording here are supplied by Dan; confirm event registration details before presenting if they have changed.</aside>
       </section>
 
       <section class="slide announcement-slide" data-label="ISC2 course announcement" aria-labelledby="s3">
         <div class="announcer"><div><h1 id="s3">Announcing ISC2’s Software Security Certificate</h1><p class="lead">AI Security Practitioner: secure AI-assisted development with human-led decisions</p></div><div class="announcement-copy"><p>An exciting new opportunity for security practitioners. Read ISC2’s press release and certificate details:</p><p><a href="https://www.isc2.org/insights/2026/11/isc2-launches-ai-security-academy-to-build-cybersecurity-professionals-ai-security-skills" target="_blank" rel="noopener">ISC2 AI Security Academy press release ↗</a><br><a href="https://www.isc2.org/professional-development/certificates/ai-sec-pract-software-security" target="_blank" rel="noopener">AI Security Practitioner: Software Security Certificate details ↗</a></p><p>The <strong>AI Security Practitioner: Software Security Certificate</strong> includes Dan’s ISC2 course, “SAST, DAST, and Code Intelligence.” It addresses how practitioners can use AI security tools alongside code intelligence and graphs; scope candidate vulnerabilities; assemble evidence; audit and explain model or inference-engine responses; distinguish hallucinations from false positives; and use system context to improve precision.</p><p class="small">ISC2 describes the certificate as securing AI-assisted software development from code to architecture while keeping critical decisions human-led. It is a certificate of course completion, not a professional certification.</p></div></div>
+        <figure class="announcement-graphic"><img src="/cinpa_ai_1226/images/slide-04-graphic.png" alt="ISC2 AI Security Practitioner: Software Security Certificate banner."></figure>
         <aside class="notes"><strong>Speaker note:</strong> ISC2’s official name is AI Security Practitioner: Software Security Certificate. “Secure AI-assisted software development from code to architecture” is its stated positioning. SAST, DAST and Code Intelligence is one course within the five-course certificate. ISC2 lists the course as coming in December 2026; avoid stating a specific release day unless ISC2 confirms it.</aside>
       </section>
 
