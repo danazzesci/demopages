@@ -581,6 +581,35 @@
     @media (min-width:761px) and (min-aspect-ratio:16/9){#stage,:root:fullscreen #stage,:root:-webkit-full-screen #stage{inset:50% auto auto 50%;width:min(94vw,166vh);height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%)}}
     .slide.endpoint-slide .evidence-layout{flex:none}
     @media (min-width:761px) and (max-aspect-ratio:16/9){.slide.endpoint-slide .scripting-graphic{height:min(36cqh,400px)}}
+
+    .slide.dialogue-slide{justify-content:safe center;padding-top:clamp(36px,5cqh,64px);padding-bottom:clamp(84px,12cqh,132px)}
+    .dialogue-slide h1{max-width:none;font-size:clamp(28px,3.25cqw,48px);line-height:1.12;margin-bottom:clamp(12px,2cqh,22px)}
+    .dialogue-constraints{margin:0}
+    .dialogue-constraints tbody th{width:30%;color:var(--cream);font-size:clamp(15px,1.5cqw,23px);font-weight:500;letter-spacing:0;text-transform:none}
+    .dialogue-constraints td{font-size:clamp(15px,1.5cqw,23px)}
+    .dialogue-constraints td strong{font-weight:500;color:var(--cream)}
+    .dialogue-question{margin:clamp(18px,3cqh,32px) 0 0;padding-top:clamp(12px,2cqh,22px);border-top:2px solid var(--gold);color:var(--gold);font-size:clamp(21px,2.3cqw,34px);font-weight:400;line-height:1.2}
+    @media(max-width:760px){.slide.dialogue-slide{padding:60px 26px 110px}.dialogue-slide h1{font-size:clamp(28px,7cqw,40px)}.dialogue-constraints th,.dialogue-constraints td{padding:10px 6px}.dialogue-constraints tbody th{width:35%}}
+
+    .slide.uncovered-slide{justify-content:safe center}
+    .uncovered-slide h1{max-width:none;font-size:clamp(30px,3.7cqw,56px)}
+    .uncovered-topics{margin:clamp(12px,2cqh,24px) 0 0;padding-left:1.2em}
+    .uncovered-topics li{padding-left:.25em;margin:0 0 clamp(12px,2.2cqh,24px);font-size:clamp(20px,2.1cqw,32px);line-height:1.3}
+    .uncovered-topics li:last-child{margin-bottom:0}
+    .uncovered-topics li::marker{color:var(--gold)}
+
+    .dialogue-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:clamp(18px,2.5cqw,36px)}
+    .dialogue-art{display:block;width:100%;height:auto;border-radius:10px}
+    .dialogue-layout .dialogue-constraints tbody th{width:32%}
+    .dialogue-layout .dialogue-constraints tbody th,.dialogue-layout .dialogue-constraints td{font-size:clamp(16px,1.4cqw,22px);padding:clamp(10px,1.1cqw,16px) clamp(8px,1cqw,14px)}
+    @media(max-width:760px){.dialogue-layout{grid-template-columns:1fr;gap:20px}.dialogue-art{max-width:520px;justify-self:center}.dialogue-layout .dialogue-constraints tbody th,.dialogue-layout .dialogue-constraints td{font-size:16px;padding:10px 6px}}
+
+    .uncovered-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,3cqw,44px)}
+    .uncovered-layout .uncovered-topics{margin:0}
+    .uncovered-layout .uncovered-topics li{font-size:clamp(19px,1.85cqw,29px);margin-bottom:clamp(12px,2cqh,22px)}
+    .uncovered-layout .uncovered-topics li:last-child{margin-bottom:0}
+    .uncovered-image{display:block;width:100%;height:auto;max-height:49cqh;object-fit:contain}
+    @media(max-width:760px){.uncovered-layout{grid-template-columns:1fr;gap:24px}.uncovered-image{max-height:none;max-width:560px;justify-self:center}}
   </style>
   <link rel="stylesheet" href="tv-preview/retro-tv.css?v=dantv-centered-20261217">
 </head>
@@ -737,6 +766,21 @@
         <div class="bottomline">Defender question: can our teams observe, correlate, and respond to concurrent activity across assets?</div>
         <aside class="notes"><strong>Qualification:</strong> Scale, concurrency, and speed are separate properties. The sources describe vendor investigations and may not independently measure how much AI changed the outcome. Anthropic’s estimates and campaign attribution are its own. No inference that every individual workstream ran faster.</aside>
       </section>
+      <section class="slide dialogue-slide" data-label="Dialogue: countering AI-powered threats" aria-labelledby="dialogue-title">
+        <h1 id="dialogue-title">Dialogue: Approaches for countering AI-powered threats</h1>
+        <div class="dialogue-layout">
+        <table class="matrix dialogue-constraints"><thead><tr><th scope="col">Relaxed constraint</th><th scope="col">Example</th></tr></thead><tbody>
+          <tr><th scope="row">Technical proficiency</th><td><strong>Living off the Land:</strong> AI helps adapt and troubleshoot existing tools.</td></tr>
+          <tr><th scope="row">Individual capability</th><td><strong>Insider amplification:</strong> AI helps a user write scripts and attempt unfamiliar technical tasks.</td></tr>
+          <tr><th scope="row">Cognitive capacity</th><td><strong>Decision-making support:</strong> AI interprets results and suggests what to try next.</td></tr>
+          <tr><th scope="row">Operational bandwidth</th><td><strong>Parallel operations:</strong> AI helps coordinate simultaneous reconnaissance, scanning, and analysis.</td></tr>
+        </tbody></table>
+        <img class="dialogue-art" src="images/people-in-dialogue-pop-art.png" alt="Pop art illustration of four people exchanging ideas around a table">
+        </div>
+        <p class="dialogue-question">What are some ideas for countermeasures?</p>
+        <aside class="notes"><strong>Audience dialogue:</strong> Invite ideas for each relaxed constraint before moving to the defender checks. These examples recap the preceding slides; ask participants to connect countermeasures to their own environments.</aside>
+      </section>
+
       <section class="slide defender-checks-slide" data-label="Four defender checks" aria-labelledby="s11">
         <h1 id="s11">Addressing Reduced Constraints Attributable to AI</h1>
         <p class="lead">The defender’s challenge—and opportunity</p>
@@ -983,6 +1027,21 @@
 
 
 
+      <section class="slide uncovered-slide" data-label="Things we didn't cover tonight" aria-labelledby="uncovered-title">
+        <h1 id="uncovered-title">Things we didn't cover tonight</h1>
+        <div class="uncovered-layout">
+        <ul class="uncovered-topics">
+          <li>AI based cryptography attacks</li>
+          <li>Jailbreaking</li>
+          <li>Prompt injection</li>
+          <li>RAG poisoning</li>
+          <li>Synthesis and fake workers</li>
+          <li>AI supply chain integrity</li>
+        </ul>
+        <img class="uncovered-image" src="images/nsa-post-quantum-advisory.png" alt="NSA press release screenshot dated December 2, 2026: NSA advises immediate transition to post-quantum cryptography to protect national security systems">
+        </div>
+      </section>
+
       <section class="slide cover conclusion-slide" data-label="Conclusion" aria-labelledby="s18">
         <h1 id="s18">Conclusion: Reported cases show that AI can reduce operator effort across capability, access, inference, and efficiency</h1>
         <p class="lead">Addressing native-tool behavior, least privilege, public intelligence exposure, and cross-source correlation can raise the effort required for a successful attack.</p>
@@ -1028,7 +1087,7 @@
       </section>
     </div>
     <div class="notes" id="notes-panel" aria-live="polite"></div>
-    <nav id="controls" aria-label="Presentation controls"><button class="control" id="prev" aria-label="Previous slide">←</button><div id="progress" aria-hidden="true"><span></span></div><span id="count">01 / 21</span><button class="control" id="notes-toggle" aria-label="Show speaker notes" title="Speaker notes (N)">N</button><button class="control" id="full" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="next" aria-label="Next slide">→</button></nav>
+    <nav id="controls" aria-label="Presentation controls"><button class="control" id="prev" aria-label="Previous slide">←</button><div id="progress" aria-hidden="true"><span></span></div><span id="count">01 / 23</span><button class="control" id="notes-toggle" aria-label="Show speaker notes" title="Speaker notes (N)">N</button><button class="control" id="full" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="next" aria-label="Next slide">→</button></nav>
     <div id="frame-signature" aria-label="danschaupner.com">danschaupner.com</div>
   </main>
   <script src="tv-preview/retro-tv.js"></script>
