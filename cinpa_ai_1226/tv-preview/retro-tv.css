@@ -35,3 +35,9 @@
 
 :root:fullscreen #stage .slide.tv-slide,:root:-webkit-full-screen #stage .slide.tv-slide{padding-bottom:144px}
 :root:fullscreen #stage .tv-slide .retro-tv,:root:-webkit-full-screen #stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 375px),1150px)}
+
+.tv-heading{flex:none;width:100%}
+.tv-citation{margin:4px 0 0;font-size:clamp(12px,1.1cqw,16px);line-height:1.3;color:var(--muted)}
+#stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 330px),1150px)}
+:root:fullscreen #stage .tv-slide .retro-tv,:root:-webkit-full-screen #stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 420px),1150px)}
+@media(max-width:760px){#stage .tv-slide .retro-tv{width:100%}}
