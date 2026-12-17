@@ -41,3 +41,7 @@
 #stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 330px),1150px)}
 :root:fullscreen #stage .tv-slide .retro-tv,:root:-webkit-full-screen #stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 420px),1150px)}
 @media(max-width:760px){#stage .tv-slide .retro-tv{width:100%}}
+
+/* Keep both text lines on the same centerline as the TV image. */
+.tv-slide .tv-heading{display:flex;flex-direction:column;align-items:center;width:100%;max-width:none;text-align:center}
+.tv-slide .tv-heading h1,.tv-slide .tv-citation{width:100%;max-width:none;margin-inline:auto;text-align:center}
