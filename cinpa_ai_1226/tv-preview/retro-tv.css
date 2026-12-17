@@ -1,0 +1,37 @@
+    .tv-slide{align-items:center;text-align:center;gap:clamp(8px,1.4cqh,16px);padding-top:clamp(45px,7cqh,90px);padding-bottom:clamp(64px,10cqh,105px)}
+    .tv-slide h1{margin:0;flex:none;font-size:clamp(25px,3.5cqw,48px)}
+    .retro-tv{position:relative;flex:none;width:min(100%,calc(65cqh * 1.5),1050px);aspect-ratio:3/2;overflow:hidden;background:#291a11;border-radius:8px}
+    .retro-tv-photo{display:block;width:100%;height:100%;object-fit:contain}
+    .retro-tv-screen{position:absolute;left:16.45%;top:18.15%;width:49.25%;height:59.7%;border-radius:11% 10% 10% 10% / 10% 10% 10% 10%;overflow:hidden;visibility:hidden;background:#050505}
+    .retro-tv[data-state="static"] .retro-tv-screen,.retro-tv[data-state="broadcast"] .retro-tv-screen,.retro-tv[data-state="hold"] .retro-tv-screen,.retro-tv[data-state="error"] .retro-tv-screen{visibility:visible}
+    .retro-tv-static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+    .retro-tv[data-state="static"] .retro-tv-static{display:block}
+    .retro-tv-player{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;visibility:hidden}
+    .retro-tv[data-state="broadcast"] .retro-tv-player,.retro-tv[data-state="hold"] .retro-tv-player{visibility:visible}
+    .retro-tv-player iframe{width:96%;height:auto;aspect-ratio:16/9;border:0;display:block;max-width:100%;max-height:100%}
+    .retro-tv-knob{position:absolute;left:74.4%;width:9.4%;height:13.9%;border:0;background:transparent;border-radius:50%;padding:0;z-index:2;touch-action:manipulation}
+    .retro-tv-knob:hover{box-shadow:0 0 0 2px #fff8e488}
+    .retro-tv-knob:focus-visible{outline:3px solid #fff8e4;outline-offset:3px}
+    .retro-tv-knob-one{top:19.3%}.retro-tv-knob-two{top:39.1%}
+    .retro-tv-message{display:none;position:absolute;inset:8%;align-items:center;justify-content:center;flex-direction:column;color:#fff8e4;gap:8px;font-size:clamp(12px,1.3cqw,20px)}
+    .retro-tv[data-state="error"] .retro-tv-message{display:flex}
+    @media(max-width:760px){.tv-slide{justify-content:center;gap:12px}.retro-tv{width:100%}}
+
+
+.retro-tv-screen{left:16.4%;top:18.15%;width:49.4%;height:60.1%;border-radius:0;clip-path:url(#crt-mask)}
+.retro-tv-knob:hover{box-shadow:none}
+.retro-tv-player iframe{width:100%;height:100%;aspect-ratio:auto;max-height:none}
+.retro-tv-player{inset:0}
+.tv-help{margin:0;max-width:64ch;font-size:clamp(12px,1.2cqw,17px);color:var(--muted)}
+.tv-slide{padding-top:4cqh;padding-bottom:4cqh;justify-content:center}
+.retro-tv{width:min(100%,111cqh,1150px)}
+#preview-status[hidden]{display:none}
+
+
+/* Reserve room for the deck's shared navigation, including fullscreen. */
+#stage .slide.tv-slide{padding:3cqh clamp(24px,5cqw,80px) 84px;justify-content:center;gap:clamp(8px,1.4cqh,16px)}
+#stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 285px),1150px)}
+@media(max-width:760px){#stage .slide.tv-slide{padding:60px 26px 110px}#stage .tv-slide .retro-tv{width:100%}}
+
+:root:fullscreen #stage .slide.tv-slide,:root:-webkit-full-screen #stage .slide.tv-slide{padding-bottom:144px}
+:root:fullscreen #stage .tv-slide .retro-tv,:root:-webkit-full-screen #stage .tv-slide .retro-tv{width:min(100%,111cqh,calc(150cqh - 375px),1150px)}
