@@ -1,0 +1,72 @@
+const assert = require('node:assert/strict');
+let playwright;
+try { playwright = require('playwright'); }
+catch { playwright = require('/Users/Dan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
+const base = process.env.SITE_ORIGIN || 'http://127.0.0.1:8887';
+
+(async () => {
+  const browser = await playwright.chromium.launch({executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless:true});
+  const context = await browser.newContext({viewport:{width:1440,height:1100}, permissions:['clipboard-read','clipboard-write','notifications'],reducedMotion:'reduce'});
+  await context.addInitScript(() => localStorage.setItem('dan-page-tour-invited-v1','1'));
+  // All subscription interactions use a stub; this test never registers or sends.
+  await context.route('https://cdn.onesignal.com/**', route => route.fulfill({contentType:'application/javascript',body:`
+    window.pushPromptCount=0;window.optInCount=0;
+    const listeners={};
+    const sdk={init:async()=>{},Notifications:{isPushSupported:()=>window.pushSupported!==false,permission:false,addEventListener:(n,f)=>{listeners[n]=f}},Slidedown:{promptPush:async options=>{window.pushPromptCount++;window.pushPromptForced=options.force}},User:{PushSubscription:{optedIn:false,addEventListener:(n,f)=>{listeners[n]=f},optIn:async()=>{window.optInCount++;sdk.User.PushSubscription.optedIn=true;listeners.change?.()}}}};
+    window.testSDK=sdk;
+    const queue=window.OneSignalDeferred||[];window.OneSignalDeferred={push:fn=>fn(sdk)};queue.forEach(fn=>fn(sdk));
+  `}));
+  await context.route(/https:\/\/(www\.clarity\.ms|www\.googletagmanager\.com|query1\.finance\.yahoo\.com)\//, route => route.abort());
+  const page = await context.newPage();
+  const errors=[]; page.on('pageerror', error => errors.push(error.message));
+  const response = await page.goto(base+'/features/',{waitUntil:'domcontentloaded'});
+  assert.equal(response.status(),200);
+  const html=await response.text();
+  assert.equal((html.match(/property="og:image"/g)||[]).length,1);
+  assert.ok(html.includes('https://danschaupner.com/features/'));
+  await page.locator('#features-view').waitFor({state:'visible'});
+  await page.waitForFunction(()=>window.DanFeatureNotifications);
+  assert.equal(await page.locator('#features-view .feature-entry').count(),7);
+  const dates=await page.locator('.feature-entry time').evaluateAll(nodes=>nodes.map(node=>node.dateTime));
+  assert.deepEqual(dates,[...dates].sort().reverse());
+  const first=page.locator('.feature-entry').first();
+  const titleBox=await first.locator('h2').boundingBox(),dateBox=await first.locator('time').boundingBox();
+  assert.ok(dateBox.x>titleBox.x+titleBox.width,'Date needs a separate right column');
+  assert.ok(Number(await first.locator('h2 a').evaluate(node=>getComputedStyle(node).fontWeight))>=700);
+  await page.getByRole('button',{name:'Subscribe',exact:true}).click();
+  assert.equal(await page.evaluate(()=>pushPromptCount),1); assert.equal(await page.evaluate(()=>pushPromptForced),true);
+  await page.evaluate(()=>window.pushSupported=false);
+  await page.getByRole('button',{name:'Subscribe',exact:true}).click();
+  await page.getByRole('status').filter({hasText:'Home Screen'}).waitFor();
+  await page.evaluate(()=>{window.pushSupported=true;window.testSDK.Notifications.permission=true;});
+  await page.getByRole('button',{name:'Subscribe',exact:true}).click();
+  await page.getByRole('button',{name:'Subscribed',exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>optInCount),1);
+  await page.locator('#palette-share').click();
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://danschaupner.com/features/');
+  await page.locator('#feature-copy-embed').click();
+  assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes('https://danschaupner.com/features/embed/'));
+  await page.locator('.cinpa-feature a').click();
+  await page.locator('#cinpa-stage').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.activeElement?.tagName==='IFRAME');
+  await page.getByRole('button',{name:'Exit presentation',exact:true}).click();
+  await page.locator('#cinpa-stage').waitFor({state:'hidden'});
+  await page.screenshot({path:'/tmp/dan-features-desktop.png'});
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.feature-entry').last().scrollIntoViewIfNeeded();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await page.screenshot({path:'/tmp/dan-features-mobile.png',fullPage:true});
+  await page.locator('.feature-entry a[href="/wed-not-wet/"]').click();
+  await page.locator('#lesson-view iframe').waitFor({state:'visible'});
+  assert.ok(await page.locator('body').evaluate(node=>node.classList.contains('lesson-mode')));
+  await page.goto(base+'/features/embed/?limit=2',{waitUntil:'domcontentloaded'});
+  await page.locator('.feature-entry').first().waitFor();
+  assert.equal(await page.locator('.feature-entry').count(),2);
+  await page.screenshot({path:'/tmp/dan-features-embed.png',fullPage:true});
+  const feed=await (await context.request.get(base+'/features/feed.json')).json();
+  assert.equal(feed.items.length,7);
+  for(const item of feed.items) assert.equal((await context.request.get(item.url.replace('https://danschaupner.com',base))).status(),200);
+  assert.equal(errors.length,0,errors.join('\n'));
+  await browser.close();
+  console.log('PASS: sharing metadata, newest-first two-column layout, subscription prompt and opt-in states, share/embed clipboard, mobile scrolling, palette lesson, embed limit, and all seven feature destinations.');
+})().catch(error=>{console.error(error);process.exit(1)});

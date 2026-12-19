@@ -83,7 +83,7 @@ resize();
   const label = button.querySelector('span');
   let reset;
   function sharingURL() {
-    const paths = {'#exercises':'/exercises/', '#about-this-page':'/about-this-page/', '#wed-not-wet':'/wed-not-wet/', '#about':'/who-is-dan/', '#who-is-dan':'/who-is-dan/', '#speaking-topics':'/speaking-topics/', '#cinpa-ai':'/cinpa_ai_1226/'};
+    const paths = {'#features':'/features/', '#exercises':'/exercises/', '#about-this-page':'/about-this-page/', '#wed-not-wet':'/wed-not-wet/', '#about':'/who-is-dan/', '#who-is-dan':'/who-is-dan/', '#speaking-topics':'/speaking-topics/', '#cinpa-ai':'/cinpa_ai_1226/'};
     const article = document.querySelector('#article-view:not([hidden]) .article-read-more');
     if (location.hash.startsWith('#article-') && article?.href) return article.href;
     return new URL(paths[location.hash] || '/share/' + (location.hash === '#1' ? '' : location.hash), 'https://danschaupner.com').href;

@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  --ink: #302a3d;
+  --paper: #fff8e4;
+  --muted: #625969;
+  --rule: #d9ced7;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #9651ba; outline-offset: 4px; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.site-name { margin: 0 0 5px; font-size: 12px; letter-spacing: .03em; }
+h1 { margin: 0; font-size: 26px; line-height: 1.1; }
+h1 a { text-decoration: none; }
+.subscribe {
+  padding: 10px 13px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.subscribe:hover { background: #fff8e418; }
+main { padding: 20px 24px 0; }
+.intro { margin: 0 0 22px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.column-headings, .feature-entry { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 22px; }
+.column-headings { padding-bottom: 10px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.column-headings span:last-child { text-align: right; }
+ol { list-style: none; padding: 0; margin: 0; }
+.feature-entry { padding: 19px 0; border-top: 1px solid var(--rule); }
+.feature-copy { min-width: 0; }
+h2 { margin: 0; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+h2 a { font-weight: 700; }
+.feature-copy p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+time { color: var(--muted); font-size: 12px; line-height: 1.55; text-align: right; }
+#feed-status, noscript { font-size: 14px; line-height: 1.5; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 16px 24px 20px; border-top: 1px solid var(--rule); font-size: 12px; }
+[hidden] { display: none !important; }
+@media (max-width: 420px) {
+  header { padding: 18px 16px; gap: 10px; }
+  main { padding: 18px 16px 0; }
+  footer { padding: 16px; }
+  .column-headings, .feature-entry { grid-template-columns: minmax(0, 1fr) 76px; gap: 14px; }
+  .subscribe { padding: 9px 10px; font-size: 13px; }
+  h2 { font-size: 16px; }
+}

@@ -23,11 +23,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check subscriber update behavior
+        run: node --test tools/features/notify.test.mjs
       - name: Prepare static site and current headlines
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
           python3 scripts/build-exercises-page.py --site-root _site
+          python3 scripts/build-features.py --site-root _site
           python3 - <<'PY'
           import sys, json
           from pathlib import Path
@@ -45,3 +51,67 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+  notify-features:
+    name: Notify subscribers of new features
+    needs: publish
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate the feature feed from this deployment's manifest
+        run: python3 scripts/build-features.py
+      - name: Load durable notification ledger
+        id: ledger
+        shell: bash
+        run: |
+          mkdir -p .feature-notifications
+          set +e
+          git ls-remote --exit-code --heads origin feature-notification-state > /tmp/feature-notification-ref
+          lookup_status=$?
+          set -e
+          if [ "$lookup_status" -eq 2 ]; then
+            echo 'No ledger yet; the first run will establish the migration baseline without sending.'
+          elif [ "$lookup_status" -ne 0 ]; then
+            echo 'Could not read the notification ledger; refusing to risk duplicate sends.'
+            exit "$lookup_status"
+          else
+            git fetch --depth=1 origin refs/heads/feature-notification-state
+            git show FETCH_HEAD:state.json > .feature-notifications/state.json
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Send newly published feature updates
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: node tools/features/notify.mjs --send --verify-live
+      - name: Preserve notification ledger, including partial progress
+        if: always() && steps.ledger.outcome == 'success'
+        env:
+          LEDGER_PARENT: ${{ steps.ledger.outputs.parent }}
+        shell: bash
+        run: |
+          if [ ! -f .feature-notifications/state.json ]; then
+            echo 'No ledger was written.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w .feature-notifications/state.json)
+          tree=$(printf '100644 blob %s\tstate.json\n' "$blob" | git mktree)
+          parent_args=()
+          if [ -n "$LEDGER_PARENT" ]; then
+            if [ "$(git rev-parse "$LEDGER_PARENT^{tree}")" = "$tree" ]; then
+              echo 'Notification ledger is unchanged.'
+              exit 0
+            fi
+            parent_args=(-p "$LEDGER_PARENT")
+          fi
+          commit=$(git commit-tree "$tree" "${parent_args[@]}" -m 'Record feature subscriber updates')
+          git push origin "$commit:refs/heads/feature-notification-state"

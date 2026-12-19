@@ -1,0 +1,66 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Dan Schaupner — Features",
+  "home_page_url": "https://danschaupner.com/features/",
+  "feed_url": "https://danschaupner.com/features/feed.json",
+  "description": "New lessons, interactive experiences, and resources from Dan Schaupner.",
+  "language": "en-US",
+  "items": [
+    {
+      "id": "https://danschaupner.com/features/#cinpa-ai",
+      "url": "https://danschaupner.com/cinpa_ai_1226/",
+      "title": "Defeating Cybersecurity Constraints with AI — Practitioner Presentation",
+      "summary": "A practitioner briefing on how AI can reduce constraints around cyber operations—and how defenders can respond. Opens an expanded presentation with no audio.",
+      "content_text": "A practitioner briefing on how AI can reduce constraints around cyber operations—and how defenders can respond. Opens an expanded presentation with no audio.",
+      "date_published": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "https://danschaupner.com/features/#transformation-pros-know",
+      "url": "https://danschaupner.com/transformation-pros-know/",
+      "title": "Transformation Pros Know: AI Remaps the Work",
+      "summary": "Explore how tasks, roles, and decisions move as organizations adapt their operating models for AI.",
+      "content_text": "Explore how tasks, roles, and decisions move as organizations adapt their operating models for AI.",
+      "date_published": "2026-10-19T12:00:00Z"
+    },
+    {
+      "id": "https://danschaupner.com/features/#exercises-collection",
+      "url": "https://danschaupner.com/exercises/",
+      "title": "Exercises & Examples — Explore the Interactive Collection",
+      "summary": "A starting point for interactive AI lessons and cybersecurity exercises, including Wed Not Wet, Policy to Risk, Fieldwork, network segmentation, and a guided SIEM investigation.",
+      "content_text": "A starting point for interactive AI lessons and cybersecurity exercises, including Wed Not Wet, Policy to Risk, Fieldwork, network segmentation, and a guided SIEM investigation.",
+      "date_published": "2026-10-17T12:00:00Z"
+    },
+    {
+      "id": "https://danschaupner.com/features/#second-peak",
+      "url": "https://danschaupner.com/exercises/the-second-peak/",
+      "title": "Identify and Report Suspected Unauthorized Activity",
+      "summary": "Investigate unexpected sign-ins in a simulated SIEM with Hannah, an independent Virtual CISO. Compare activity, pin evidence, and prepare an escalation brief. No installation or account required.",
+      "content_text": "Investigate unexpected sign-ins in a simulated SIEM with Hannah, an independent Virtual CISO. Compare activity, pin evidence, and prepare an escalation brief. No installation or account required.",
+      "date_published": "2026-10-17T12:00:00Z"
+    },
+    {
+      "id": "https://danschaupner.com/features/#fieldwork",
+      "url": "https://danschaupner.com/proofofconcept/",
+      "title": "Fieldwork — A Repair Job Aid",
+      "summary": "Explore a furnace service call that brings findings, simulated equipment data, and repair checks into one changing workflow. An interactive proof of concept with no live sensor or AI connection.",
+      "content_text": "Explore a furnace service call that brings findings, simulated equipment data, and repair checks into one changing workflow. An interactive proof of concept with no live sensor or AI connection.",
+      "date_published": "2026-10-04T12:00:00Z"
+    },
+    {
+      "id": "https://danschaupner.com/features/#celebrate",
+      "url": "https://danschaupner.com/celebrate/",
+      "title": "Celebrate — Break Glass in Case of Celebration",
+      "summary": "A quick way to celebrate something you’ve accomplished, no matter how big or small.",
+      "content_text": "A quick way to celebrate something you’ve accomplished, no matter how big or small. This makes noise. Check your volume before starting.",
+      "date_published": "2026-09-15T12:00:00Z"
+    },
+    {
+      "id": "https://danschaupner.com/features/#wed-not-wet",
+      "url": "https://danschaupner.com/wed-not-wet/",
+      "title": "Wed Not Wet — An Agentic AI Lesson",
+      "summary": "A wedding threatened by rain becomes a practical lesson in agentic AI: an orchestrator coordinates specialists, gathers evidence, and tests plans. Includes the storyboard, assessment, and simulation.",
+      "content_text": "A wedding threatened by rain becomes a practical lesson in agentic AI: an orchestrator coordinates specialists, gathers evidence, and tests plans. Includes the storyboard, assessment, and simulation.",
+      "date_published": "2026-09-14T12:00:00Z"
+    }
+  ]
+}

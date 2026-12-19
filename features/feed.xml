@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Dan Schaupner — Features</title>
+    <link>https://danschaupner.com/features/</link>
+    <description>New lessons, interactive experiences, and resources from Dan Schaupner.</description>
+    <language>en-us</language>
+    <atom:link href="https://danschaupner.com/features/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Defeating Cybersecurity Constraints with AI — Practitioner Presentation</title>
+      <link>https://danschaupner.com/cinpa_ai_1226/</link>
+      <description>A practitioner briefing on how AI can reduce constraints around cyber operations—and how defenders can respond. Opens an expanded presentation with no audio.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#cinpa-ai</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Transformation Pros Know: AI Remaps the Work</title>
+      <link>https://danschaupner.com/transformation-pros-know/</link>
+      <description>Explore how tasks, roles, and decisions move as organizations adapt their operating models for AI.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#transformation-pros-know</guid>
+      <pubDate>Mon, 19 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Exercises &amp; Examples — Explore the Interactive Collection</title>
+      <link>https://danschaupner.com/exercises/</link>
+      <description>A starting point for interactive AI lessons and cybersecurity exercises, including Wed Not Wet, Policy to Risk, Fieldwork, network segmentation, and a guided SIEM investigation.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#exercises-collection</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Identify and Report Suspected Unauthorized Activity</title>
+      <link>https://danschaupner.com/exercises/the-second-peak/</link>
+      <description>Investigate unexpected sign-ins in a simulated SIEM with Hannah, an independent Virtual CISO. Compare activity, pin evidence, and prepare an escalation brief. No installation or account required.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#second-peak</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Fieldwork — A Repair Job Aid</title>
+      <link>https://danschaupner.com/proofofconcept/</link>
+      <description>Explore a furnace service call that brings findings, simulated equipment data, and repair checks into one changing workflow. An interactive proof of concept with no live sensor or AI connection.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#fieldwork</guid>
+      <pubDate>Sun, 04 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Celebrate — Break Glass in Case of Celebration</title>
+      <link>https://danschaupner.com/celebrate/</link>
+      <description>A quick way to celebrate something you’ve accomplished, no matter how big or small. This makes noise. Check your volume before starting.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#celebrate</guid>
+      <pubDate>Tue, 15 Sep 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Wed Not Wet — An Agentic AI Lesson</title>
+      <link>https://danschaupner.com/wed-not-wet/</link>
+      <description>A wedding threatened by rain becomes a practical lesson in agentic AI: an orchestrator coordinates specialists, gathers evidence, and tests plans. Includes the storyboard, assessment, and simulation.</description>
+      <guid isPermaLink="false">https://danschaupner.com/features/#wed-not-wet</guid>
+      <pubDate>Mon, 14 Sep 2026 12:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
