@@ -1,0 +1,42 @@
+name: Validate Cloudflare apps
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'members/**'
+      - 'FA1A/**'
+      - 'assets/icons/**'
+      - 'favicon.ico'
+      - 'scripts/build-cloudflare-apps.py'
+      - 'supabase/functions/fa1a-login/**'
+      - 'tests/test_cloudflare_apps.py'
+      - 'tests/fa1a-login-origins.test.mjs'
+      - '.github/workflows/cloudflare-apps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cloudflare-apps:
+    name: Cloudflare app validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22.14.0'
+      - name: Check deployment bundles and isolation boundaries
+        run: python3 -m unittest discover -s tests -p 'test_cloudflare_apps.py'
+      - name: Check FA1A allowed origins without network access
+        run: node --test tests/fa1a-login-origins.test.mjs
+      - name: Build both applications
+        run: python3 scripts/build-cloudflare-apps.py --app all

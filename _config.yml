@@ -6,6 +6,8 @@ exclude:
   - analysis
   - tools
   - scripts
+  - tests
+  - dist
   - .local
   - ledticker/source
   - ledticker/README.md

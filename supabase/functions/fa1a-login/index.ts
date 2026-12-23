@@ -1,6 +1,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
+  "https://fa1a.danschaupner.com",
   "https://danschaupner.com",
   "https://www.danschaupner.com",
   "http://localhost:8000",

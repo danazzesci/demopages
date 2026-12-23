@@ -9,6 +9,8 @@ README.md export-ignore
 analysis export-ignore
 tools export-ignore
 scripts export-ignore
+tests export-ignore
+dist export-ignore
 .local export-ignore
 ledticker/source export-ignore
 lance/server.py export-ignore
